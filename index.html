@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MEDVERSE – Sleep Better</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, luminous, scientific editorial – a dream you can learn from
+   IDEA: a night-to-dawn journey; each chapter is a different light of the night
+   PICTURE: fluid light ribbons, a glowing brain in line-art, a 24h sleep clock, a dream-map
+   COLOUR and TYPE: three alternating moods – Deep Dream, Dream Glow (light), Midnight; Sora / Be Vietnam Pro / Space Grotesk
+   LAYOUT: asymmetric editorial hero, bento, split-screen, central diagram, horizontal timeline; one column under 700px */
+:root{color-scheme:dark;--navy:#07152D;--mid:#102D58;--cobalt:#205D9D;--cyan:#43C8E9;--sky:#DCEFFF;--pale:#EAF7FF;--lav:#9C9BEB;--moon:#F4F8FF;--gold:#E8C27A}
+*{box-sizing:border-box;min-width:0}
+button,input,select,textarea{font-family:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--navy);color:var(--moon);font:16px/1.65 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Sora,system-ui,sans-serif;line-height:1.08;margin:0 0 .5em;text-wrap:balance;color:var(--hd)}
+p{margin:0 0 1em}.num{font-family:"Space Grotesk",sans-serif}
+.deep{--bg:var(--navy);--ink:#F4F8FF;--hd:#fff;--mute:#a8bedb;--card:rgba(16,45,88,.5);--line:rgba(67,200,233,.22);--acc:#43C8E9;--acc2:#9C9BEB;background:var(--navy);color:var(--ink)}
+.glow{--bg:#EAF7FF;--ink:#0b1d3d;--hd:#07152D;--mute:#405a80;--card:rgba(255,255,255,.72);--line:rgba(32,93,157,.2);--acc:#1b5793;--acc2:#5a58c7;background:linear-gradient(180deg,#EAF7FF,#DCEFFF);color:var(--ink);color-scheme:light}
+.midn{--bg:#102D58;--ink:#F4F8FF;--hd:#fff;--mute:#b9c3e8;--card:rgba(7,21,45,.45);--line:rgba(156,155,235,.28);--acc:#9fd9ff;--acc2:#b7b6ff;background:linear-gradient(160deg,#102D58 0%,#1e1f55 70%,#14183f);color:var(--ink)}
+.sec{position:relative;padding:clamp(70px,9vw,130px) max(5vw,18px);overflow:hidden}
+.wrap{max-width:1240px;margin:0 auto;position:relative}
+.mark{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;font:600 13px "Space Grotesk";letter-spacing:.12em;color:var(--acc)}
+.mark b{font:700 clamp(52px,7vw,96px)/.8 "Space Grotesk";letter-spacing:0;background:linear-gradient(180deg,var(--acc),transparent 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.h2{font-size:clamp(32px,4.6vw,54px)}
+.lead{font-size:18px;color:var(--mute);max-width:62ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;backdrop-filter:blur(14px);transition:transform .35s,box-shadow .35s,border-color .35s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 50px rgba(7,21,45,.25);border-color:var(--acc)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:11px 22px;border-radius:999px;border:1px solid var(--acc);background:transparent;color:var(--hd);font:600 15px/1 "Be Vietnam Pro";cursor:pointer;text-decoration:none;transition:background .25s,box-shadow .25s,transform .25s}
+.btn:hover{background:color-mix(in srgb,var(--acc) 16%,transparent);box-shadow:0 0 26px color-mix(in srgb,var(--acc) 40%,transparent);transform:translateY(-1px)}
+.btn.solid{background:linear-gradient(120deg,#43C8E9,#9C9BEB);border:0;color:#07152D}.btn:disabled{opacity:.45;cursor:not-allowed;transform:none;box-shadow:none}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.meta{font-size:13px;color:var(--mute);margin:0}.src{font-size:12.5px;color:var(--mute);margin:8px 0 0}
+.tag{display:inline-block;font:600 11.5px/1 "Space Grotesk";letter-spacing:.08em;padding:6px 10px;border-radius:999px;border:1px solid currentColor}
+.rev{opacity:0;transform:translateY(24px);transition:opacity .9s,transform .9s}.rev.in{opacity:1;transform:none}
+.divd{height:1px;background:linear-gradient(90deg,transparent,var(--cyan),var(--lav),transparent);opacity:.5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rev{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="prog" aria-hidden="true" style="position:fixed;top:0;left:0;height:3px;width:0;z-index:70;background:linear-gradient(90deg,#9C9BEB,#43C8E9,#F4F8FF)"></div>
+
+<style>
+.hdr{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:14px;padding:12px max(4vw,16px);background:rgba(7,21,45,.78);backdrop-filter:blur(14px);border-bottom:1px solid rgba(67,200,233,.18)}
+.logo{display:flex;align-items:center;gap:10px;font:800 19px/1 Sora;color:#fff;text-decoration:none;letter-spacing:.04em}
+.logo i{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#43C8E9 45%,#205D9D 75%);box-shadow:0 0 18px #43C8E9;position:relative}
+.logo i::after{content:"";position:absolute;inset:3px 3px 3px 10px;border-radius:50%;background:rgba(7,21,45,.75)}
+.mnav{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0}
+.mnav a{display:block;padding:10px 11px;border-radius:10px;color:#DCEFFF;text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
+.mnav a:hover{background:rgba(67,200,233,.12);color:#fff}
+.pts{font:700 14px "Space Grotesk";color:var(--gold);white-space:nowrap;padding:8px 12px;border-radius:999px;border:1px solid rgba(232,194,122,.4)}
+.mbtn{display:none;margin-left:auto;width:46px;height:46px;border-radius:12px;border:1px solid rgba(67,200,233,.35);background:transparent;color:#fff;cursor:pointer}
+.mbtn svg{width:22px;height:22px}
+@media(max-width:1100px){.mbtn{display:grid;place-items:center}.mnav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:10px 16px 18px;background:rgba(7,21,45,.97);border-bottom:1px solid rgba(67,200,233,.2)}.mnav.open{display:flex}.mnav a{padding:13px 12px;font-size:16px}}
+</style>
+<header class="hdr">
+  <a class="logo" href="#home"><i aria-hidden="true"></i>MEDVERSE</a>
+  <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Mở menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <ul class="mnav" id="mnav">
+    <li><a href="#world">Giấc ngủ</a></li><li><a href="#brain">Não bộ</a></li><li><a href="#memory">Trí nhớ</a></li><li><a href="#deprivation">Thiếu ngủ</a></li><li><a href="#guide">Hướng dẫn</a></li><li><a href="#habits">Thói quen</a></li><li><a href="#check">Sleep Check</a></li><li><a href="#quest">Sleep Quest</a></li><li><a href="#calm">Calm Space</a></li><li><a href="#archive">Tài liệu</a></li>
+  </ul>
+  <span class="pts" id="hud" title="Star Points trong Sleep Quest">★ 0</span>
+</header>
+
+<style>
+.hero{min-height:min(94vh,860px);display:grid;align-items:center;background:radial-gradient(ellipse 60% 70% at 75% 45%,rgba(32,93,157,.55),transparent 70%),radial-gradient(ellipse 40% 40% at 10% 90%,rgba(156,155,235,.18),transparent),var(--navy)}
+.hgrid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:clamp(20px,4vw,60px);align-items:center}
+.hero .kicker{font:600 13px "Space Grotesk";letter-spacing:.14em;color:var(--cyan);display:flex;align-items:center;gap:10px}
+.hero .kicker::before{content:"";width:34px;height:1px;background:var(--cyan)}
+.hero h1{font-size:clamp(46px,7.4vw,96px);line-height:.95;margin:.25em 0 .35em;letter-spacing:-.01em}
+.hero h1 span{display:block;background:linear-gradient(100deg,#F4F8FF 20%,#43C8E9 60%,#9C9BEB);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .by{font-size:14px;color:#c9d9f2;margin:-4px 0 18px}.hero .by b{color:var(--gold)}
+.hero .intro{font-size:18px;color:#c9d9f2;max-width:46ch}
+.hero .sci{margin-top:26px;padding-top:16px;border-top:1px solid rgba(67,200,233,.2);font-size:14px;color:#a8bedb;max-width:46ch}
+.art{position:relative;aspect-ratio:1/1;max-height:76vh;margin-inline:auto;width:100%}
+.art svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rib{animation:drift 14s ease-in-out infinite alternate}.rib:nth-of-type(2n){animation-duration:19s;animation-direction:alternate-reverse}
+@keyframes drift{to{transform:translate(0,-18px) rotate(-1.5deg)}}
+.orbp{animation:breathe 9s ease-in-out infinite}@keyframes breathe{50%{transform:scale(1.04);opacity:.9}}
+.flab{position:absolute;padding:10px 14px;border-radius:14px;background:rgba(16,45,88,.55);border:1px solid rgba(67,200,233,.3);backdrop-filter:blur(12px);font-size:13px;color:#DCEFFF;animation:float 7s ease-in-out infinite}
+.flab b{display:block;font:700 22px "Space Grotesk";color:#fff}
+@keyframes float{50%{transform:translateY(-10px)}}
+@media(max-width:820px){.hgrid{grid-template-columns:1fr}.art{max-width:520px;order:2}}
+</style>
+<section class="sec hero deep" id="home">
+  <canvas id="pcv" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+  <div class="wrap hgrid">
+    <div>
+      <p class="kicker">MEDVERSE · SLEEP SCIENCE FOR STUDENTS</p>
+      <h1>SLEEP BETTER,<span>LIVE BETTER</span></h1>
+      <p class="by">Dự án của <b>Triệu Huỳnh Minh Trân</b> · Lớp 11A2</p>
+      <p class="intro">Một hành trình khám phá khoa học giấc ngủ dành cho học sinh: hiểu điều gì xảy ra trong não khi ta ngủ, vì sao giấc ngủ giúp học tốt hơn, và cách xây dựng thói quen ngủ lành mạnh.</p>
+      <a class="btn solid" href="#world">EXPLORE NOW →</a>
+      <p class="sci">Mỗi đêm, não đi qua nhiều chu kỳ NREM và REM. Giấc REM đầu tiên thường xuất hiện khoảng 90 phút sau khi bạn chìm vào giấc ngủ.</p>
+    </div>
+    <div class="art" id="art" aria-hidden="true">
+      <svg viewBox="0 0 600 600">
+        <defs>
+          <radialGradient id="orb" cx=".45" cy=".42" r=".55"><stop offset="0" stop-color="#fff"/><stop offset=".25" stop-color="#DCEFFF"/><stop offset=".55" stop-color="#43C8E9" stop-opacity=".55"/><stop offset="1" stop-color="#205D9D" stop-opacity="0"/></radialGradient>
+          <linearGradient id="rg1" x1="0" x2="1"><stop offset="0" stop-color="#43C8E9" stop-opacity="0"/><stop offset=".4" stop-color="#DCEFFF"/><stop offset="1" stop-color="#9C9BEB" stop-opacity="0"/></linearGradient>
+          <linearGradient id="rg2" x1="0" x2="1"><stop offset="0" stop-color="#9C9BEB" stop-opacity="0"/><stop offset=".5" stop-color="#43C8E9"/><stop offset="1" stop-color="#205D9D" stop-opacity="0"/></linearGradient>
+          <filter id="bl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+          <filter id="bs" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+        <circle cx="330" cy="250" r="230" fill="url(#orb)" opacity=".35" filter="url(#bl)"/>
+        <g class="orbp" style="transform-origin:330px 250px"><circle cx="330" cy="250" r="128" fill="url(#orb)"/><circle cx="378" cy="222" r="104" fill="#0b2246" opacity=".82"/></g>
+        <g class="rib"><path d="M-40 470 C 90 330 210 560 360 420 S 560 300 660 380" fill="none" stroke="url(#rg1)" stroke-width="34" opacity=".35" filter="url(#bl)"/><path d="M-40 470 C 90 330 210 560 360 420 S 560 300 660 380" fill="none" stroke="url(#rg1)" stroke-width="2.5"/></g>
+        <g class="rib"><path d="M-20 520 C 120 420 250 600 400 470 S 580 400 650 450" fill="none" stroke="url(#rg2)" stroke-width="22" opacity=".4" filter="url(#bl)"/><path d="M-20 520 C 120 420 250 600 400 470 S 580 400 650 450" fill="none" stroke="url(#rg2)" stroke-width="1.6"/></g>
+        <g class="rib"><path d="M0 420 C 150 300 240 480 380 360 S 560 250 640 300" fill="none" stroke="url(#rg2)" stroke-width="1.2" opacity=".8"/><path d="M10 560 C 180 470 300 590 450 520 S 600 480 640 500" fill="none" stroke="url(#rg1)" stroke-width="1" opacity=".7"/></g>
+        <g fill="none" stroke="#DCEFFF" stroke-opacity=".5" stroke-width="1.2"><path d="M60 300 q 18 -14 36 0 t 36 0 t 36 0 t 36 0 t 36 0" filter="url(#bs)"/><path d="M60 300 q 18 -14 36 0 t 36 0 t 36 0 t 36 0 t 36 0"/></g>
+        <g id="artdots"></g>
+      </svg>
+      <div class="flab" style="left:2%;top:12%"><b class="num">~90'</b>một chu kỳ ngủ</div>
+      <div class="flab" style="right:0;bottom:8%;animation-delay:-3s"><b class="num">8–10h</b>khuyến nghị tuổi 13–18</div>
+    </div>
+  </div>
+</section>
+
+<style>
+.wgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto auto auto;gap:18px;margin-top:34px}
+.wbig{grid-row:1/4;display:flex;flex-direction:column;gap:14px;padding:30px;background:linear-gradient(150deg,#07152D,#102D58 60%,#205D9D);color:#F4F8FF;--hd:#fff;--mute:#b9cbe6;--acc:#43C8E9;border-color:transparent}
+.wbig svg{width:100%;max-height:320px}
+.wsmall{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:start}
+.wsmall h3{font-size:19px;margin:0 0 .35em}.wsmall p{margin:0;font-size:15px}
+.ico{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.ico svg{width:26px;height:26px}
+.nodes circle{animation:pulse 4s ease-in-out infinite}.nodes circle:nth-child(3n){animation-delay:-1.5s}.nodes circle:nth-child(3n+1){animation-delay:-2.7s}
+@keyframes pulse{50%{opacity:.35}}
+@media(max-width:820px){.wgrid{grid-template-columns:1fr}.wbig{grid-row:auto}}
+</style>
+<section class="sec glow" id="world">
+  <div class="wrap">
+    <div class="mark rev"><b>01</b>THE WORLD OF SLEEP</div>
+    <h2 class="h2 rev">Giấc ngủ chạm đến mọi phần của bạn</h2>
+    <p class="lead rev">Ngủ không phải là “tắt máy”. Trong lúc ngủ, cơ thể và bộ não vẫn làm những việc quan trọng mà ban ngày không làm được.</p>
+    <div class="wgrid">
+      <article class="card wbig rev">
+        <svg viewBox="0 0 560 360" aria-label="Minh họa não bộ với các kết nối thần kinh phát sáng" role="img">
+          <defs><linearGradient id="bg1" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#43C8E9"/><stop offset="1" stop-color="#9C9BEB"/></linearGradient><filter id="bg2"><feGaussianBlur stdDeviation="6"/></filter></defs>
+          <g fill="none" stroke="url(#bg1)" stroke-width="2.2" stroke-linecap="round">
+            <path id="brainOut" d="M150 200 C 115 140 160 70 240 66 C 280 30 370 32 410 74 C 480 78 520 140 500 196 C 528 246 486 300 432 292 C 410 328 344 336 314 304 C 282 330 216 326 200 290 C 140 298 120 250 150 200 Z" opacity=".45" filter="url(#bg2)"/>
+            <use href="#brainOut"/>
+            <path d="M240 66 C 230 110 270 120 262 160 M410 74 C 380 110 420 140 392 176 M330 46 C 320 90 350 104 340 140 M200 290 C 230 260 210 230 250 210 M314 304 C 320 268 290 250 318 220 M432 292 C 410 260 440 236 420 206 M160 180 C 200 176 214 196 250 186 M500 196 C 470 190 450 210 420 200" opacity=".75"/>
+            <path d="M318 312 C 322 334 318 356 308 372" stroke-width="3"/>
+          </g>
+          <g class="nodes" fill="#F4F8FF">
+            <circle cx="262" cy="160" r="4"/><circle cx="392" cy="176" r="4"/><circle cx="340" cy="140" r="4"/><circle cx="250" cy="210" r="4"/><circle cx="318" cy="220" r="5"/><circle cx="420" cy="206" r="4"/><circle cx="250" cy="186" r="3"/><circle cx="200" cy="240" r="3"/><circle cx="460" cy="240" r="3"/>
+          </g>
+          <g stroke="#DCEFFF" stroke-opacity=".35" stroke-width="1"><path d="M262 160 L340 140 L392 176 L318 220 L250 210 L262 160 M318 220 L420 206 L392 176 M250 210 L200 240 M420 206 L460 240"/></g>
+        </svg>
+        <h3 style="font-size:24px">Vai trò của giấc ngủ</h3>
+        <p style="color:#c9d9f2;margin:0">Bốn lĩnh vực nơi giấc ngủ tạo nên khác biệt rõ rệt nhất với học sinh: <b style="color:#fff">sức khỏe thể chất, khả năng tập trung, trí nhớ và học tập, sức khỏe tinh thần.</b></p>
+        <p class="src" style="color:#9fb6d8">Nguồn: NIH – Healthy Sleep; NICHD – Sleep Facts</p>
+      </article>
+      <article class="card wsmall rev"><span class="ico" data-ic="heart"></span><div><h3>Sức khỏe thể chất</h3><p>Giấc ngủ giúp cơ thể phục hồi và quan trọng cho sự tăng trưởng, phát triển cũng như hệ miễn dịch.</p><p class="src">NIH – Healthy Sleep; NICHD – Sleep Facts</p></div></article>
+      <article class="card wsmall rev"><span class="ico" data-ic="target"></span><div><h3>Khả năng tập trung · Trí nhớ &amp; học tập</h3><p>Ngủ thiếu kéo dài làm giảm sự chú ý dần dần. Trong khi ngủ, não củng cố những gì đã học trong ngày.</p><p class="src">Van Dongen et al., 2003; Diekelmann &amp; Born, 2010</p></div></article>
+      <article class="card wsmall rev"><span class="ico" data-ic="smile"></span><div><h3>Sức khỏe tinh thần</h3><p>Ở thanh thiếu niên, thiếu ngủ liên quan đến tâm trạng kém và ảnh hưởng đến cảm xúc hằng ngày.</p><p class="src">Owens et al., Pediatrics, 2014</p></div></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.bgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,50px);align-items:center;margin-top:30px}
+.cyc{position:relative;aspect-ratio:1;max-width:540px;width:100%;margin:auto}
+.cyc svg{width:100%;height:100%;display:block}
+.seg{cursor:pointer;transition:opacity .3s}.seg path.arc{transition:stroke-width .3s,filter .3s}
+.seg:hover path.arc,.seg.on path.arc{stroke-width:40;filter:drop-shadow(0 0 12px var(--c))}
+.seg:focus{outline:none}.seg:focus-visible path.arc{stroke:#E8C27A}
+.seglab{font:700 18px "Space Grotesk";fill:#fff;pointer-events:none}.segsub{font:500 11px "Be Vietnam Pro";fill:#DCEFFF;pointer-events:none}
+.spanel{min-height:360px}
+.spanel .tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.spanel ul{margin:0;padding-left:1.1em}.spanel li{margin:.3em 0}
+.wave{width:100%;height:90px;margin:10px 0 6px;display:block}
+.stabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.stabs button{min-height:46px;border-radius:12px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px "Space Grotesk";cursor:pointer}
+.stabs button[aria-pressed=true]{background:rgba(156,155,235,.25);border-color:var(--acc2)}
+.hyp{margin-top:40px}.hyp svg{width:100%;height:190px;display:block}
+@media(max-width:900px){.bgrid{grid-template-columns:1fr}}
+</style>
+<section class="sec midn" id="brain">
+  <div class="wrap">
+    <div class="mark rev"><b>02</b>INSIDE YOUR BRAIN</div>
+    <h2 class="h2 rev">Phòng triển lãm của một đêm ngủ</h2>
+    <p class="lead rev">Giấc ngủ gồm hai loại chính: NREM (ba giai đoạn, từ nông đến sâu) và REM. Chạm vào từng giai đoạn trên vòng chu kỳ để xem điều gì đang diễn ra.</p>
+    <div class="bgrid">
+      <div class="cyc rev" id="cyc"></div>
+      <div class="card spanel" id="spanel" aria-live="polite"></div>
+    </div>
+    <div class="hyp card rev">
+      <h3 style="font-size:19px">Một đêm ngủ trông như thế nào?</h3>
+      <p class="meta">Biểu đồ minh họa (hypnogram) cho một đêm khoảng 8 giờ: ngủ sâu N3 nhiều hơn ở nửa đầu đêm, các đoạn REM dài dần về sáng. Không phải dữ liệu đo thật.</p>
+      <svg id="hypno" role="img" aria-label="Biểu đồ minh họa các giai đoạn ngủ trong một đêm"></svg>
+      <p class="src">Dựa trên mô tả của NINDS (NIH) – Brain Basics: Understanding Sleep; NICHD – Sleep Facts</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.tl{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:50px}
+.tl svg.path{position:absolute;left:0;right:0;top:56px;width:100%;height:60px;pointer-events:none}
+.stage{position:relative;text-align:left}
+.node{width:112px;height:112px;border-radius:50%;display:grid;place-items:center;margin-bottom:22px;background:radial-gradient(circle at 40% 35%,rgba(244,248,255,.95),rgba(67,200,233,.5) 40%,rgba(32,93,157,.15) 70%);box-shadow:0 0 50px rgba(67,200,233,.35);position:relative}
+.node svg{width:56px;height:56px;color:#07152D}
+.stage .n{font:700 13px "Space Grotesk";letter-spacing:.12em;color:var(--cyan)}
+.stage h3{font-size:26px;margin:.2em 0 .1em}.stage .vi{color:var(--lav);font-weight:600;margin:0 0 .7em}
+.ex{margin-top:14px;padding:14px 16px;border-radius:16px;background:rgba(67,200,233,.08);border-left:2px solid var(--cyan);font-size:15px}
+.ex b{color:#fff}
+.stage.rev:nth-child(3){transition-delay:.15s}.stage.rev:nth-child(4){transition-delay:.3s}
+@media(max-width:820px){.tl{grid-template-columns:1fr;gap:34px;padding-left:28px}.tl::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(var(--cyan),var(--lav))}.tl svg.path{display:none}.node{width:84px;height:84px}.node svg{width:40px;height:40px}}
+</style>
+<section class="sec deep" id="memory">
+  <canvas class="pc2" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
+  <div class="wrap">
+    <div class="mark rev"><b>03</b>MEMORY &amp; LEARNING</div>
+    <h2 class="h2 rev">Từ bài giảng đến ký ức: ba chặng của trí nhớ</h2>
+    <p class="lead rev">Ghi nhớ một điều mới diễn ra qua ba chặng. Giấc ngủ có mặt ở cả hành trình: trước khi học, trong lúc ngủ và khi bạn cần nhớ lại.</p>
+    <div class="tl">
+      <svg class="path" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="tlg"><stop offset="0" stop-color="#43C8E9"/><stop offset="1" stop-color="#9C9BEB"/></linearGradient></defs><path d="M60 30 C 250 -10 350 70 520 30 S 820 -10 1000 30 S 1150 50 1200 30" fill="none" stroke="url(#tlg)" stroke-width="2" stroke-dasharray="6 8" opacity=".8"/></svg>
+      <div class="stage rev"><div class="node" data-ic="enc"></div><span class="n">STAGE 1</span><h3>Encoding</h3><p class="vi">Mã hóa – tiếp nhận thông tin mới</p><p>Khi nghe giảng hoặc đọc sách, não “ghi” thông tin mới. Sau một đêm thức trắng, khả năng ghi nhớ thông tin mới kém hơn khoảng 40%, kèm hoạt động hồi hải mã giảm.</p><div class="ex"><b>Ví dụ:</b> Ngủ đủ đêm trước tiết Sinh học giúp bạn tiếp thu bài mới tốt hơn so với thức khuya chơi game.</div><p class="src">Yoo et al., Nature Neuroscience, 2007</p></div>
+      <div class="stage rev"><div class="node" data-ic="cons"></div><span class="n">STAGE 2</span><h3>Consolidation</h3><p class="vi">Củng cố – ổn định ký ức trong khi ngủ</p><p>Trong lúc ngủ, ký ức mới được củng cố. Ngủ sóng chậm (NREM sâu) hỗ trợ củng cố trí nhớ; REM được cho là góp phần ổn định ký ức.</p><div class="ex"><b>Ví dụ:</b> Học từ vựng tiếng Anh buổi tối, rồi ngủ đủ giấc để não có thời gian củng cố.</div><p class="src">Diekelmann &amp; Born, Nature Reviews Neuroscience, 2010</p></div>
+      <div class="stage rev"><div class="node" data-ic="ret"></div><span class="n">STAGE 3</span><h3>Retrieval</h3><p class="vi">Truy xuất – gọi lại khi cần</p><p>Nhớ lại kiến thức cần sự tập trung. Ngủ thiếu kéo dài làm suy giảm sự chú ý và hiệu suất nhận thức, dù người thiếu ngủ thường không tự nhận ra.</p><div class="ex"><b>Ví dụ:</b> Thức trắng ôn thi có thể khiến bạn khó tập trung khi làm bài ngày hôm sau.</div><p class="src">Van Dongen et al., Sleep, 2003</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.split{position:relative;margin-top:36px;border-radius:28px;overflow:hidden;border:1px solid var(--line);min-height:500px}
+.side{position:absolute;inset:0;padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
+.side.well{background:radial-gradient(ellipse at 20% 20%,#ffffff,#DCEFFF 50%,#b9dcf5);color:#07152D;--hd:#07152D}
+.side.dep{background:radial-gradient(ellipse at 80% 30%,#5b5aa8,#2a2f6b 55%,#1a1f4a);color:#eef0ff;--hd:#fff;clip-path:inset(0 0 0 var(--cut,50%))}
+.col{display:flex;flex-direction:column;gap:12px}
+.dep .col{grid-column:2}
+.side h3{font-size:clamp(24px,3vw,34px);margin:0}
+.side .lab{font:600 12px "Space Grotesk";letter-spacing:.14em;opacity:.75}
+.metric{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.55)}
+.dep .metric{background:rgba(7,21,45,.4)}
+.metric b{display:block;font:700 26px "Space Grotesk"}.metric span{font-size:14px}.metric small{display:block;font-size:12px;opacity:.75;margin-top:4px}
+.handle{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:2px;background:#fff;box-shadow:0 0 20px #43C8E9;pointer-events:none;transform:translateX(-1px)}
+.handle::after{content:"⟷";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:#07152D;color:#fff;display:grid;place-items:center;border:2px solid #43C8E9;font-size:18px}
+.slider{display:flex;gap:14px;align-items:center;margin-top:16px}
+.slider input{flex:1;accent-color:#205D9D;height:44px}
+.good{margin-top:18px;padding:16px 18px;border-radius:16px;background:rgba(32,93,157,.1);border:1px solid var(--line)}
+@media(max-width:760px){.split{min-height:0;display:grid;gap:14px;border:0;overflow:visible}.side{position:static;display:block;border-radius:22px;clip-path:none!important}.dep .col{grid-column:auto}.handle,.slider{display:none}}
+</style>
+<section class="sec glow" id="deprivation">
+  <div class="wrap">
+    <div class="mark rev"><b>04</b>SLEEP DEPRIVATION</div>
+    <h2 class="h2 rev">Cùng một bạn, hai buổi sáng khác nhau</h2>
+    <p class="lead rev">Kéo thanh trượt để so sánh trạng thái ngủ đủ và thiếu ngủ. Các con số đều đến từ nghiên cứu đã công bố.</p>
+    <div class="split rev" id="split">
+      <div class="side well"><div class="col">
+        <span class="lab">WELL-RESTED</span><h3>Ngủ đủ 8–10 giờ</h3>
+        <div class="metric"><b>Sẵn sàng</b><span>Não tiếp nhận bài mới bình thường</span><small>Yoo et al., 2007</small></div>
+        <div class="metric"><b>Ổn định</b><span>Sự chú ý được duy trì qua các tiết học</span><small>Van Dongen et al., 2003</small></div>
+        <div class="metric"><b>Ngủ sớm hơn</b><span>Học sinh điểm cao hơn báo cáo ngủ nhiều hơn và đi ngủ sớm hơn</span><small>Wolfson &amp; Carskadon, 1998</small></div>
+      </div></div>
+      <div class="side dep" id="dep"><div class="col">
+        <span class="lab">SLEEP DEPRIVED</span><h3>Thường xuyên ngủ thiếu</h3>
+        <div class="metric"><b class="num">~40%</b><span>ghi nhớ thông tin mới kém hơn sau một đêm thức trắng</span><small>Yoo et al., 2007</small></div>
+        <div class="metric"><b class="num">14 × 6h</b><span>suy giảm nhận thức tương đương thức trắng tới 2 đêm, và gần như không tự nhận ra</span><small>Van Dongen et al., 2003</small></div>
+        <div class="metric"><b>Tâm trạng</b><span>liên quan đến tâm trạng, kết quả học tập và nguy cơ tai nạn ở thanh thiếu niên</span><small>Owens et al., 2014</small></div>
+      </div></div>
+      <div class="handle" aria-hidden="true"></div>
+    </div>
+    <label class="slider"><span class="meta">Ngủ đủ</span><input type="range" id="cut" min="5" max="95" value="50" aria-label="Kéo để so sánh ngủ đủ và thiếu ngủ"><span class="meta">Thiếu ngủ</span></label>
+    <p class="good rev"><b>Tin tốt:</b> thói quen ngủ có thể cải thiện từng bước. Phần Hướng dẫn và Thói quen ngay bên dưới sẽ giúp bạn bắt đầu.</p>
+  </div>
+</section>
+
+<style>
+.ggrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(22px,4vw,54px);margin-top:34px;align-items:start}
+.hero8{font:700 clamp(72px,12vw,150px)/.85 "Space Grotesk";background:linear-gradient(180deg,#F4F8FF,#43C8E9 70%,#9C9BEB);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0}
+.hero8 + p{font:600 16px "Space Grotesk";letter-spacing:.16em;color:var(--acc);margin:.3em 0 1.2em}
+table.rec{width:100%;border-collapse:collapse;font-size:15px}
+.rec th,.rec td{padding:11px 8px;border-bottom:1px solid var(--line);text-align:left}.rec th{font:600 12px "Space Grotesk";letter-spacing:.08em;color:var(--mute)}
+.rec td.num{text-align:right;white-space:nowrap;font-weight:700}.rec tr.hi td{color:#fff;background:rgba(67,200,233,.08)}
+.clockbox{position:relative}.clockbox svg{width:100%;max-width:460px;display:block;margin:auto}
+.plan{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:12px;align-items:end;margin-top:18px}
+.plan label{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+input[type=time],select,input[type=search],textarea{min-height:48px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:rgba(7,21,45,.55);color:inherit;font-size:16px;width:100%}
+.glow input,.glow select{background:#fff;color:#07152D}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:13px;color:var(--mute);margin-top:10px}.legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px;margin-top:40px;counter-reset:t}
+.tips li{list-style:none;padding:18px;border-top:1px solid var(--line);counter-increment:t}
+.tips li::before{content:counter(t,decimal-leading-zero);display:block;font:700 13px "Space Grotesk";color:var(--acc);margin-bottom:6px}
+@media(max-width:900px){.ggrid{grid-template-columns:1fr}}
+@media(max-width:520px){.plan{grid-template-columns:1fr 1fr}.plan .btn{grid-column:1/-1}}
+</style>
+<section class="sec midn" id="guide">
+  <div class="wrap">
+    <div class="mark rev"><b>05</b>YOUR SLEEP GUIDE</div>
+    <div class="ggrid">
+      <div>
+        <p class="hero8 rev">8–10</p><p>HOURS · TUỔI 13–18</p>
+        <h2 class="h2 rev" style="font-size:clamp(26px,3.4vw,38px)">Bạn cần ngủ bao nhiêu?</h2>
+        <table class="rec rev"><thead><tr><th>Độ tuổi</th><th style="text-align:right">Khuyến nghị / 24 giờ</th><th>Nguồn</th></tr></thead><tbody>
+          <tr><td>6–12 tuổi</td><td class="num">9–12 giờ</td><td class="meta">AASM, 2016</td></tr>
+          <tr class="hi"><td>13–18 tuổi</td><td class="num">8–10 giờ</td><td class="meta">AASM, 2016</td></tr>
+          <tr><td>14–17 tuổi</td><td class="num">8–10 giờ</td><td class="meta">NSF, 2015</td></tr>
+          <tr><td>18–25 tuổi</td><td class="num">7–9 giờ</td><td class="meta">NSF, 2015</td></tr>
+        </tbody></table>
+        <p class="src">AASM: Paruthi et al., J Clin Sleep Med, 2016 · NSF: Hirshkowitz et al., Sleep Health, 2015</p>
+      </div>
+      <div class="card clockbox rev">
+        <h3 style="font-size:20px">Sleep Planner &amp; đồng hồ 24 giờ</h3>
+        <p class="meta">Chọn giờ thức dậy và mục tiêu ngủ. Đồng hồ sẽ vẽ lịch tối của bạn.</p>
+        <div class="plan">
+          <label>Giờ thức dậy<input type="time" id="pw" value="06:00"></label>
+          <label>Mục tiêu ngủ<select id="ph"><option value="8">8 giờ</option><option value="9" selected>9 giờ</option><option value="10">10 giờ</option></select></label>
+          <button class="btn solid" type="button" data-act="psave">Lưu lịch ngủ</button>
+        </div>
+        <svg id="clock" viewBox="0 0 400 400" style="overflow:visible" role="img" aria-label="Đồng hồ sinh học 24 giờ với lịch ngủ của bạn"></svg>
+        <div class="legend"><span><i style="background:#43C8E9"></i>Ngủ</span><span><i style="background:#9C9BEB"></i>Thư giãn 30 phút</span><span><i style="background:#E8C27A"></i>Cất thiết bị</span><span><i style="background:#F4F8FF"></i>Thức dậy</span></div>
+        <p id="pout" style="margin:12px 0 0"></p>
+        <p class="meta" style="margin-top:6px">Giờ lên giường đã cộng thêm khoảng 15 phút để chìm vào giấc ngủ (ước tính). Lịch được lưu trên trình duyệt này và dùng cho Day 3 của Sleep Quest.</p>
+      </div>
+    </div>
+    <h3 class="rev" style="margin-top:56px;font-size:24px">Bí quyết cải thiện giấc ngủ</h3>
+    <ol class="tips" style="padding:0">
+      <li>Đi ngủ và thức dậy cùng giờ mỗi ngày, kể cả cuối tuần.<p class="src">CDC</p></li>
+      <li>Giữ phòng ngủ yên tĩnh, tối, thư giãn và có nhiệt độ dễ chịu.<p class="src">CDC</p></li>
+      <li>Cất thiết bị phát sáng trước giờ ngủ; ánh sáng màn hình có thể làm giảm melatonin.<p class="src">Chang et al., 2015</p></li>
+      <li>Tránh cà phê, trà đặc vào buổi chiều tối; vận động vào ban ngày.<p class="src">Nghiên cứu sinh viên Việt Nam, Healthcare, 2021</p></li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(190px,auto);gap:16px;margin-top:36px}
+.bx{display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
+.bx h3{font-size:20px;margin:0}.bx p{margin:0;font-size:15px}
+.bx .act{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-size:14px;font-weight:600;color:var(--acc)}
+.bx .act::before{content:"Hành động: ";color:var(--mute);font-weight:500}
+.bx.w2{grid-column:span 2}.bx.h2x{grid-row:span 2}
+.bx.feat{background:linear-gradient(160deg,#102D58,#205D9D);color:#F4F8FF;--hd:#fff;--mute:#c4d6ef;--acc:#9fe6f7;border-color:transparent}
+.bx.feat::after{content:"";position:absolute;right:-60px;bottom:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(67,200,233,.55),transparent 70%);filter:blur(6px)}
+.bx.lav{background:linear-gradient(160deg,#ffffff,#e4e3ff)}
+@media(max-width:980px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bx.h2x{grid-row:auto}}
+@media(max-width:600px){.bento{grid-template-columns:1fr}.bx.w2{grid-column:auto}}
+</style>
+<section class="sec glow" id="habits">
+  <div class="wrap">
+    <div class="mark rev"><b>06</b>HEALTHY SLEEP HABITS</div>
+    <h2 class="h2 rev">Sáu thói quen nhỏ, một giấc ngủ khác hẳn</h2>
+    <div class="bento">
+      <article class="card bx feat w2 h2x rev"><span class="ico" data-ic="clock"></span><h3 style="font-size:28px">Consistent Schedule</h3><p style="font-size:17px;max-width:40ch">Đi ngủ và thức dậy cùng giờ mỗi ngày, kể cả cuối tuần. Một nhịp đều đặn giúp đồng hồ sinh học ổn định, nhất là ở tuổi teen khi đồng hồ sinh học có xu hướng dịch muộn.</p><p class="src">CDC; Carskadon, 2011</p><p class="act">Chọn một giờ thức dậy cố định cho cả 7 ngày trong tuần.</p></article>
+      <article class="card bx rev"><span class="ico" data-ic="phone"></span><h3>Digital Detox</h3><p>Khoảng 90% trong 67 nghiên cứu ghi nhận màn hình liên quan đến ngủ muộn hoặc ngủ ít.</p><p class="src">Hale &amp; Guan, 2015</p><p class="act">Cất điện thoại ngoài tầm với 30–60 phút trước khi ngủ.</p></article>
+      <article class="card bx lav rev"><span class="ico" data-ic="moon"></span><h3>Calm Environment</h3><p>Phòng ngủ yên tĩnh, tối, thư giãn, nhiệt độ dễ chịu.</p><p class="src">CDC</p><p class="act">Tắt đèn, kéo rèm, giữ phòng thoáng mát.</p></article>
+      <article class="card bx rev"><span class="ico" data-ic="cup"></span><h3>Caffeine Awareness</h3><p>Ở sinh viên Việt Nam, uống cà phê sau 4 giờ chiều liên quan đến chất lượng ngủ kém.</p><p class="src">Healthcare (Basel), 2021</p><p class="act">Tránh cà phê, trà đặc, nước tăng lực từ chiều.</p></article>
+      <article class="card bx w2 rev"><span class="ico" data-ic="run"></span><h3>Physical Activity</h3><p>Trong cùng nghiên cứu, thiếu vận động cũng liên quan đến chất lượng ngủ kém.</p><p class="src">Healthcare (Basel), 2021</p><p class="act">Đi bộ, chơi thể thao hoặc đạp xe vào ban ngày.</p></article>
+      <article class="card bx lav rev"><span class="ico" data-ic="wave"></span><h3>Relaxation Routine</h3><p>Một khoảng thư giãn nhẹ, không màn hình, trước giờ ngủ.</p><p class="src">CDC; NIH</p><p class="act"><a href="#calm" style="color:inherit">Thử bài thở trong Calm Space.</a></p></article>
+    </div>
+  </div>
+</section>
+
+<style>
+.check{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(22px,4vw,54px);margin-top:34px;align-items:start}
+.pbar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:12px 0 22px}.pbar i{display:block;height:100%;background:linear-gradient(90deg,#43C8E9,#9C9BEB);transition:width .5s}
+.qstep h3{font-size:clamp(20px,2.6vw,26px)}
+.choices{display:grid;gap:10px}
+.choice{min-height:54px;text-align:left;padding:12px 18px;border-radius:16px;border:1px solid var(--line);background:rgba(16,45,88,.4);color:#F4F8FF;font-size:16px;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.choice:hover{border-color:#43C8E9;transform:translateX(4px)}.choice[aria-pressed=true]{border-color:#43C8E9;background:rgba(67,200,233,.18)}
+.ring{width:180px;height:180px;margin:0 auto 10px;display:block}
+.bars{display:grid;gap:10px;margin:16px 0}
+.bar{display:grid;grid-template-columns:minmax(0,130px) minmax(0,1fr);gap:12px;align-items:center;font-size:14px}
+.bar div{height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden}.bar i{display:block;height:100%;border-radius:99px}
+.adv{display:grid;gap:10px;margin:0;padding:0;list-style:none}.adv li{padding:12px 14px;border-radius:14px;background:rgba(67,200,233,.08);border-left:2px solid var(--cyan);font-size:15px}
+.disc{font-size:13px;color:var(--mute);border:1px solid rgba(232,194,122,.35);border-radius:14px;padding:12px 14px;margin-top:16px}
+@media(max-width:860px){.check{grid-template-columns:1fr}}
+</style>
+<section class="sec deep" id="check">
+  <div class="wrap check">
+    <div>
+      <div class="mark rev"><b>07</b>SLEEP CHECK</div>
+      <h2 class="h2 rev">Giấc ngủ của bạn đang thế nào?</h2>
+      <p class="lead rev">Sáu câu hỏi nhanh về thói quen ngủ. Kết quả là gợi ý mang tính giáo dục, không phải chẩn đoán y khoa. Câu trả lời không được lưu hay gửi đi đâu.</p>
+    </div>
+    <div class="card" id="chk" aria-live="polite"></div>
+  </div>
+</section>
+
+<style>
+.quest{background:radial-gradient(ellipse at 30% 0%,rgba(67,200,233,.18),transparent 55%),linear-gradient(160deg,#102D58,#1e1f55 70%,#14183f)}
+.qtop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end}
+.qmsg{font-style:italic;color:#c7c6ff;margin:.2em 0 0}
+.mapbox{margin:30px 0;border-radius:28px;overflow:hidden;border:1px solid var(--line);background:radial-gradient(ellipse at 50% 60%,rgba(32,93,157,.45),#0b1838 75%)}
+.mapbox svg{display:block;width:100%;height:auto}
+.zone{cursor:pointer}.zone:focus{outline:none}.zone:focus-visible .zb{stroke:#E8C27A;stroke-width:3}
+.zone .zb{transition:fill .8s,opacity .8s,stroke .3s}
+.zone.lock .zb{fill:#1c2b4d;opacity:.55}.zone.av .zb{fill:url(#zav)}.zone.done .zb{fill:url(#zdone)}
+.zone.sel .zb{stroke:#fff;stroke-width:2}
+.zone.done .zg{opacity:1}.zg{opacity:0;transition:opacity 1s}
+.zone.bloom .zb{animation:bloom 1.6s ease-out}@keyframes bloom{0%{transform:scale(.6);opacity:.2}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+.zone .zb,.zone .zg{transform-box:fill-box;transform-origin:center}
+.ztxt{font:600 13px "Be Vietnam Pro";fill:#F4F8FF;pointer-events:none}.zsub{font:500 11px "Be Vietnam Pro";fill:#b9c3e8;pointer-events:none}
+.road{fill:none;stroke:#2e3d66;stroke-width:3;stroke-dasharray:5 9}.road.on{stroke:url(#rd);stroke-dasharray:none;filter:drop-shadow(0 0 6px #43C8E9)}
+@media(max-width:600px){.ztxt{font-size:22px}.zsub{display:none}}
+.qcols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:900px){.qcols{grid-template-columns:1fr}}
+.mission{border-radius:26px;padding:clamp(18px,3vw,32px);background:linear-gradient(160deg,rgba(67,200,233,.1),rgba(7,21,45,.6) 40%,rgba(156,155,235,.12));border:1px solid rgba(156,155,235,.35)}
+.mtop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.status{font:600 12px "Space Grotesk";letter-spacing:.06em;padding:6px 10px;border-radius:999px}
+.s-done{background:rgba(232,194,122,.2);color:#E8C27A}.s-av{background:rgba(67,200,233,.18);color:#43C8E9}.s-lock{background:rgba(255,255,255,.08);color:#b9c3e8}
+.stepbox{border-top:1px solid var(--line);padding:18px 0 4px}
+.stepbox h4{font-size:16px;display:flex;gap:10px;align-items:center}.ok{color:#E8C27A}
+.q{display:grid;gap:8px;margin:0 0 16px}.q p{margin:0;font-weight:600}
+.opts{display:grid;gap:8px}
+.opt{min-height:46px;text-align:left;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:rgba(7,21,45,.5);color:var(--ink);font-size:15px;cursor:pointer;transition:border-color .2s}
+.opt:hover:not(:disabled){border-color:#43C8E9}.opt:disabled{cursor:default}
+.opt.right{border-color:#56d6a5;background:rgba(86,214,165,.16)}.opt.wrong{border-color:#ff9a9a;background:rgba(255,154,154,.12)}
+.exq{font-size:14px;color:var(--mute);background:rgba(7,21,45,.5);border-radius:10px;padding:10px 12px}.exq b{color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pick{min-height:46px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+.pick[aria-pressed=true]{background:#9C9BEB;border-color:#9C9BEB;color:#07152D}
+.out{margin-top:12px;padding:14px;border-radius:14px;background:rgba(232,194,122,.1);border:1px solid rgba(232,194,122,.35)}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}.chk input{width:20px;height:20px;margin-top:3px;accent-color:#43C8E9;flex:none}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chip{font-size:12px;padding:4px 10px;border-radius:999px;background:rgba(156,155,235,.18);color:var(--acc2)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:22px}
+.mg{display:flex;flex-direction:column;gap:12px}
+.mg h3{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline;font-size:20px}.mg h3 small{font:500 13px "Be Vietnam Pro";color:var(--mute)}
+.stars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.sbtn{aspect-ratio:1;border-radius:50%;border:1px solid var(--line);background:radial-gradient(circle,rgba(255,255,255,.08),rgba(7,21,45,.6));cursor:pointer;display:grid;place-items:center;transition:transform .15s,box-shadow .15s}
+.sbtn i{width:38%;height:38%;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c);opacity:.55}
+.sbtn.lit{transform:scale(1.1);box-shadow:0 0 34px var(--c)}.sbtn.lit i{opacity:1}.sbtn:disabled{cursor:default}
+.rlist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rlist li{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:rgba(7,21,45,.5);border:1px solid var(--line)}
+.rlist li span{flex:1}.rlist button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:#43C8E9;font-size:18px;cursor:pointer}.rlist button:disabled{opacity:.3}
+.mfq{font:600 18px/1.4 Sora;color:#fff;min-height:3em}
+</style>
+<section class="sec midn quest" id="quest">
+  <div class="wrap">
+    <div class="qtop">
+      <div>
+        <div class="mark"><b>08</b>SLEEP QUEST · DREAM JOURNEY</div>
+        <h2 class="h2">7 Days to a Better Sleep</h2>
+        <p class="lead" style="margin:0">Bảy vùng đất trong giấc mơ đang chìm trong sương mù. Mỗi nhiệm vụ hoàn thành sẽ thắp sáng một vùng. Chơi theo nhịp của bạn, không cần chơi liên tiếp và không bị phạt khi bỏ lỡ.</p>
+        <p class="qmsg">Every star represents a healthy habit. Every night is a new beginning.</p>
+      </div>
+      <button class="btn" type="button" data-act="reset">Reset Progress</button>
+    </div>
+    <div class="mapbox" id="map"></div>
+    <div class="qcols"><div class="mission" id="mission" aria-live="polite"></div><aside id="tracker"></aside></div>
+    <h3 style="margin-top:56px;font-size:26px">Mini Games</h3>
+    <p class="meta">Mỗi câu trả lời đúng lần đầu được +5 Star Points; mỗi câu chỉ tính điểm một lần.</p>
+    <div class="mgrid"><div class="card mg" id="mgMyth"></div><div class="card mg" id="mgMem"></div><div class="card mg" id="mgQuiz"></div><div class="card mg" id="mgRoutine"></div></div>
+  </div>
+</section>
+
+<style>
+.calm{background:radial-gradient(ellipse 70% 60% at 50% 20%,rgba(67,200,233,.22),transparent 65%),radial-gradient(ellipse 50% 40% at 85% 90%,rgba(156,155,235,.2),transparent),linear-gradient(180deg,#0a1c3d,#07152D)}
+.cloud{position:absolute;border-radius:999px;background:rgba(220,239,255,.06);filter:blur(18px);animation:float 16s ease-in-out infinite}
+.cgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;margin-top:34px}
+.cgrid>.card{background:rgba(16,45,88,.35)}
+.breathe{grid-row:span 2;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.moonb{width:min(250px,60vw);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font:600 17px Sora;color:#07152D;background:radial-gradient(circle at 40% 35%,#fff,#DCEFFF 45%,#43C8E9 80%);box-shadow:0 0 70px rgba(67,200,233,.5),0 0 0 22px rgba(67,200,233,.06);transition:transform 4s ease-in-out}
+.moonb.big{transform:scale(1.22)}.moonb.out{transition-duration:6s}
+.gsteps{counter-reset:g;list-style:none;padding:0;margin:0}
+.gsteps li{display:none;font-size:16px}.gsteps li.on{display:block}
+.tring{width:150px;height:150px;display:block;margin:4px auto}
+.calm textarea{min-height:110px;resize:vertical;background:rgba(7,21,45,.6);color:#F4F8FF}
+@media(max-width:860px){.cgrid{grid-template-columns:1fr}.breathe{grid-row:auto}}
+</style>
+<section class="sec deep calm" id="calm">
+  <span class="cloud" style="width:340px;height:90px;left:5%;top:16%" aria-hidden="true"></span><span class="cloud" style="width:420px;height:110px;right:2%;top:56%;animation-delay:-6s" aria-hidden="true"></span>
+  <div class="wrap">
+    <div class="mark rev"><b>09</b>CALM SPACE</div>
+    <h2 class="h2 rev">Một góc yên tĩnh trước giờ ngủ</h2>
+    <p class="lead rev">Không có âm thanh tự phát, không có điểm số. Chỉ có hơi thở của bạn và vài phút chậm lại.</p>
+    <div class="cgrid">
+      <div class="card breathe">
+        <h3>Breathing Exercise</h3>
+        <p class="meta">Hít vào 4 giây, thở ra 6 giây. Nếu thấy chóng mặt, hãy dừng lại và thở bình thường.</p>
+        <div class="moonb" id="moonb">Sẵn sàng</div>
+        <div class="row" style="justify-content:center"><span class="meta">Số nhịp:</span><button class="pick" data-act="rounds" data-v="3" aria-pressed="false">3</button><button class="pick" data-act="rounds" data-v="5" aria-pressed="true">5</button><button class="pick" data-act="rounds" data-v="8" aria-pressed="false">8</button></div>
+        <button class="btn solid" type="button" data-act="breathe" id="brb">Bắt đầu</button>
+      </div>
+      <div class="card"><h3>Relaxation Guide</h3><ol class="gsteps" id="gsteps">
+        <li class="on">Ngồi hoặc nằm thoải mái. Tắt bớt đèn, đặt điện thoại xa khỏi tầm tay.</li>
+        <li>Nhắm mắt. Để ý cảm giác bàn chân, rồi thả lỏng chúng.</li>
+        <li>Lần lượt thả lỏng bắp chân, đùi, bụng, vai, cánh tay.</li>
+        <li>Thả lỏng hàm, trán và vùng quanh mắt. Thở chậm và đều.</li>
+        <li>Nếu đầu óc nghĩ sang chuyện khác, nhẹ nhàng quay lại với hơi thở. Không sao cả.</li>
+      </ol><div class="row" style="margin-top:14px"><button class="btn" data-act="gprev">←</button><span class="meta num" id="gnum">1 / 5</span><button class="btn" data-act="gnext">→</button></div></div>
+      <div class="card"><h3>Quiet Timer</h3><svg class="tring" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="6"/><circle id="tarc" cx="60" cy="60" r="52" fill="none" stroke="#9C9BEB" stroke-width="6" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0" transform="rotate(-90 60 60)"/><text id="ttxt" x="60" y="68" text-anchor="middle" fill="#fff" style="font:700 24px 'Space Grotesk'">05:00</text></svg>
+        <div class="row" style="justify-content:center"><button class="pick" data-act="tset" data-v="5" aria-pressed="true">5'</button><button class="pick" data-act="tset" data-v="10" aria-pressed="false">10'</button><button class="pick" data-act="tset" data-v="15" aria-pressed="false">15'</button></div>
+        <div class="row" style="justify-content:center;margin-top:10px"><button class="btn" data-act="tgo" id="tgo">Bắt đầu</button><button class="btn" data-act="treset">Đặt lại</button></div><p class="meta" style="text-align:center;margin-top:8px">Hẹn giờ im lặng, không phát âm thanh.</p></div>
+      <div class="card" style="grid-column:1/-1"><h3>Night Reflection</h3><p class="meta" id="rprompt"></p><textarea id="refl" aria-label="Ghi chú cuối ngày" placeholder="Viết vài dòng cho riêng bạn…"></textarea><div class="row" style="margin-top:10px"><button class="btn" data-act="rsave">Lưu</button><button class="btn" data-act="rnew">Câu gợi ý khác</button><button class="btn" data-act="rclear">Xóa</button><span class="meta">Chỉ lưu trên trình duyệt của bạn.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.arch .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:18px 0 22px}
+.tabs button{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:14px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#205D9D;border-color:#205D9D;color:#fff}
+.agrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px}
+.sub{display:flex;align-items:baseline;gap:14px;margin:64px 0 6px;padding-top:20px;border-top:1px solid var(--line)}
+.sub span{font:700 13px "Space Grotesk";letter-spacing:.12em;color:var(--acc)}.sub h3{font-size:clamp(24px,3vw,32px);margin:0}
+.ocard{display:flex;flex-direction:column;gap:10px}
+.org{display:flex;align-items:center;gap:12px}
+.lgo{flex:none;width:56px;height:56px;border-radius:14px;border:1px dashed rgba(32,93,157,.4);display:grid;place-items:center;font:600 10px/1.2 "Be Vietnam Pro";color:var(--mute);text-align:center;padding:4px;background:#fff}
+.org b{display:block;font:700 16px Sora;color:var(--hd)}.org span{font-size:13px;color:var(--mute)}
+.doc{font:600 17px/1.35 Sora;color:var(--hd);margin:0}
+.t-off{color:#1b5793}.t-peer{color:#8a5a00}.t-vn{color:#0e7a63}
+.ocard .btn,.rcard .btn{align-self:flex-start;margin-top:auto}
+.rcard{display:flex;flex-direction:column;gap:8px}
+.rcard dl{margin:4px 0 0;display:grid;gap:8px}.rcard dt{font:600 12px "Space Grotesk";letter-spacing:.06em;color:var(--acc)}.rcard dd{margin:0;font-size:15px}
+.find{border-left:2px solid #E8C27A;padding-left:10px}
+.doi{font-size:13px;word-break:break-all;margin:0}.doi a{color:var(--acc)}
+.vnstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0}
+.vs{padding:18px 12px;border-radius:18px;background:#fff;border:1px solid var(--line);text-align:center}.vs b{display:block;font:700 clamp(28px,4vw,42px) "Space Grotesk";color:#205D9D}.vs span{font-size:13px;color:var(--mute)}
+.note{font-size:13.5px;color:var(--mute);border-left:2px solid #E8C27A;padding-left:10px;margin:10px 0 22px;max-width:80ch}
+.dyk{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}
+.dyk>article{flex:0 0 min(320px,84%);scroll-snap-align:start;display:flex;flex-direction:column;gap:6px}
+.dyk .stat{font:700 clamp(38px,5vw,52px)/1 "Space Grotesk";color:#205D9D;margin:4px 0}
+.dyk .k{font:600 12px "Space Grotesk";letter-spacing:.1em;color:var(--acc2);margin:0}
+.dyk .btn{margin-top:auto;align-self:flex-start}
+.orbs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:18px 0}
+.orbb{background:none;border:0;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;padding:12px 4px;border-radius:18px;font-size:14px;font-weight:500;text-align:center}
+.orbb i{width:clamp(54px,7vw,80px);aspect-ratio:1;border-radius:50%;filter:blur(.3px);box-shadow:0 0 30px color-mix(in srgb,var(--c) 70%,transparent);transition:transform .4s}
+.orbb:hover i,.orbb[aria-pressed=true] i{transform:scale(1.1)}.orbb[aria-pressed=true]{background:#fff}
+.tlist{list-style:none;margin:0;padding:0}.tlist li{display:flex;gap:10px;justify-content:space-between;align-items:baseline;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.tlist a{color:var(--acc)}
+.sbar{display:grid;grid-template-columns:minmax(0,2fr) repeat(4,minmax(0,1fr)) auto;gap:10px;align-items:end;margin:18px 0 14px}
+.sbar label{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+.res{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.res li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;padding:16px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.res h4{font-size:16px;margin:0;font-weight:600}.res a.btn{grid-row:1/3;grid-column:2;align-self:center}
+mark{background:rgba(232,194,122,.45);color:inherit;border-radius:3px}
+@media(max-width:900px){.sbar{grid-template-columns:repeat(2,minmax(0,1fr))}.sbar .full{grid-column:1/-1}.orbs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.res li{grid-template-columns:1fr}.res a.btn{grid-row:auto;grid-column:1;justify-self:start}.vnstats{grid-template-columns:1fr}}
+</style>
+<section class="sec glow arch" id="archive">
+  <div class="wrap">
+    <div class="mark rev"><b>10</b>SCIENCE ARCHIVE · REFERENCES</div>
+    <h2 class="h2 rev">Beyond the Stars: A Universe of Sleep Science</h2>
+    <p class="lead rev">Khám phá những nghiên cứu, bằng chứng và tri thức khoa học giúp chúng ta hiểu rõ hơn về giấc ngủ và sức khỏe. Mọi tài liệu đều dẫn tới bản gốc để bạn tự kiểm chứng.</p>
+    <div class="row rev" style="margin-top:14px"><a class="btn" href="#official">Official Sources</a><a class="btn" href="#research">Research</a><a class="btn" href="#vietnam">Vietnam</a><a class="btn" href="#search">Search</a></div>
+
+    <div class="sub" id="official"><span>A</span><h3>Official Health Sources</h3></div>
+    <p class="note">Ô logo để trống có chủ ý: hãy chèn file logo chính thức của từng tổ chức (nếu được phép sử dụng) thay vì dùng logo tự vẽ.</p>
+    <div class="agrid" id="offGrid"></div>
+
+    <div class="sub" id="research"><span>B</span><h3>International Scientific Research</h3></div>
+    <div class="tabs" id="rTabs" role="group" aria-label="Lọc theo nhóm chủ đề"></div>
+    <div class="agrid" id="rGrid"></div>
+
+    <div class="sub" id="vietnam"><span>C</span><h3>Vietnam Research</h3></div>
+    <p class="meta">Tỷ lệ học sinh THPT có chất lượng giấc ngủ kém (thang PSQI) trong các nghiên cứu cắt ngang tại Việt Nam:</p>
+    <div class="vnstats"><div class="vs"><b>61,4%</b><span>Tây Ninh · 285 HS</span></div><div class="vs"><b>47,5%</b><span>Đà Nẵng · 737 HS</span></div><div class="vs"><b>33,5%</b><span>Phú Yên · 820 HS</span></div></div>
+    <p class="note">Mỗi nghiên cứu dùng mẫu và thời điểm khác nhau nên không so sánh trực tiếp được. Chưa tìm thấy nghiên cứu đã công bố, kiểm chứng được riêng cho học sinh THCS; mục này sẽ bổ sung khi có tài liệu phù hợp.</p>
+    <div class="agrid" id="vnGrid"></div>
+
+    <div class="sub" id="didyouknow"><span>D</span><h3>Did you know?</h3></div>
+    <div class="dyk" id="dykGrid"></div>
+
+    <div class="sub" id="topics"><span>E</span><h3>Explore by Topic</h3></div>
+    <div class="orbs" id="orbs" role="group" aria-label="Chủ đề"></div>
+    <div class="card" id="tpanel" aria-live="polite"><p class="meta">Chọn một chủ đề ở trên để xem các tài liệu liên quan.</p></div>
+
+    <div class="sub" id="search"><span>F</span><h3>Search &amp; Filter</h3></div>
+    <form class="sbar" id="sform" role="search" onsubmit="return false">
+      <label class="full">Tìm theo tiêu đề, từ khóa, tác giả<input id="fq" type="search" placeholder="VD: memory, REM, học sinh, screen…" autocomplete="off"></label>
+      <label>Chủ đề<select id="ft"></select></label><label>Năm<select id="fy"></select></label><label>Tổ chức / Tạp chí<select id="fo"></select></label><label>Loại nguồn<select id="fs"></select></label>
+      <button class="btn" type="button" id="fclear">Clear Filters</button>
+    </form>
+    <p class="meta" id="fcount" aria-live="polite" style="margin-bottom:12px"></p>
+    <ul class="res" id="fres"></ul>
+  </div>
+</section>
+
+<style>
+.foot{background:#040d1d;border-top:1px solid rgba(67,200,233,.18)}
+.fdisc{max-width:780px;font-size:15px;padding:16px 18px;border-radius:16px;border:1px solid rgba(232,194,122,.35);background:rgba(232,194,122,.06);color:#DCEFFF}
+.fcols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:30px}
+.fcols h4{font-size:15px;color:#43C8E9}.fcols p,.fcols li{font-size:14px;color:#a8bedb}.fcols ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}.fcols a{color:#DCEFFF}
+@media(max-width:800px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:480px){.fcols{grid-template-columns:1fr}}
+.toasts{position:fixed;right:16px;bottom:16px;z-index:80;display:grid;gap:8px;max-width:min(360px,calc(100vw - 32px))}
+.toast{padding:12px 16px;border-radius:16px;background:rgba(16,45,88,.95);border:1px solid #9C9BEB;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.4);animation:tin .4s ease-out}
+@keyframes tin{from{opacity:0;transform:translateY(10px)}}
+.ov{position:fixed;inset:0;z-index:90;display:none;place-items:center;padding:16px;background:rgba(3,10,22,.8);backdrop-filter:blur(8px)}.ov.open{display:grid}
+.dlg{max-width:560px;width:100%;text-align:center;padding:32px 24px;border-radius:28px;border:1px solid #9C9BEB;background:radial-gradient(circle at 50% 0%,rgba(67,200,233,.3),#102D58 60%);max-height:90vh;overflow:auto;color:#F4F8FF;--hd:#fff;--mute:#b9c3e8}
+.burst{width:170px;height:170px;margin:0 auto 10px;border-radius:50%;background:radial-gradient(circle,#fff 0 8%,#43C8E9 22%,rgba(156,155,235,.6) 45%,transparent 70%);animation:bst 2.4s ease-out}
+@keyframes bst{from{transform:scale(.2);opacity:0}60%{opacity:1}}
+</style>
+<footer class="sec foot deep" style="padding-block:70px">
+  <div class="wrap">
+    <a class="logo" href="#home"><i aria-hidden="true"></i>MEDVERSE</a>
+    <p style="font:600 14px 'Space Grotesk';letter-spacing:.2em;color:#43C8E9;margin:.8em 0 1.4em">SLEEP BETTER, LIVE BETTER</p>
+    <p class="fdisc">MEDVERSE is an educational project. Scientific information is presented for learning and awareness purposes and does not replace professional medical advice.</p>
+    <div class="fcols">
+      <div><h4>Scientific Sources</h4><ul><li><a href="#official">Official Health Sources</a></li><li><a href="#research">Research Archive</a></li><li><a href="#vietnam">Vietnam Research</a></li><li><a href="#search">Search &amp; Filter</a></li></ul></div>
+      <div><h4>About MEDVERSE</h4><p>Dự án giáo dục giúp học sinh hiểu khoa học về giấc ngủ và chủ động chăm sóc giấc ngủ của mình.</p></div>
+      <div><h4>Contact</h4><p>Email: <a href="mailto:letrananhkhoa09122009@gmail.com" style="word-break:break-all">letrananhkhoa09122009@gmail.com</a></p></div>
+      <div><h4>Credits</h4><p>Thực hiện: <b style="color:#E8C27A">Triệu Huỳnh Minh Trân</b> – lớp 11A2.</p><p>Nội dung tổng hợp từ CDC, AASM, NICHD, NIH, Bộ Y tế Việt Nam và các bài báo khoa học được trích dẫn trên trang.</p></div>
+    </div>
+  </div>
+</footer>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT"><div class="dlg" id="dlg"></div></div>
+
+<script>
+{
+const I={
+heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M5 12h3l2-3 3 5 2-2h4"/></svg>',
+target:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg>',
+smile:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M8 14c1 1.5 2.4 2 4 2s3-.5 4-2M9 9.5h.01M15 9.5h.01"/></svg>',
+clock:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M4 4l16 16"/></svg>',
+moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/></svg>',
+cup:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 9h11v5a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5V9zM16 10h1.5a2.5 2.5 0 0 1 0 5H16M8 3v3M11 3v3"/></svg>',
+run:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="14" cy="4.5" r="1.8"/><path d="M6 20l3-5 3 2 1-5 3 3h3M9 9l3-2 2 1"/></svg>',
+wave:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 9c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 15c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/></svg>',
+cycle:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/></svg>',
+brain:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3V4zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3V4z"/></svg>',
+micro:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 20h12M9 20a6 6 0 0 0 9-5M10 4h4v7h-4zM12 11v3M8 16h4"/></svg>',
+mol:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="7" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="17" r="2.5"/><path d="M8.3 8.2l2.6 6.6M15.7 8.2l-2.6 6.6M8.5 7h7"/></svg>',
+star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>',
+enc:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 12h18a6 6 0 0 1 6 6v20a5 5 0 0 0-5-5H8zM40 12h-4M40 20h-6M40 28h-4"/></svg>',
+cons:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M34 30A13 13 0 1 1 22 12a10 10 0 0 0 12 18z"/><circle cx="36" cy="12" r="1.6" fill="currentColor"/><circle cx="40" cy="20" r="1.2" fill="currentColor"/></svg>',
+ret:'<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M24 8a12 12 0 0 1 7 21.8V34H17v-4.2A12 12 0 0 1 24 8zM18 39h12M21 43h6"/></svg>'
+};
+document.querySelectorAll('[data-ic]').forEach(el=>{el.innerHTML=I[el.dataset.ic]||''});
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- topics ---------- */
+const TOP={
+memory:{n:'Sleep & Memory',vi:'Giấc ngủ & Trí nhớ',p:'Violet Planet',bg:'radial-gradient(circle at 32% 30%,#d7ccff,#9278F5 45%,#3d2b8a)',c:'#9278F5'},
+brain:{n:'Sleep & Brain',vi:'Giấc ngủ & Não bộ',p:'Cyan Planet',bg:'radial-gradient(circle at 32% 30%,#d6f7ff,#36C9ED 45%,#0e5f7a)',c:'#36C9ED'},
+depriv:{n:'Sleep Deprivation',vi:'Thiếu ngủ',p:'Deep Blue Planet',bg:'radial-gradient(circle at 32% 30%,#8fc0f0,#1767B5 45%,#081f45)',c:'#1767B5'},
+learn:{n:'Sleep & Learning',vi:'Giấc ngủ & Học tập',p:'Golden Planet',bg:'radial-gradient(circle at 32% 30%,#fff1cf,#E5B96B 45%,#8a5d1f)',c:'#E5B96B'},
+teen:{n:'Teen Sleep',vi:'Giấc ngủ tuổi teen',p:'Blue Moon',bg:'radial-gradient(circle at 32% 30%,#ffffff,#DCEBFA 40%,#6f8fb5)',c:'#DCEBFA'},
+habit:{n:'Healthy Habits',vi:'Thói quen lành mạnh',p:'Stardust Planet',bg:'radial-gradient(circle at 70% 70%,rgba(229,185,107,.9) 0 6%,transparent 7%),radial-gradient(circle at 30% 60%,#fff 0 3%,transparent 4%),radial-gradient(circle at 32% 30%,#c9d8f0,#5b6fa8 45%,#1d2752)',c:'#c9d8f0'}
+};
+
+/* ---------- references (verified) ---------- */
+const OFFICIAL='Official Source',PEER='Peer-reviewed Research',VNR='Vietnam Research';
+const REFS=[
+{id:'o1',type:OFFICIAL,org:'CDC',orgFull:'Centers for Disease Control and Prevention (Hoa Kỳ)',title:'Sleep and Health – Healthy Schools',year:null,url:'https://www.cdc.gov/healthy-schools/sleep/',topics:['teen','learn','habit'],desc:'Trang dành cho trường học và phụ huynh: vì sao học sinh cần ngủ đủ, lượng ngủ khuyến nghị theo độ tuổi và những việc gia đình, nhà trường có thể làm để hỗ trợ.',kw:'school students adolescents sleep duration tips'},
+{id:'o2',type:OFFICIAL,org:'AASM',orgFull:'American Academy of Sleep Medicine',title:'Recommended Amount of Sleep for Pediatric Populations: A Consensus Statement of the American Academy of Sleep Medicine',authors:'Paruthi S, Brooks LJ, D\'Ambrosio C, et al.',journal:'Journal of Clinical Sleep Medicine, 12(6):785–786',year:2016,doi:'10.5664/jcsm.5866',url:'https://pmc.ncbi.nlm.nih.gov/articles/PMC4877308/',topics:['teen','habit'],desc:'Đồng thuận của các chuyên gia y học giấc ngủ: trẻ 6–12 tuổi nên ngủ 9–12 giờ, thanh thiếu niên 13–18 tuổi nên ngủ 8–10 giờ mỗi 24 giờ để có sức khỏe tốt nhất.',kw:'recommended hours pediatric teenagers consensus'},
+{id:'o3',type:OFFICIAL,org:'NICHD',orgFull:'Eunice Kennedy Shriver National Institute of Child Health and Human Development (NIH)',title:'Sleep Facts (Fact Sheet)',year:null,url:'https://www.nichd.nih.gov/health/topics/factsheets/sleep',topics:['brain','teen'],desc:'Tóm tắt ngắn gọn các sự thật cơ bản về giấc ngủ: các giai đoạn ngủ, vai trò của giấc ngủ với cơ thể và sự phát triển, cùng các rối loạn giấc ngủ thường gặp.',kw:'facts stages REM NREM development'},
+{id:'o4',type:OFFICIAL,org:'NIH',orgFull:'National Institutes of Health (Hoa Kỳ)',title:'Healthy Sleep',year:null,url:'https://health.nih.gov/health-topics-a-z/healthy-sleep',topics:['brain','depriv','habit'],desc:'Cổng thông tin sức khỏe của NIH về giấc ngủ lành mạnh: vì sao giấc ngủ quan trọng, hậu quả của thiếu ngủ và các thói quen giúp ngủ ngon hơn.',kw:'healthy sleep deprivation habits brain'},
+{id:'o5',type:OFFICIAL,org:'Bộ Y tế',orgFull:'Bộ Y tế Việt Nam',title:'Cổng thông tin điện tử Bộ Y tế',year:null,url:'https://moh.gov.vn/',topics:['habit'],desc:'Cổng thông tin chính thức của Bộ Y tế Việt Nam, nơi tra cứu tin tức, hướng dẫn và văn bản về sức khỏe cộng đồng. Dùng ô tìm kiếm của trang để tìm bài viết về giấc ngủ.',kw:'việt nam bộ y tế sức khỏe'},
+
+{id:'r1',type:PEER,org:'Nature Neuroscience',title:'A deficit in the ability to form new human memories without sleep',authors:'Yoo SS, Hu PT, Gujar N, Jolesz FA, Walker MP',journal:'Nature Neuroscience, 10(3):385–392',year:2007,doi:'10.1038/nn1851',topics:['memory'],sum:'Nhóm nghiên cứu so sánh khả năng ghi nhớ thông tin mới giữa người được ngủ bình thường và người thức trắng một đêm trước đó, kết hợp chụp cộng hưởng từ chức năng (fMRI).',find:'Nhóm thiếu ngủ ghi nhớ thông tin mới kém hơn khoảng 40%; hoạt động của hồi hải mã (vùng não liên quan đến trí nhớ) khi ghi nhớ cũng giảm.',subj:'Người trưởng thành trẻ, khỏe mạnh',kw:'memory encoding hippocampus deprivation trí nhớ'},
+{id:'r2',type:PEER,org:'Nature Reviews Neuroscience',title:'The memory function of sleep',authors:'Diekelmann S, Born J',journal:'Nature Reviews Neuroscience, 11(2):114–126',year:2010,doi:'10.1038/nrn2762',topics:['memory','brain'],sum:'Bài tổng quan hệ thống các bằng chứng về vai trò của giấc ngủ trong việc củng cố trí nhớ.',find:'Giấc ngủ, đặc biệt là ngủ sóng chậm (NREM sâu), giúp củng cố ký ức mới; giấc ngủ REM được cho là góp phần ổn định ký ức.',subj:'Tổng quan nghiên cứu (review) trên người và động vật',kw:'memory consolidation slow-wave REM NREM'},
+{id:'r3',type:PEER,org:'Science',title:'Sleep drives metabolite clearance from the adult brain',authors:'Xie L, Kang H, Xu Q, et al.',journal:'Science, 342(6156):373–377',year:2013,doi:'10.1126/science.1241224',topics:['brain'],sum:'Nghiên cứu đo dòng chảy dịch trong não khi ngủ và khi thức, tìm hiểu cách não "dọn dẹp" chất thải.',find:'Khi ngủ, khoảng kẽ giữa các tế bào não tăng khoảng 60%, giúp đào thải chất thải (như beta-amyloid) nhanh hơn so với lúc thức.',subj:'Chuột trưởng thành (kết quả trên động vật, chưa phải trên người)',kw:'glymphatic clearance brain waste não'},
+{id:'r4',type:PEER,org:'Sleep',title:'The cumulative cost of additional wakefulness: dose-response effects on neurobehavioral functions and sleep physiology from chronic sleep restriction and total sleep deprivation',authors:'Van Dongen HPA, Maislin G, Mullington JM, Dinges DF',journal:'Sleep, 26(2):117–126',year:2003,doi:'10.1093/sleep/26.2.117',topics:['depriv'],sum:'Thí nghiệm trong phòng lab: người tham gia bị giới hạn ở 4, 6 hoặc 8 giờ ngủ mỗi đêm trong 14 ngày, hoặc thức trắng 3 đêm.',find:'Ngủ 6 giờ mỗi đêm trong 14 ngày gây suy giảm nhận thức tương đương thức trắng tới 2 đêm, trong khi người tham gia gần như không nhận ra mức suy giảm của mình.',subj:'48 người trưởng thành khỏe mạnh',kw:'sleep restriction chronic deprivation attention thiếu ngủ'},
+{id:'r5',type:PEER,org:'Child Development',title:'Sleep schedules and daytime functioning in adolescents',authors:'Wolfson AR, Carskadon MA',journal:'Child Development, 69(4):875–887',year:1998,doi:'10.1111/j.1467-8624.1998.tb06149.x',topics:['learn','teen'],sum:'Khảo sát thói quen ngủ và hoạt động ban ngày của học sinh trung học tại Rhode Island (Mỹ).',find:'Học sinh tự báo cáo điểm số thấp hơn có thời gian ngủ ngắn hơn và đi ngủ muộn hơn vào các đêm đi học so với học sinh điểm cao.',subj:'Hơn 3.000 học sinh trung học (Mỹ)',kw:'grades academic performance high school học tập'},
+{id:'r6',type:PEER,org:'Sleep Medicine Reviews',title:'Sleep loss, learning capacity and academic performance',authors:'Curcio G, Ferrara M, De Gennaro L',journal:'Sleep Medicine Reviews, 10(5):323–337',year:2006,doi:'10.1016/j.smrv.2005.11.001',topics:['learn','depriv'],sum:'Bài tổng quan về mối liên hệ giữa giấc ngủ, khả năng học và kết quả học tập.',find:'Thiếu ngủ và chất lượng ngủ kém liên quan đến khả năng học tập và kết quả học tập thấp hơn ở học sinh, sinh viên.',subj:'Tổng quan nghiên cứu (review)',kw:'learning academic performance students review'},
+{id:'r7',type:PEER,org:'Pediatric Clinics of North America',title:'Sleep in adolescents: the perfect storm',authors:'Carskadon MA',journal:'Pediatric Clinics of North America, 58(3):637–647',year:2011,doi:'10.1016/j.pcl.2011.03.003',topics:['teen'],sum:'Bài tổng quan giải thích vì sao tuổi dậy thì là giai đoạn dễ thiếu ngủ.',find:'Ở tuổi dậy thì, đồng hồ sinh học dịch muộn hơn và áp lực buồn ngủ tích lũy chậm hơn; kết hợp với giờ học sớm và thiết bị điện tử, thanh thiếu niên rất dễ thiếu ngủ.',subj:'Tổng quan nghiên cứu về thanh thiếu niên',kw:'adolescents circadian delay puberty tuổi teen'},
+{id:'r8',type:PEER,org:'Pediatrics',title:'Insufficient sleep in adolescents and young adults: an update on causes and consequences',authors:'Owens J; Adolescent Sleep Working Group; Committee on Adolescence',journal:'Pediatrics, 134(3):e921–e932',year:2014,doi:'10.1542/peds.2014-1696',topics:['teen','depriv'],sum:'Báo cáo kỹ thuật của Viện Hàn lâm Nhi khoa Hoa Kỳ (AAP) cập nhật nguyên nhân và hậu quả của thiếu ngủ ở thanh thiếu niên.',find:'Thiếu ngủ ở thanh thiếu niên rất phổ biến và liên quan đến tâm trạng, kết quả học tập, sức khỏe và nguy cơ tai nạn.',subj:'Báo cáo kỹ thuật (technical report)',kw:'adolescents insufficient sleep consequences school start'},
+{id:'r9',type:PEER,org:'PNAS',title:'Evening use of light-emitting eReaders negatively affects sleep, circadian timing, and next-morning alertness',authors:'Chang AM, Aeschbach D, Duffy JF, Czeisler CA',journal:'Proceedings of the National Academy of Sciences, 112(4):1232–1237',year:2015,doi:'10.1073/pnas.1418490112',topics:['habit','brain'],sum:'Thí nghiệm so sánh việc đọc trên thiết bị phát sáng với đọc sách in trong vài giờ trước khi ngủ.',find:'Đọc trên thiết bị phát sáng khiến lâu buồn ngủ hơn, giảm melatonin buổi tối, làm lệch đồng hồ sinh học và giảm độ tỉnh táo sáng hôm sau.',subj:'12 người trưởng thành trẻ (phòng thí nghiệm)',kw:'screen light melatonin phone màn hình điện thoại'},
+{id:'r10',type:PEER,org:'Sleep Medicine Reviews',title:'Screen time and sleep among school-aged children and adolescents: a systematic literature review',authors:'Hale L, Guan S',journal:'Sleep Medicine Reviews, 21:50–58',year:2015,doi:'10.1016/j.smrv.2014.07.007',topics:['habit','teen'],sum:'Tổng quan hệ thống 67 nghiên cứu về thời gian dùng màn hình và giấc ngủ của trẻ em, thanh thiếu niên.',find:'Khoảng 90% số nghiên cứu ghi nhận thời gian dùng màn hình liên quan đến giờ đi ngủ muộn hơn và/hoặc tổng thời gian ngủ ngắn hơn.',subj:'Tổng quan hệ thống 67 nghiên cứu',kw:'screen time devices adolescents màn hình'},
+{id:'r11',type:PEER,org:'Sleep Health',title:'National Sleep Foundation\'s sleep time duration recommendations: methodology and results summary',authors:'Hirshkowitz M, Whiton K, Albert SM, et al.',journal:'Sleep Health, 1(1):40–43',year:2015,doi:'10.1016/j.sleh.2014.12.010',topics:['teen','habit'],sum:'Hội đồng chuyên gia đánh giá tài liệu khoa học để đưa ra khuyến nghị thời lượng ngủ theo độ tuổi.',find:'Khuyến nghị 9–11 giờ cho trẻ 6–13 tuổi, 8–10 giờ cho tuổi 14–17 và 7–9 giờ cho người trẻ 18–25 tuổi.',subj:'Hội đồng chuyên gia, đánh giá tài liệu',kw:'recommended duration hours age thời lượng'},
+
+{id:'v1',type:VNR,org:'Tạp chí Y học Cộng đồng',title:'Sleep quality and associated factors among high school students in Tay Ninh Province: a cross-sectional study',authors:'Tran Gia Huy, Lam Minh An, Le Hoang Vi, Hoang Nguyen Anh Tri và cộng sự',journal:'Tạp chí Y học Cộng đồng, Tập 66, Số 3',year:2025,url:'https://tapchiyhcd.vn/index.php/yhcd/article/view/2602',topics:['teen'],sum:'Nghiên cứu cắt ngang tại Trường THPT Chuyên Hoàng Lê Kha (Tây Ninh), từ tháng 2 đến tháng 6/2023, dùng thang PSQI.',find:'61,4% học sinh có chất lượng giấc ngủ kém.',subj:'285 học sinh THPT',kw:'THPT tây ninh PSQI học sinh'},
+{id:'v2',type:VNR,org:'Tạp chí Y học Cộng đồng',title:'Sleep quality among adolescents aged 15–17 in Da Nang, 2024: a cross-sectional study',authors:'Tran Danh Tien Thinh, Nguyen Thi Minh Phuong, Nguyen Nhu Ngoc, Nguyen Thai Minh Phuong',journal:'Tạp chí Y học Cộng đồng, Tập 65 (số tiếng Anh)',year:2024,doi:'10.52163/yhc.v65i13.1801',topics:['teen','learn'],sum:'Nghiên cứu mô tả cắt ngang tại Trường THPT Hòa Vang (Đà Nẵng), xét cả áp lực học tập, học thêm và kỳ vọng của gia đình.',find:'47,5% học sinh có chất lượng giấc ngủ kém và có xu hướng xấu đi theo tuổi: điểm PSQI trung bình 5,5 (lớp 10), 6,1 (lớp 11), 6,4 (lớp 12). Phần lớn học sinh đi ngủ khá muộn.',subj:'737 học sinh 15–17 tuổi',kw:'THPT đà nẵng PSQI lớp 11 học thêm'},
+{id:'v3',type:VNR,org:'VJOL – Tạp chí khoa học Việt Nam trực tuyến',title:'Association between sleep quality and internet addiction in high school students',authors:'Vinh Ba Tran, Vinh Chi Le, Tu Tien Tue Nguyen, Tuan Nhat Pham',journal:'Đăng trên VJOL ngày 23/10/2022',year:2022,url:'https://vjol.vista.gov.vn/TCYDHCM/en/article/view/72663',topics:['teen','habit'],sum:'Nghiên cứu cắt ngang tại thị xã Đông Hòa (Phú Yên), tháng 4/2021, dùng thang PSQI và thang đo nghiện Internet rút gọn (s-IAT).',find:'33,5% học sinh có chất lượng ngủ kém; 21% có dấu hiệu nghiện Internet. Nghiện Internet liên quan đến chất lượng ngủ kém (OR = 2,98) sau khi hiệu chỉnh các yếu tố khác.',subj:'820 học sinh THPT',kw:'internet addiction phú yên THPT mạng'},
+{id:'v4',type:VNR,org:'Healthcare (Basel)',title:'Electronic device use before bedtime and sleep quality among university students',authors:'Xem danh sách tác giả trên PubMed (PMID 34574865)',journal:'Healthcare (Basel), 9(9):1091',year:2021,doi:'10.3390/healthcare9091091',topics:['habit'],sum:'Khảo sát sinh viên đại học Việt Nam từ ba khoa về việc dùng thiết bị điện tử trước giờ ngủ và chất lượng giấc ngủ.',find:'48,8% sinh viên ngủ kém; 98,1% dùng ít nhất một thiết bị điện tử mỗi ngày trong 2 giờ trước khi ngủ. Dùng thiết bị gần giờ ngủ quá 30 phút liên quan đến chất lượng ngủ kém hơn.',subj:'369 sinh viên đại học',kw:'sinh viên điện thoại thiết bị điện tử university'}
+];
+REFS.forEach(r=>{if(!r.url&&r.doi)r.url='https://doi.org/'+r.doi});
+
+/* ---------- six knowledge items ---------- */
+const KN=[
+{ic:'cycle',t:'Giấc ngủ là gì?',big:'NREM + REM',p:'Mỗi đêm, não lần lượt đi qua giấc ngủ NREM (từ nông đến sâu) và giấc ngủ REM, lặp lại nhiều chu kỳ. Giấc mơ rõ nét nhất thường xảy ra trong giai đoạn REM.',src:'NICHD – Sleep Facts; NIH – Healthy Sleep'},
+{ic:'clock',t:'Cần ngủ bao nhiêu?',big:'8–10 giờ',p:'Thanh thiếu niên 13–18 tuổi nên ngủ 8–10 giờ mỗi 24 giờ; trẻ 6–12 tuổi cần 9–12 giờ.',src:'AASM, Paruthi et al., 2016'},
+{ic:'star',t:'Giấc ngủ & trí nhớ',big:'Củng cố',p:'Trong lúc ngủ, não củng cố những gì đã học trong ngày. Thức trắng trước buổi học cũng làm giảm khả năng ghi nhớ thông tin mới.',src:'Diekelmann & Born, 2010; Yoo et al., 2007'},
+{ic:'brain',t:'Giấc ngủ & não bộ',big:'Dọn dẹp',p:'Nghiên cứu trên chuột cho thấy khi ngủ, não đào thải chất thải hiệu quả hơn lúc thức.',src:'Xie et al., Science, 2013'},
+{ic:'micro',t:'Thiếu ngủ ảnh hưởng gì?',big:'Tích lũy',p:'Ngủ thiếu kéo dài làm giảm tập trung và phản xạ dần dần, và người thiếu ngủ thường không tự nhận ra mình đang giảm sút.',src:'Van Dongen et al., Sleep, 2003'},
+{ic:'moon',t:'Thói quen ngủ lành mạnh',big:'Đều đặn',p:'Đi ngủ và thức dậy cùng giờ, kể cả cuối tuần; giữ phòng ngủ yên tĩnh, tối, mát; hạn chế màn hình trước giờ ngủ.',src:'CDC – Sleep and Health; Chang et al., PNAS, 2015'}
+];
+
+/* ---------- did you know ---------- */
+const DYK=[
+{k:'Sleep is not a pause',stat:'Não vẫn làm việc',t:'Ngủ không phải là “tắt máy”',p:'Khi ngủ, não chuyển qua lại giữa NREM và REM theo chu kỳ, và vẫn hoạt động tích cực trong suốt đêm.',src:'NICHD – Sleep Facts; NIH – Healthy Sleep',topic:'brain'},
+{k:'The Memory Connection',stat:'~40%',t:'Thiếu ngủ, khó ghi nhớ bài mới',p:'Sau một đêm thức trắng, người tham gia ghi nhớ thông tin mới kém hơn khoảng 40% so với nhóm được ngủ.',src:'Yoo et al., Nature Neuroscience, 2007',topic:'memory'},
+{k:'Inside Your Brain',stat:'~60%',t:'Não “mở rộng đường” khi ngủ',p:'Ở chuột, khoảng kẽ giữa các tế bào não tăng khoảng 60% khi ngủ, giúp đào thải chất thải nhanh hơn. Đây là kết quả trên động vật.',src:'Xie et al., Science, 2013',topic:'brain'},
+{k:'The REM Mystery',stat:'REM',t:'Giai đoạn của những giấc mơ',p:'REM là giai đoạn mơ rõ nét nhất. Các nhà khoa học cho rằng REM góp phần ổn định ký ức, nhưng vai trò đầy đủ của nó vẫn đang được nghiên cứu.',src:'NICHD – Sleep Facts; Diekelmann & Born, 2010',topic:'memory'},
+{k:'The Cost of Sleep Deprivation',stat:'14 × 6h',t:'Thiếu một chút, nhưng mỗi đêm',p:'Ngủ 6 giờ mỗi đêm trong 14 ngày làm suy giảm nhận thức tương đương thức trắng tới 2 đêm, và người tham gia gần như không nhận ra.',src:'Van Dongen et al., Sleep, 2003',topic:'depriv'},
+{k:'Teen Sleep Science',stat:'8–10h',t:'Tuổi teen cần nhiều hơn bạn nghĩ',p:'Thanh thiếu niên cần 8–10 giờ ngủ, trong khi đồng hồ sinh học tuổi dậy thì lại khiến các bạn buồn ngủ muộn hơn.',src:'AASM, 2016; Carskadon, 2011',topic:'teen'}
+];
+
+/* ---------- questions ---------- */
+const Q={
+d1a:{q:'Theo AASM, thanh thiếu niên 13–18 tuổi nên ngủ bao nhiêu giờ mỗi 24 giờ?',o:['6–7 giờ','8–10 giờ','11–13 giờ'],a:1,ex:'AASM khuyến nghị 8–10 giờ cho tuổi 13–18 (Paruthi et al., 2016).'},
+d1b:{q:'Hai loại giấc ngủ chính mà não luân phiên mỗi đêm là gì?',o:['NREM và REM','Alpha và Beta','Ngủ trưa và ngủ đêm'],a:0,ex:'Giấc ngủ gồm NREM (nông đến sâu) và REM, lặp lại theo chu kỳ (NICHD).'},
+d5a:{q:'Giai đoạn nào thường gắn với những giấc mơ rõ nét nhất?',o:['NREM nông','NREM sâu','REM'],a:2,ex:'Giấc mơ sống động nhất thường xảy ra trong giấc ngủ REM (NICHD – Sleep Facts).'},
+d5b:{q:'Ngủ sóng chậm (NREM sâu) được cho là đặc biệt quan trọng với điều gì?',o:['Củng cố ký ức mới','Tạo ra giấc mơ','Giúp tỉnh dậy nhanh'],a:0,ex:'Tổng quan của Diekelmann & Born (2010) cho thấy ngủ sóng chậm hỗ trợ củng cố trí nhớ.'},
+d5c:{q:'Trong một đêm, NREM và REM diễn ra như thế nào?',o:['Mỗi loại chỉ xuất hiện một lần','Luân phiên thành nhiều chu kỳ','Chỉ có REM vào cuối tuần'],a:1,ex:'Não đi qua nhiều chu kỳ NREM → REM trong một đêm (NICHD; NIH).'},
+d5d:{q:'Sau một đêm thức trắng, khả năng ghi nhớ thông tin mới giảm khoảng bao nhiêu (Yoo et al., 2007)?',o:['~5%','~40%','~90%'],a:1,ex:'Nhóm thiếu ngủ ghi nhớ kém hơn khoảng 40%, kèm giảm hoạt động hồi hải mã.'},
+d5e:{q:'Vai trò của giấc ngủ REM với trí nhớ hiện được hiểu như thế nào?',o:['Đã được giải thích hoàn toàn','Được cho là góp phần ổn định ký ức, vẫn đang nghiên cứu','Không liên quan gì đến trí nhớ'],a:1,ex:'Các bằng chứng gợi ý REM góp phần ổn định ký ức, nhưng cơ chế vẫn đang được nghiên cứu (Diekelmann & Born, 2010).'},
+d7a:{q:'Trong nghiên cứu trên chuột của Xie et al. (2013), khi ngủ khoảng kẽ giữa tế bào não thay đổi thế nào?',o:['Giảm khoảng 60%','Tăng khoảng 60%','Không thay đổi'],a:1,ex:'Khoảng kẽ tăng khoảng 60%, giúp dọn chất thải nhanh hơn. Lưu ý: kết quả trên chuột.'},
+d7b:{q:'Ngủ 6 giờ/đêm trong 14 ngày gây suy giảm tương đương điều gì (Van Dongen et al., 2003)?',o:['Không ảnh hưởng gì','Thức trắng tới 2 đêm','Ngủ thêm 1 giờ'],a:1,ex:'Suy giảm nhận thức tương đương thức trắng tới 2 đêm, dù người tham gia gần như không nhận ra.'},
+d7c:{q:'Đọc trên thiết bị phát sáng trước khi ngủ đã được ghi nhận gây ra điều gì (Chang et al., 2015)?',o:['Giảm melatonin và lâu buồn ngủ hơn','Ngủ sâu hơn','Tỉnh táo hơn sáng hôm sau'],a:0,ex:'Thiết bị phát sáng làm giảm melatonin, lâu buồn ngủ hơn và giảm tỉnh táo sáng hôm sau.'},
+d7d:{q:'Vì sao thanh thiếu niên thường buồn ngủ muộn hơn trẻ nhỏ?',o:['Vì lười','Vì đồng hồ sinh học dịch muộn ở tuổi dậy thì','Vì ăn tối muộn'],a:1,ex:'Ở tuổi dậy thì, đồng hồ sinh học dịch muộn hơn (Carskadon, 2011).'},
+d7e:{q:'Thói quen nào được CDC khuyên để có giấc ngủ tốt?',o:['Ngủ bù thật nhiều vào cuối tuần','Đi ngủ và thức dậy cùng giờ, kể cả cuối tuần','Để điện thoại cạnh gối'],a:1,ex:'CDC khuyên giữ lịch ngủ đều đặn mỗi ngày, kể cả cuối tuần.'},
+s1:{q:'Tổng quan của Hale & Guan (2015) cho thấy bao nhiêu nghiên cứu ghi nhận màn hình liên quan đến ngủ muộn hoặc ngủ ít?',o:['Khoảng 10%','Khoảng 50%','Khoảng 90%'],a:2,ex:'Khoảng 90% trong 67 nghiên cứu ghi nhận mối liên hệ bất lợi.'},
+s2:{q:'National Sleep Foundation khuyến nghị tuổi 14–17 ngủ bao lâu?',o:['7–9 giờ','8–10 giờ','10–12 giờ'],a:1,ex:'Khuyến nghị 8–10 giờ cho tuổi 14–17 (Hirshkowitz et al., 2015).'},
+s3:{q:'Wolfson & Carskadon (1998) nhận thấy học sinh điểm thấp hơn thường…',o:['Ngủ ít hơn và đi ngủ muộn hơn','Ngủ nhiều hơn','Không khác biệt'],a:0,ex:'Học sinh tự báo cáo điểm thấp hơn ngủ ít hơn và đi ngủ muộn hơn vào đêm đi học.'},
+s4:{q:'Phòng ngủ phù hợp cho giấc ngủ nên như thế nào (CDC)?',o:['Sáng đèn, có TV','Yên tĩnh, tối, thư giãn, nhiệt độ dễ chịu','Nóng và ồn'],a:1,ex:'CDC khuyên phòng ngủ yên tĩnh, tối, thư giãn và có nhiệt độ dễ chịu.'},
+s5:{q:'Trong nghiên cứu sinh viên Việt Nam (Healthcare, 2021), thói quen nào liên quan đến ngủ kém hơn?',o:['Dùng thiết bị điện tử gần giờ ngủ quá 30 phút','Đọc sách giấy','Tập thể dục'],a:0,ex:'Dùng thiết bị gần giờ ngủ quá 30 phút liên quan đến chất lượng ngủ kém hơn.'},
+s6:{q:'Tỷ lệ học sinh THPT ngủ kém trong nghiên cứu tại Đà Nẵng (2024) là bao nhiêu?',o:['12,5%','47,5%','85%'],a:1,ex:'47,5% trong 737 học sinh 15–17 tuổi tại THPT Hòa Vang.'}
+};
+const MF=[
+{q:'Khi ngủ, não “tắt” hoàn toàn để nghỉ.',a:false,ex:'Sai. Não vẫn hoạt động tích cực, luân phiên các giai đoạn NREM và REM (NICHD; NIH).'},
+{q:'Đồng hồ sinh học tuổi dậy thì khiến teen có xu hướng buồn ngủ muộn hơn.',a:true,ex:'Đúng. Carskadon (2011) mô tả sự dịch muộn của đồng hồ sinh học ở tuổi dậy thì.'},
+{q:'Ánh sáng từ thiết bị điện tử trước giờ ngủ có thể làm giảm melatonin.',a:true,ex:'Đúng. Chang et al. (2015) ghi nhận melatonin buổi tối giảm khi đọc trên thiết bị phát sáng.'},
+{q:'Người thiếu ngủ kéo dài luôn tự nhận ra mình đang giảm sút.',a:false,ex:'Sai. Trong Van Dongen et al. (2003), người tham gia gần như không nhận ra mức suy giảm của mình.'},
+{q:'Học sinh THPT chỉ cần ngủ 6 tiếng là đủ.',a:false,ex:'Sai. AASM khuyến nghị 8–10 giờ cho tuổi 13–18.'},
+{q:'Giấc ngủ giúp củng cố những gì bạn học trong ngày.',a:true,ex:'Đúng. Đây là kết luận của tổng quan Diekelmann & Born (2010).'},
+{q:'Ngủ bù thật nhiều cuối tuần là cách tốt nhất để giữ giấc ngủ khỏe.',a:false,ex:'Sai. CDC khuyên giữ giờ ngủ và giờ dậy đều đặn, kể cả cuối tuần; thiếu ngủ còn tích lũy dần (Van Dongen, 2003).'},
+{q:'Một số nghiên cứu tại Việt Nam ghi nhận tỷ lệ đáng kể học sinh THPT có chất lượng ngủ kém.',a:true,ex:'Đúng. Ví dụ 61,4% (Tây Ninh), 47,5% (Đà Nẵng), 33,5% (Phú Yên), đo bằng thang PSQI.'}
+];
+MF.forEach((m,i)=>Q['mf'+i]={q:m.q,o:['Fact – Đúng','Myth – Sai'],a:m.a?0:1,ex:m.ex});
+
+/* ---------- missions ---------- */
+const MS=[
+{n:1,name:'Discover Your Sleep',vi:'Khám phá giấc ngủ của bạn',topic:'teen',ic:'clock',desc:'Nhìn lại giờ ngủ của bạn, tìm hiểu thời lượng ngủ khuyến nghị và làm mini quiz.',steps:{survey:'Trả lời về thói quen ngủ',learn:'Tìm hiểu thời lượng khuyến nghị',quiz:'Mini quiz'},pts:'20 + 10'},
+{n:2,name:'Digital Detox',vi:'Tạm rời màn hình',topic:'habit',ic:'moon',desc:'Tìm hiểu ảnh hưởng của màn hình trước giờ ngủ và thử một khoảng thư giãn không thiết bị.',steps:{learn:'Tìm hiểu ảnh hưởng của màn hình',commit:'Chọn thời gian thử nghiệm',reflect:'Ghi nhận cảm nhận'},pts:'20'},
+{n:3,name:'Build Your Sleep Routine',vi:'Xây lịch sinh hoạt',topic:'habit',ic:'cycle',desc:'Dùng Sleep Planner: chọn giờ thức dậy, tính giờ đi ngủ phù hợp với lịch học.',steps:{plan:'Lập và lưu lịch ngủ'},pts:'20'},
+{n:4,name:'Calm Your Mind',vi:'Làm dịu tâm trí',topic:'brain',ic:'brain',desc:'Vào Calm Space, hoàn thành một bài thở nhẹ và tìm hiểu vì sao thư giãn giúp dễ ngủ.',steps:{breathe:'Bài thở 5 nhịp',learn:'Thư giãn và giấc ngủ'},pts:'20'},
+{n:5,name:'Sleep Science Challenge',vi:'Thử thách khoa học',topic:'memory',ic:'micro',desc:'Trả lời 5 câu về NREM và REM, khám phá mối liên hệ giữa giấc ngủ và trí nhớ.',steps:{quiz:'5 câu hỏi NREM & REM',learn:'Giấc ngủ và trí nhớ'},pts:'20 + 25'},
+{n:6,name:'Healthy Habit Quest',vi:'Thói quen lành mạnh',topic:'habit',ic:'star',desc:'Tìm hiểu môi trường ngủ phù hợp và chọn những thói quen tích cực trước giờ ngủ.',steps:{env:'Môi trường ngủ phù hợp',checklist:'Checklist thói quen'},pts:'20 + 10'},
+{n:7,name:'The Final Galaxy',vi:'Thiên hà cuối cùng',topic:'learn',ic:'mol',desc:'Bài kiểm tra tổng hợp, xem lại hành trình, nhận huy hiệu và mở khóa thiên hà.',steps:{quiz:'Bài kiểm tra tổng hợp',review:'Xem lại hành trình 7 ngày'},pts:'20 + 25 + 30'}
+];
+const QSET={1:['d1a','d1b'],5:['d5a','d5b','d5c','d5d','d5e'],7:['d7a','d7b','d7c','d7d','d7e']};
+const BADGES=[
+{id:'first',n:'First Light',d:'Hoàn thành nhiệm vụ đầu tiên',c:'#36C9ED',t:()=>Object.keys(st.done).length>=1},
+{id:'explorer',n:'Sleep Explorer',d:'Khám phá 3 chủ đề',c:'#9278F5',t:()=>Object.keys(st.topics).length>=3},
+{id:'brain',n:'Brain Master',d:'Hoàn thành Sleep Science Challenge',c:'#9278F5',t:()=>!!st.done[5]},
+{id:'habit',n:'Habit Builder',d:'Hoàn thành Day 3 và Day 6',c:'#E5B96B',t:()=>!!(st.done[3]&&st.done[6])},
+{id:'guardian',n:'Galaxy Guardian',d:'Hoàn thành hành trình 7 ngày',c:'#E5B96B',t:()=>!!st.done[7]}
+];
+const HABITS=[
+{t:'Đi ngủ và thức dậy cùng giờ, kể cả cuối tuần',g:1},
+{t:'Cất điện thoại ra xa giường trước giờ ngủ',g:1},
+{t:'Giữ phòng ngủ tối, yên tĩnh và mát',g:1},
+{t:'Tránh cà phê, trà đặc vào buổi chiều tối',g:1},
+{t:'Vận động thể chất vào ban ngày',g:1},
+{t:'Đọc sách giấy hoặc nghe nhạc nhẹ trước khi ngủ',g:1},
+{t:'Uống cà phê để thức khuya ôn bài',g:0,why:'Caffeine buổi tối gây khó ngủ; nghiên cứu sinh viên Việt Nam (2021) ghi nhận cà phê sau 4 giờ chiều liên quan đến ngủ kém.'},
+{t:'Lướt mạng xã hội trên giường cho dễ ngủ',g:0,why:'Dùng thiết bị gần giờ ngủ liên quan đến ngủ muộn hơn và ngủ kém hơn (Hale & Guan, 2015).'},
+{t:'Ngủ bù thật nhiều vào sáng Chủ nhật',g:0,why:'CDC khuyên giữ giờ thức dậy đều đặn cả cuối tuần.'}
+];
+const ROUTINE=[
+{id:'hw',t:'Hoàn thành bài tập, chuẩn bị đồ cho ngày mai'},
+{id:'dev',t:'Cất điện thoại và tắt các thiết bị điện tử'},
+{id:'bath',t:'Tắm nước ấm, đánh răng, vệ sinh cá nhân'},
+{id:'read',t:'Đọc sách giấy hoặc thư giãn nhẹ'},
+{id:'light',t:'Tắt đèn và lên giường đúng giờ đã định'}
+];
+
+
+
+/* ---------- state ---------- */
+const KEY='medverse-sleepquest-v1';
+const fresh=()=>({pts:0,aw:{},done:{},steps:{},ans:{},badges:{},topics:{},best:0,d1:null,d2:{},plan:null,d6:{},breathed:false});
+let st=(()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.aw)return Object.assign(fresh(),s)}catch(e){}return fresh()})();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+let cur=1,justDone=0;
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('toasts').appendChild(t);setTimeout(()=>t.remove(),3600)}
+function award(k,p){if(st.aw[k])return false;st.aw[k]=p;st.pts+=p;toast('+'+p+' Star Points');return true}
+const avail=n=>n===1||!!st.done[n-1];
+function explore(t){if(!st.topics[t]){st.topics[t]=1;save();checkBadges();renderTracker()}}
+function checkBadges(){BADGES.forEach(b=>{if(!st.badges[b.id]&&b.t()){st.badges[b.id]=1;toast('Huy hiệu mới: '+b.n)}});save()}
+function step(n,s){if(!avail(n))return;st.steps[n]=st.steps[n]||{};if(st.steps[n][s])return;st.steps[n][s]=1;save();checkMission(n);renderQuest()}
+function checkMission(n){const m=MS[n-1];if(st.done[n])return;if(Object.keys(m.steps).every(k=>st.steps[n]&&st.steps[n][k])){st.done[n]=1;justDone=n;award('m'+n,20);toast('Hoàn thành Day '+n+': '+m.name+'. Một vùng mơ đã sáng!');if(n<7)st.topics[m.topic]=1;else{Object.keys(TOP).forEach(t=>st.topics[t]=1);award('bonus',30)}save();checkBadges();if(n<7)cur=n+1;if(n===7)setTimeout(finalScreen,700)}}
+
+/* ---------- 02 brain: cycle ---------- */
+const STG=[
+{k:'N1',name:'NREM Stage 1',c:'#9fd9ff',sub:'Chuyển sang ngủ',tag:'Ngủ nông',pts:['Giai đoạn chuyển từ thức sang ngủ, kéo dài vài phút.','Nhịp tim, nhịp thở và cử động mắt chậm lại; cơ bắp bắt đầu thả lỏng, đôi khi giật nhẹ.','Rất dễ bị đánh thức.']},
+{k:'N2',name:'NREM Stage 2',c:'#43C8E9',sub:'Ngủ nông ổn định',tag:'Chiếm nhiều thời gian nhất',pts:['Nhịp tim, nhịp thở chậm hơn nữa; thân nhiệt giảm; cử động mắt dừng lại.','Sóng não chậm dần, xen những đợt hoạt động ngắn gọi là sleep spindles.','Qua các chu kỳ, ta dành nhiều thời gian ở giai đoạn này hơn các giai đoạn khác.']},
+{k:'N3',name:'NREM Stage 3',c:'#205D9D',sub:'Ngủ sâu, sóng chậm',tag:'Nhiều hơn ở nửa đầu đêm',pts:['Giấc ngủ sâu cần thiết để thức dậy thấy sảng khoái; nhịp tim, nhịp thở chậm nhất.','Sóng não chậm, biên độ lớn (slow waves). Rất khó bị đánh thức.','Ngủ sóng chậm hỗ trợ củng cố trí nhớ.']},
+{k:'REM',name:'REM Sleep',c:'#9C9BEB',sub:'Mắt chuyển động nhanh',tag:'Dài dần về sáng',pts:['Xuất hiện lần đầu khoảng 90 phút sau khi ngủ; mắt chuyển động nhanh dưới mí.','Sóng não gần giống lúc thức; nhịp thở, nhịp tim tăng. Phần lớn giấc mơ xảy ra ở đây.','Cơ tay chân tạm thời bất động để ta không “diễn” theo giấc mơ.']}
+];
+let sel=0;
+function arcPath(cx,cy,r,a0,a1){const p=a=>[cx+r*Math.cos((a-90)*Math.PI/180),cy+r*Math.sin((a-90)*Math.PI/180)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return `M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 ${a1-a0>180?1:0} 1 ${x1.toFixed(1)} ${y1.toFixed(1)}`}
+function renderCycle(){const C=300,R=205,span=[[0,60],[60,180],[180,260],[260,360]];let s=`<svg viewBox="0 0 600 600" role="group" aria-label="Sơ đồ chu kỳ giấc ngủ, chọn một giai đoạn"><defs><radialGradient id="cg"><stop offset="0" stop-color="#9C9BEB" stop-opacity=".35"/><stop offset="1" stop-color="#102D58" stop-opacity="0"/></radialGradient></defs><circle cx="300" cy="300" r="270" fill="url(#cg)"/><circle cx="300" cy="300" r="${R}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="30"/>`;
+STG.forEach((g,i)=>{const[a,b]=span[i],m=(a+b)/2,lx=C+(R+62)*Math.cos((m-90)*Math.PI/180),ly=C+(R+62)*Math.sin((m-90)*Math.PI/180);
+s+=`<g class="seg ${i===sel?'on':''}" style="--c:${g.c}" data-act="stage" data-i="${i}" tabindex="0" role="button" aria-label="${g.name}"><path class="arc" d="${arcPath(C,C,R,a+2,b-2)}" fill="none" stroke="${g.c}" stroke-width="30" stroke-linecap="round"/><text class="seglab" x="${lx.toFixed(0)}" y="${(ly+2).toFixed(0)}" text-anchor="middle">${g.k}</text><text class="segsub" x="${lx.toFixed(0)}" y="${(ly+19).toFixed(0)}" text-anchor="middle">${g.sub}</text></g>`});
+s+=`<g transform="translate(300 300) scale(.42) translate(-325 -200)" fill="none" stroke="#DCEFFF" stroke-width="3" opacity=".8"><path d="M150 200 C 115 140 160 70 240 66 C 280 30 370 32 410 74 C 480 78 520 140 500 196 C 528 246 486 300 432 292 C 410 328 344 336 314 304 C 282 330 216 326 200 290 C 140 298 120 250 150 200 Z"/><path d="M240 66 C 230 110 270 120 262 160 M410 74 C 380 110 420 140 392 176 M330 46 C 320 90 350 104 340 140 M200 290 C 230 260 210 230 250 210 M314 304 C 320 268 290 250 318 220 M432 292 C 410 260 440 236 420 206" opacity=".7"/></g><text x="300" y="400" text-anchor="middle" style="font:600 13px 'Space Grotesk';letter-spacing:.12em" fill="#b9c3e8">~90 PHÚT / CHU KỲ</text></svg>`;
+$('cyc').innerHTML=s;
+const g=STG[sel];$('spanel').innerHTML=`<div class="tagrow"><span class="tag" style="color:${g.c}">${g.k==='REM'?'REM':'NREM'}</span><span class="tag" style="color:#E8C27A">${g.tag}</span></div><h3 style="font-size:28px">${g.name}</h3><svg class="wave" viewBox="0 0 520 90" preserveAspectRatio="none" aria-label="Minh họa dạng sóng não ${g.k}" role="img"><path d="${wave(g.k)}" fill="none" stroke="${g.c}" stroke-width="2"/></svg><p class="meta" style="margin-bottom:10px">Dạng sóng não minh họa, không phải bản ghi thật.</p><ul>${g.pts.map(p=>`<li>${p}</li>`).join('')}</ul><div class="stabs">${STG.map((x,i)=>`<button type="button" data-act="stage" data-i="${i}" aria-pressed="${i===sel}">${x.k}</button>`).join('')}</div><p class="src">Nguồn: NINDS (NIH) – Brain Basics: Understanding Sleep; NICHD – Sleep Facts; Diekelmann &amp; Born, 2010</p>`}
+function wave(k){let d='M0 45';let seed=k.length*7+k.charCodeAt(0);const r=()=>(seed=(seed*9301+49297)%233280)/233280;
+for(let x=2;x<=520;x+=2){let y=45;if(k==='N1')y+=Math.sin(x/9)*10+(r()-.5)*6;else if(k==='N2'){y+=Math.sin(x/8)*9+(r()-.5)*5;if(x>150&&x<230)y+=Math.sin(x/2.2)*10*Math.sin((x-150)/80*Math.PI);if(x>330&&x<380)y+=Math.sin((x-330)/50*Math.PI*2)*-28}else if(k==='N3')y+=Math.sin(x/26)*30+(r()-.5)*5;else y+=Math.sin(x/4)*6+(r()-.5)*12;d+=` L${x} ${y.toFixed(1)}`}return d}
+function renderHypno(){const svg=$('hypno');const W=svg.clientWidth||900,H=190,lv={W:0,REM:1,N1:2,N2:3,N3:4},rows=['Thức','REM','N1','N2','N3'];
+const seq=[['W',.1],['N1',.15],['N2',.5],['N3',.7],['N2',.2],['REM',.15],['N2',.4],['N3',.55],['N2',.2],['REM',.3],['N1',.1],['N2',.6],['N3',.2],['N2',.3],['REM',.45],['N2',.7],['REM',.6],['N1',.1],['N2',.5],['REM',.75],['W',.1]];
+const tot=seq.reduce((a,b)=>a+b[1],0),L=W<520?40:60,pw=W-L-10,y=l=>16+l*((H-46)/4);let x=L,d='';
+seq.forEach(([s,t],i)=>{const w=t/tot*pw;d+=(i?` L${x.toFixed(1)} ${y(lv[s])}`:`M${x} ${y(lv[s])}`)+` L${(x+w).toFixed(1)} ${y(lv[s])}`;x+=w});
+let s=rows.map((r,i)=>`<text x="0" y="${y(i)+4}" style="font:500 11px 'Be Vietnam Pro'" fill="#b9c3e8">${r}</text><line x1="${L}" x2="${W-10}" y1="${y(i)}" y2="${y(i)}" stroke="rgba(255,255,255,.06)"/>`).join('');
+x=L;seq.forEach(([s2,t])=>{const w=t/tot*pw;if(s2==='REM')s+=`<rect x="${x.toFixed(1)}" y="${y(1)-6}" width="${w.toFixed(1)}" height="12" rx="4" fill="#9C9BEB" opacity=".55"/>`;x+=w});
+s+=`<path d="${d}" fill="none" stroke="#43C8E9" stroke-width="2" stroke-linejoin="round"/>`;
+for(let h=0;h<=8;h+=W<520?2:1)s+=`<text x="${(L+h/8*pw).toFixed(0)}" y="${H-6}" text-anchor="middle" style="font:500 11px 'Space Grotesk'" fill="#b9c3e8">${h}h</text>`;
+svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s}
+
+/* ---------- 04 split ---------- */
+$('cut').addEventListener('input',e=>$('split').style.setProperty('--cut',e.target.value+'%'));
+(()=>{const sp=$('split');let drag=false;const mv=e=>{const r=sp.getBoundingClientRect(),v=Math.max(5,Math.min(95,(e.clientX-r.left)/r.width*100));sp.style.setProperty('--cut',v+'%');$('cut').value=Math.round(v)};
+sp.addEventListener('pointerdown',e=>{if(innerWidth<=760)return;drag=true;mv(e)});addEventListener('pointermove',e=>{if(drag)mv(e)});addEventListener('pointerup',()=>drag=false)})();
+
+/* ---------- 05 planner + clock ---------- */
+const toMin=t=>{const[h,m]=t.split(':').map(Number);return h*60+m},fmt=m=>{m=((m%1440)+1440)%1440;return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0')};
+function planCalc(){const w=$('pw').value||'06:00',h=+$('ph').value;const bed=toMin(w)-h*60-15;return{w,h,bed}}
+function renderClock(){const{w,h,bed}=planCalc(),C=200,R=138;const ang=m=>(((m%1440)+1440)%1440)/1440*360;const pt=(m,r)=>{const a=(ang(m)-90)*Math.PI/180;return[C+r*Math.cos(a),C+r*Math.sin(a)]};
+const arc=(m0,m1,r,col,wd)=>{let a0=ang(m0),a1=ang(m1);if(a1<=a0)a1+=360;return `<path d="${arcPath(C,C,r,a0,a1)}" fill="none" stroke="${col}" stroke-width="${wd}" stroke-linecap="round"/>`};
+let s=`<defs><radialGradient id="ck"><stop offset="0" stop-color="#205D9D" stop-opacity=".5"/><stop offset="1" stop-color="#07152D" stop-opacity="0"/></radialGradient></defs><circle cx="200" cy="200" r="190" fill="url(#ck)"/><circle cx="200" cy="200" r="${R}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="26"/>`;
+for(let i=0;i<24;i++){const[x0,y0]=pt(i*60,R+20),[x1,y1]=pt(i*60,R+(i%6?25:31));s+=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="rgba(220,239,255,.5)"/>`}
+[[0,'0h'],[360,'6h'],[720,'12h'],[1080,'18h']].forEach(([m,l])=>{const[x,y]=pt(m,R+44);s+=`<text x="${x}" y="${y+4}" text-anchor="middle" style="font:600 12px 'Space Grotesk'" fill="#DCEFFF">${l}</text>`});
+s+=arc(bed,toMin(w),R,'#43C8E9',26)+arc(bed-30,bed,R,'#9C9BEB',26);const[dx,dy]=pt(bed-60,R),[wx,wy]=pt(toMin(w),R);
+s+=`<circle cx="${dx}" cy="${dy}" r="9" fill="#E8C27A"/><circle cx="${wx}" cy="${wy}" r="10" fill="#F4F8FF" stroke="#43C8E9" stroke-width="3"/>`;
+s+=`<text x="200" y="192" text-anchor="middle" style="font:700 46px 'Space Grotesk'" fill="#fff">${h}h</text><text x="200" y="218" text-anchor="middle" style="font:500 13px 'Be Vietnam Pro'" fill="#b9c3e8">mục tiêu ngủ</text>`;
+$('clock').innerHTML=s;$('pout').innerHTML=`Cất thiết bị <b class="num">${fmt(bed-60)}</b> · Thư giãn <b class="num">${fmt(bed-30)}</b> · Lên giường <b class="num" style="color:#E8C27A">${fmt(bed)}</b> · Thức dậy <b class="num">${w}</b>`}
+if(st.plan){$('pw').value=st.plan.w;$('ph').value=st.plan.h}
+['pw','ph'].forEach(id=>$(id).addEventListener('input',renderClock));
+
+/* ---------- 07 sleep check ---------- */
+const CQ=[
+{k:'dur',q:'Đêm đi học, bạn thường ngủ được bao lâu?',o:[['Dưới 6 giờ',0],['6–7 giờ',1],['7–8 giờ',1.5],['8–10 giờ',3],['Trên 10 giờ',2]]},
+{k:'sch',q:'Cuối tuần, bạn thức dậy muộn hơn ngày thường bao nhiêu?',o:[['Gần như cùng giờ (dưới 1 giờ)',3],['Muộn hơn 1–2 giờ',2],['Muộn hơn trên 2 giờ',0.5]]},
+{k:'scr',q:'Trong 1 giờ trước khi ngủ, bạn dùng điện thoại hoặc máy tính?',o:[['Hầu như không',3],['Thỉnh thoảng',1.5],['Gần như mỗi tối',0.5]]},
+{k:'caf',q:'Bạn uống cà phê, trà đặc hoặc nước tăng lực sau 4 giờ chiều?',o:[['Không',3],['Thỉnh thoảng',1.5],['Thường xuyên',0.5]]},
+{k:'env',q:'Phòng ngủ của bạn thường như thế nào?',o:[['Tối và yên tĩnh',3],['Hơi sáng hoặc hơi ồn',1.5],['Khá sáng hoặc ồn',0.5]]},
+{k:'day',q:'Bạn có hay buồn ngủ trong giờ học không?',o:[['Hiếm khi',3],['Đôi khi',1.5],['Thường xuyên',0.5]]}];
+const CL={dur:'Thời lượng ngủ',sch:'Lịch đều đặn',scr:'Màn hình',caf:'Caffeine',env:'Môi trường',day:'Tỉnh táo ban ngày'};
+const ADV={dur:'Thử lùi giờ đi ngủ sớm hơn 15–30 phút mỗi tuần để tiến gần 8–10 giờ (AASM). Dùng Sleep Planner ở phần 05.',sch:'Giữ giờ thức dậy gần như giống nhau cả cuối tuần để đồng hồ sinh học ổn định (CDC).',scr:'Cất điện thoại 30–60 phút trước khi ngủ; ánh sáng màn hình có thể làm giảm melatonin (Chang et al., 2015).',caf:'Chuyển sang nước lọc hoặc sữa vào buổi chiều tối; caffeine muộn liên quan đến ngủ kém.',env:'Kéo rèm, tắt đèn, giảm tiếng ồn; phòng tối, yên tĩnh, mát giúp dễ ngủ hơn (CDC).',day:'Buồn ngủ trong lớp thường là dấu hiệu ngủ chưa đủ. Nếu kéo dài dù đã ngủ đủ, hãy trao đổi với phụ huynh hoặc nhân viên y tế.'};
+let ci=0,ca={};
+function renderCheck(){const el=$('chk');if(ci<CQ.length){const q=CQ[ci];el.innerHTML=`<div class="row" style="justify-content:space-between"><span class="meta num">Câu ${ci+1} / ${CQ.length}</span>${ci?'<button class="pick" data-act="cback">← Quay lại</button>':''}</div><div class="pbar"><i style="width:${ci/CQ.length*100}%"></i></div><div class="qstep"><h3>${q.q}</h3><div class="choices">${q.o.map((o,i)=>`<button class="choice" data-act="cpick" data-i="${i}" aria-pressed="${ca[q.k]===i}">${o[0]}</button>`).join('')}</div></div>`;return}
+const sc=CQ.map(q=>({k:q.k,v:q.o[ca[q.k]][1]/3})),tot=Math.round(sc.reduce((a,b)=>a+b.v,0)/CQ.length*100),weak=sc.filter(s=>s.v<.75).sort((a,b)=>a.v-b.v);
+const C2=2*Math.PI*70;el.innerHTML=`<div class="pbar"><i style="width:100%"></i></div><svg class="ring" viewBox="0 0 180 180" role="img" aria-label="Điểm thói quen ngủ ${tot} trên 100"><circle cx="90" cy="90" r="70" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="12"/><circle cx="90" cy="90" r="70" fill="none" stroke="url(#rgr)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C2}" stroke-dashoffset="${C2*(1-tot/100)}" transform="rotate(-90 90 90)"/><defs><linearGradient id="rgr"><stop offset="0" stop-color="#43C8E9"/><stop offset="1" stop-color="#9C9BEB"/></linearGradient></defs><text x="90" y="98" text-anchor="middle" style="font:700 40px 'Space Grotesk'" fill="#fff">${tot}</text><text x="90" y="120" text-anchor="middle" style="font:500 12px 'Be Vietnam Pro'" fill="#b9c3e8">điểm thói quen</text></svg>
+<h3 style="text-align:center">${tot>=80?'Thói quen ngủ của bạn khá tốt!':tot>=55?'Bạn đang đi đúng hướng':'Có vài điều bạn có thể thử'}</h3>
+<div class="bars">${sc.map(s=>`<div class="bar"><span>${CL[s.k]}</span><div><i style="width:${Math.max(6,s.v*100)}%;background:${s.v>=.75?'#43C8E9':s.v>=.5?'#9C9BEB':'#E8C27A'}"></i></div></div>`).join('')}</div>
+<h4>Gợi ý dành cho bạn</h4><ul class="adv">${(weak.length?weak:[{k:'sch'}]).slice(0,3).map(s=>`<li>${ADV[s.k]}</li>`).join('')}</ul>
+<p class="disc">Đây là công cụ giáo dục, không phải chẩn đoán y khoa. Nếu bạn thường xuyên khó ngủ, ngáy to, hoặc mệt mỏi kéo dài, hãy nói chuyện với phụ huynh, thầy cô hoặc nhân viên y tế.</p>
+<div class="row" style="margin-top:14px"><button class="btn" data-act="cagain">Làm lại</button><a class="btn solid" href="#habits">Xem thói quen lành mạnh</a></div>`;explore('habit')}
+
+/* ---------- 08 quest ---------- */
+const ZN=[{n:'Awareness Shore',vi:'Bờ Nhận Thức',x:90,y:300},{n:'Quiet Lagoon',vi:'Đầm Tĩnh Lặng',x:215,y:175},{n:'Rhythm Valley',vi:'Thung Lũng Nhịp Điệu',x:345,y:285},{n:'Calm Cloud',vi:'Mây Bình Yên',x:470,y:140},{n:'Memory Grove',vi:'Rừng Ký Ức',x:595,y:265},{n:'Habit Garden',vi:'Vườn Thói Quen',x:715,y:150},{n:'Dawn Summit',vi:'Đỉnh Bình Minh',x:835,y:255}];
+function blob(x,y,r,i){const k=[1,.86,1.08,.92,1.04,.9];let d='';for(let j=0;j<6;j++){const a=j/6*Math.PI*2+i,a2=(j+.5)/6*Math.PI*2+i,rr=r*k[(j+i)%6],r2=r*k[(j+i+3)%6]*1.05;const p=[x+rr*Math.cos(a),y+rr*Math.sin(a)*.8],c=[x+r2*1.15*Math.cos(a2),y+r2*1.15*Math.sin(a2)*.8];d+=(j?'':`M${p[0].toFixed(1)} ${p[1].toFixed(1)}`)+` Q${c[0].toFixed(1)} ${c[1].toFixed(1)} `;const a3=(j+1)/6*Math.PI*2+i,r3=r*k[(j+1+i)%6];d+=`${(x+r3*Math.cos(a3)).toFixed(1)} ${(y+r3*Math.sin(a3)*.8).toFixed(1)}`}return d+'Z'}
+function renderMap(){let s=`<svg viewBox="0 0 920 400" role="group" aria-label="Bản đồ Dream Journey 7 vùng"><defs><radialGradient id="zav"><stop offset="0" stop-color="#43C8E9" stop-opacity=".6"/><stop offset="1" stop-color="#205D9D" stop-opacity=".25"/></radialGradient><radialGradient id="zdone"><stop offset="0" stop-color="#F4F8FF"/><stop offset=".45" stop-color="#9fe6f7" stop-opacity=".9"/><stop offset="1" stop-color="#9C9BEB" stop-opacity=".45"/></radialGradient><radialGradient id="zgl"><stop offset="0" stop-color="#43C8E9" stop-opacity=".55"/><stop offset="1" stop-color="#43C8E9" stop-opacity="0"/></radialGradient><linearGradient id="rd"><stop offset="0" stop-color="#43C8E9"/><stop offset="1" stop-color="#9C9BEB"/></linearGradient><filter id="mist"><feGaussianBlur stdDeviation="2"/></filter></defs>`;
+for(let i=0;i<6;i++){const a=ZN[i],b=ZN[i+1],mx=(a.x+b.x)/2,my=(a.y+b.y)/2+(i%2?-40:40);s+=`<path class="road ${st.done[i+1]?'on':''}" d="M${a.x} ${a.y} Q${mx} ${my} ${b.x} ${b.y}"/>`}
+MS.forEach((m,i)=>{const z=ZN[i],cl=st.done[m.n]?'done':avail(m.n)?'av':'lock',lab=cl==='done'?'Completed':cl==='av'?'Available':'Locked';
+s+=`<g class="zone ${cl} ${cur===m.n?'sel':''} ${justDone===m.n?'bloom':''}" data-act="pick" data-n="${m.n}" tabindex="0" role="button" aria-label="Day ${m.n}: ${z.n}, ${m.name}, ${lab}"><circle class="zg" cx="${z.x}" cy="${z.y}" r="74" fill="url(#zgl)"/><path class="zb" d="${blob(z.x,z.y,cl==='lock'?36:44,i)}" ${cl==='lock'?'filter="url(#mist)"':''}/><text class="ztxt" x="${z.x}" y="${z.y+5}" text-anchor="middle" fill="${cl==='done'?'#07152D':'#F4F8FF'}" style="${cl==='done'?'fill:#07152D':''}">Day ${m.n}</text><text class="zsub" x="${z.x}" y="${z.y+(i%2?-62:68)}" text-anchor="middle">${z.vi} · ${lab}</text></g>`});
+$('map').innerHTML=s+'</svg>';justDone=0}
+function quizHTML(ids){return ids.map(id=>{const q=Q[id],a=st.ans[id],done=a!=null;return `<div class="q"><p>${esc(q.q)}</p><div class="opts">${q.o.map((o,i)=>`<button class="opt ${done&&i===q.a?'right':''} ${done&&i===a&&a!==q.a?'wrong':''}" data-act="ans" data-q="${id}" data-i="${i}" ${done?'disabled':''}>${esc(o)}</button>`).join('')}</div>${done?`<div class="exq"><b>${a===q.a?'Chính xác! +5':'Chưa đúng.'}</b> ${esc(q.ex)}</div>`:''}</div>`}).join('')}
+const sd=(n,k)=>!!(st.steps[n]&&st.steps[n][k]);
+const tick=(n,k)=>sd(n,k)?'<span class="ok">✓</span>':'<span style="color:var(--mute)">○</span>';
+const readBtn=(n,k)=>sd(n,k)?'<p class="meta">Đã hoàn thành.</p>':`<button class="btn" data-act="step" data-n="${n}" data-s="${k}">Tôi đã đọc xong</button>`;
+const TIMES=['21:00','21:30','22:00','22:30','23:00','23:30','00:00','00:30','01:00'],WAKES=['05:00','05:30','06:00','06:30','07:00','07:30'];
+function body(n){const p=[];
+if(n===1){const d=st.d1;let res='';if(d){const h=((toMin(d.w)-toMin(d.b))+1440)%1440/60;res=`<div class="out">Ước tính bạn ngủ khoảng <b class="num" style="color:#E8C27A">${h.toFixed(1)} giờ</b> vào đêm đi học. Khuyến nghị cho tuổi 13–18 là 8–10 giờ. ${h<8?'Bạn đang ngủ ít hơn khuyến nghị; Day 3 sẽ giúp bạn lập lịch phù hợp.':h>10?'Bạn ngủ nhiều hơn khoảng khuyến nghị; nếu vẫn mệt mỏi kéo dài, hãy trao đổi với người lớn hoặc nhân viên y tế.':'Bạn đang trong khoảng khuyến nghị. Giữ vững nhé!'}</div>`}
+p.push(`<div class="stepbox"><h4>${tick(1,'survey')} Thói quen ngủ của bạn</h4><div class="row"><label class="q" style="margin:0">Ngày đi học, bạn thường ngủ lúc<select id="d1b">${TIMES.map(t=>`<option ${d&&d.b===t?'selected':''}>${t}</option>`).join('')}</select></label><label class="q" style="margin:0">và thức dậy lúc<select id="d1w">${WAKES.map(t=>`<option ${d&&d.w===t?'selected':''}>${t}</option>`).join('')}</select></label></div><p class="meta" style="margin:8px 0">Dữ liệu chỉ lưu trên trình duyệt của bạn, không gửi đi đâu.</p><button class="btn" data-act="d1">Xem kết quả</button>${res}</div>`);
+p.push(`<div class="stepbox"><h4>${tick(1,'learn')} Thời lượng ngủ khuyến nghị</h4><p>Theo AASM (2016): trẻ 6–12 tuổi cần 9–12 giờ, thanh thiếu niên 13–18 tuổi cần 8–10 giờ mỗi 24 giờ. National Sleep Foundation (2015) khuyến nghị tương tự: 8–10 giờ cho tuổi 14–17.</p>${readBtn(1,'learn')}</div>`);
+p.push(`<div class="stepbox"><h4>${tick(1,'quiz')} Mini quiz</h4>${quizHTML(QSET[1])}</div>`)}
+if(n===2){const d=st.d2;
+p.push(`<div class="stepbox"><h4>${tick(2,'learn')} Màn hình và giấc ngủ</h4><p>Đọc trên thiết bị phát sáng trước khi ngủ làm giảm melatonin, khiến lâu buồn ngủ hơn và kém tỉnh táo sáng hôm sau (Chang et al., 2015). Khoảng 90% trong 67 nghiên cứu ghi nhận màn hình liên quan đến ngủ muộn hoặc ngủ ít (Hale &amp; Guan, 2015).</p>${readBtn(2,'learn')}</div>`);
+p.push(`<div class="stepbox"><h4>${tick(2,'commit')} Thử một khoảng không thiết bị trước giờ ngủ (nếu phù hợp)</h4><div class="row">${['15 phút','30 phút','60 phút','Để hôm khác'].map(v=>`<button class="pick" data-act="d2" data-k="dur" data-v="${v}" aria-pressed="${d.dur===v}">${v}</button>`).join('')}</div></div>`);
+p.push(`<div class="stepbox"><h4>${tick(2,'reflect')} Cảm nhận của bạn</h4><div class="row">${['Dễ ngủ hơn','Không khác biệt','Hơi khó chịu','Chưa thử, sẽ thử sau'].map(v=>`<button class="pick" data-act="d2" data-k="feel" data-v="${v}" aria-pressed="${d.feel===v}">${v}</button>`).join('')}</div><p class="meta" style="margin-top:8px">Câu trả lời nào cũng được ghi nhận. Không có đúng sai.</p></div>`)}
+if(n===3){p.push(`<div class="stepbox"><h4>${tick(3,'plan')} Sleep Planner</h4><p>Dùng Sleep Planner và đồng hồ 24 giờ ở phần <b>05 · Your Sleep Guide</b>: chọn giờ thức dậy, mục tiêu ngủ, rồi bấm “Lưu lịch ngủ”.</p>${st.plan?`<div class="out">Lịch đã lưu: thức dậy <b class="num">${st.plan.w}</b>, mục tiêu <b>${st.plan.h} giờ</b>.</div>`:''}<div class="row" style="margin-top:12px"><a class="btn" href="#guide">Mở Sleep Planner</a>${st.plan&&!sd(3,'plan')?'<button class="btn solid" data-act="step" data-n="3" data-s="plan">Dùng lịch đã lưu</button>':''}</div></div>`)}
+if(n===4){p.push(`<div class="stepbox"><h4>${tick(4,'breathe')} Bài thở trong Calm Space</h4><p>Hoàn thành một bài thở ở phần <b>09 · Calm Space</b>. Nhiệm vụ sẽ tự được ghi nhận.</p><div class="row"><a class="btn" href="#calm">Đến Calm Space</a>${st.breathed&&!sd(4,'breathe')?'<button class="btn solid" data-act="step" data-n="4" data-s="breathe">Ghi nhận bài thở đã làm</button>':''}</div></div>`);
+p.push(`<div class="stepbox"><h4>${tick(4,'learn')} Thư giãn và giấc ngủ</h4><p>Một khoảng thư giãn nhẹ trước giờ ngủ, không màn hình, là một phần của thói quen ngủ lành mạnh mà CDC và NIH khuyến khích. Trong nghiên cứu ở sinh viên Việt Nam (2021), triệu chứng trầm cảm cũng liên quan đến chất lượng ngủ kém hơn. Nếu căng thẳng kéo dài ảnh hưởng đến giấc ngủ, hãy chia sẻ với người lớn bạn tin tưởng hoặc chuyên viên tư vấn học đường.</p>${readBtn(4,'learn')}</div>`)}
+if(n===5){p.push(`<div class="stepbox"><h4>${tick(5,'quiz')} 5 câu hỏi NREM &amp; REM</h4>${quizHTML(QSET[5])}</div>`);
+p.push(`<div class="stepbox"><h4>${tick(5,'learn')} Giấc ngủ và trí nhớ</h4><p>Ngủ sau khi học giúp củng cố kiến thức (Diekelmann &amp; Born, 2010); thiếu ngủ trước khi học khiến việc ghi nhớ thông tin mới kém hơn khoảng 40% (Yoo et al., 2007). Ngủ đủ cả trước và sau khi học đều quan trọng.</p>${readBtn(5,'learn')}</div>`)}
+if(n===6){p.push(`<div class="stepbox"><h4>${tick(6,'env')} Môi trường ngủ phù hợp</h4><p>CDC khuyên phòng ngủ yên tĩnh, tối, thư giãn và có nhiệt độ dễ chịu; để thiết bị điện tử ra khỏi phòng ngủ hoặc xa giường.</p>${readBtn(6,'env')}</div>`);
+const bad=HABITS.filter((h,i)=>st.d6[i]&&!h.g);
+p.push(`<div class="stepbox"><h4>${tick(6,'checklist')} Checklist: chọn ít nhất 4 thói quen tích cực bạn muốn làm</h4>${HABITS.map((h,i)=>`<label class="chk"><input type="checkbox" data-act="d6" data-i="${i}" ${st.d6[i]?'checked':''} ${sd(6,'checklist')?'disabled':''}><span>${h.t}</span></label>`).join('')}${sd(6,'checklist')?'<p class="meta">Checklist đã hoàn thành.</p>':`<button class="btn" data-act="d6done">Hoàn thành checklist</button>`}<div id="d6fb">${bad.length&&!sd(6,'checklist')?`<div class="exq" style="margin-top:10px">${bad.map(h=>`<b>“${h.t}”</b> không phải thói quen tốt: ${h.why}`).join('<br>')}</div>`:''}</div></div>`)}
+if(n===7){const done=Object.keys(st.done).length;
+p.push(`<div class="stepbox"><h4>${tick(7,'quiz')} Bài kiểm tra tổng hợp</h4>${quizHTML(QSET[7])}</div>`);
+p.push(`<div class="stepbox"><h4>${tick(7,'review')} Hành trình của bạn</h4><p>Bạn đã hoàn thành <b class="num" style="color:#E8C27A">${done}/7</b> nhiệm vụ và có <b class="num" style="color:#E8C27A">${st.pts}</b> Star Points.${st.plan?` Lịch ngủ bạn đã lập: thức dậy lúc <b class="num">${st.plan.w}</b>, mục tiêu ${st.plan.h} giờ.`:''}</p>${sd(7,'review')?'<p class="meta">Đã xem lại.</p>':`<button class="btn" data-act="step" data-n="7" data-s="review">Xác nhận đã xem lại hành trình</button>`}</div>`)}
+return p.join('')}
+function renderMission(){const m=MS[cur-1],z=ZN[cur-1],cl=st.done[m.n]?'done':avail(m.n)?'av':'lock';
+$('mission').innerHTML=`<div class="mtop"><span class="tag" style="color:#b7b6ff">DAY ${m.n} · ${z.n.toUpperCase()}</span><span class="status s-${cl}">${cl==='done'?'Completed':cl==='av'?'Available':'Locked'}</span></div><h3 style="font-size:clamp(24px,3vw,32px)">${m.name}</h3><p style="color:var(--mute);margin:-4px 0 8px">${m.vi} · ${z.vi}</p><p>${m.desc}</p><p class="meta">Có thể nhận: <b class="num" style="color:#E8C27A">${m.pts}</b> Star Points</p>${cl==='lock'?`<div class="out">Hoàn thành Day ${m.n-1} để vùng này tan sương. Không giới hạn thời gian, bạn có thể chơi bất cứ khi nào.</div>`:body(m.n)}`}
+function badgeSVG(c,on,sz=52){return `<svg viewBox="0 0 60 60" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="${on?'rgba(7,21,45,.9)':'#14213f'}" stroke="${on?c:'#2e3d66'}" stroke-width="2"/><circle cx="30" cy="30" r="20" fill="none" stroke="${on?c:'#2e3d66'}" stroke-opacity=".5" stroke-dasharray="3 4"/><path d="M30 15l4 9 10 1-7.5 6.5 2.3 9.8L30 36l-8.8 5.3 2.3-9.8L16 25l10-1z" fill="${on?c:'#2e3d66'}"/></svg>`}
+function renderTracker(){const done=Object.keys(st.done).length,bc=Object.keys(st.badges).length;
+$('tracker').innerHTML=`<div class="card" style="display:grid;gap:18px"><h3 style="margin:0">Progress Tracker</h3>
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;text-align:center">${[[done+'/7','Nhiệm vụ'],[st.pts,'Star Points'],[bc+'/5','Huy hiệu']].map(([v,l])=>`<div><b class="num" style="display:block;font-size:28px;color:#E8C27A">${v}</b><span class="meta">${l}</span></div>`).join('')}</div>
+<div><p class="meta" style="margin:0 0 6px">Tiến trình 7 ngày</p><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;align-items:end;height:70px">${MS.map(m=>{const n=Object.keys(m.steps).filter(k=>sd(m.n,k)).length,t=Object.keys(m.steps).length;return `<div title="Day ${m.n}: ${n}/${t} bước" style="height:${Math.max(6,n/t*100)}%;border-radius:8px 8px 3px 3px;background:${st.done[m.n]?'linear-gradient(#F4F8FF,#43C8E9)':'#205D9D'};opacity:${n?1:.35};transition:height .6s"></div>`}).join('')}</div><div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center" class="meta">${MS.map(m=>`<span>D${m.n}</span>`).join('')}</div></div>
+<div><p class="meta" style="margin:0 0 6px">Chủ đề đã khám phá (${Object.keys(st.topics).length}/6)</p><div class="chips">${Object.keys(TOP).map(k=>`<span class="chip" style="${st.topics[k]?'':'opacity:.4;background:transparent;border:1px dashed var(--line)'}">${TOP[k].n}</span>`).join('')}</div></div>
+<div><p class="meta" style="margin:0 0 6px">Huy hiệu</p><div style="display:grid;gap:8px">${BADGES.map(b=>`<div style="display:flex;gap:10px;align-items:center;${st.badges[b.id]?'':'opacity:.55'}">${badgeSVG(b.c,st.badges[b.id])}<span><b style="color:#fff">${b.n}</b><br><span class="meta">${b.d}</span></span></div>`).join('')}</div></div>
+<p class="meta" style="margin:0">Memory Stars: cấp cao nhất <b class="num">${st.best}</b></p></div>`;
+$('hud').textContent='★ '+st.pts}
+function renderQuest(){renderMap();renderMission();renderTracker();renderQuizBoxes()}
+let mfi=0;
+function renderQuizBoxes(){const id='mf'+mfi,q=Q[id],a=st.ans[id];
+$('mgMyth').innerHTML=`<h3>Myth or Fact <small>${mfi+1}/${MF.length}</small></h3><p class="mfq">${esc(q.q)}</p><div class="row">${q.o.map((o,i)=>`<button class="opt ${a!=null&&i===q.a?'right':''} ${a!=null&&i===a&&a!==q.a?'wrong':''}" style="flex:1" data-act="ans" data-q="${id}" data-i="${i}" ${a!=null?'disabled':''}>${o}</button>`).join('')}</div>${a!=null?`<div class="exq"><b>${a===q.a?'Chính xác!':'Chưa đúng.'}</b> ${esc(q.ex)}</div>`:''}<div class="row"><button class="btn" data-act="mfn" data-d="-1" ${mfi===0?'disabled':''}>← Trước</button><button class="btn" data-act="mfn" data-d="1" ${mfi===MF.length-1?'disabled':''}>Tiếp →</button></div>`;
+const sq=['s1','s2','s3','s4','s5','s6'],n=sq.filter(i=>st.ans[i]!=null).length;
+$('mgQuiz').innerHTML=`<h3>Sleep Science Quiz <small>${n}/${sq.length} đã trả lời</small></h3>${quizHTML(sq)}`}
+const MC=['#43C8E9','#9C9BEB','#E8C27A','#F4F8FF'];const memInit=()=>({lv:1,seq:[],inp:[],busy:false,msg:'Ghi nhớ thứ tự các đốm sáng, rồi bấm lại đúng thứ tự.'});let mem=memInit();
+function renderMem(){$('mgMem').innerHTML=`<h3>Memory Stars <small>Cấp ${mem.lv} · cao nhất ${st.best}</small></h3><p style="margin:0">${mem.msg}</p><div class="stars">${MC.map((c,i)=>`<button class="sbtn" style="--c:${c}" data-act="mem" data-i="${i}" aria-label="Đốm sáng ${i+1}" ${mem.busy||!mem.seq.length?'disabled':''}><i></i></button>`).join('')}</div><button class="btn" data-act="memgo" ${mem.busy?'disabled':''}>${mem.seq.length?'Xem lại chuỗi':'Bắt đầu cấp '+mem.lv}</button>`}
+function playSeq(){mem.busy=true;mem.inp=[];mem.msg='Hãy quan sát…';renderMem();let k=0;const btns=()=>document.querySelectorAll('.sbtn');
+const run=()=>{if(k>=mem.seq.length){mem.busy=false;mem.msg='Đến lượt bạn: bấm '+mem.seq.length+' đốm sáng theo đúng thứ tự.';renderMem();return}const b=btns()[mem.seq[k]];b&&b.classList.add('lit');setTimeout(()=>{b&&b.classList.remove('lit');k++;setTimeout(run,240)},620)};setTimeout(run,400)}
+function memPress(i){if(mem.busy)return;const b=document.querySelectorAll('.sbtn')[i];b.classList.add('lit');setTimeout(()=>b.classList.remove('lit'),220);mem.inp.push(i);const p=mem.inp.length-1;
+if(mem.inp[p]!==mem.seq[p]){mem.msg='Chưa đúng thứ tự. Thử lại cấp '+mem.lv+' với chuỗi mới nhé.';mem.seq=[];renderMem();return}
+if(mem.inp.length===mem.seq.length){if(mem.lv>st.best){st.best=mem.lv;save();renderTracker()}mem.msg='Tuyệt! Bạn đã qua cấp '+mem.lv+'. Chuỗi tiếp theo dài hơn.';mem.lv++;mem.seq=[];renderMem()}}
+function memStart(){if(!mem.seq.length)mem.seq=Array.from({length:mem.lv+2},()=>Math.floor(Math.random()*4));playSeq();explore('memory')}
+let rt=ROUTINE.map(r=>r.id).sort(()=>Math.random()-.5),rfb='';
+function renderRoutine(){$('mgRoutine').innerHTML=`<h3>Build Your Night Routine</h3><p style="margin:0">Dùng mũi tên để sắp xếp các việc thành một trình tự buổi tối hợp lý.</p><ol class="rlist">${rt.map((id,i)=>`<li><b class="num" style="color:#E8C27A">${i+1}</b><span>${ROUTINE.find(r=>r.id===id).t}</span><button data-act="rup" data-i="${i}" aria-label="Lên" ${i===0?'disabled':''}>↑</button><button data-act="rdn" data-i="${i}" aria-label="Xuống" ${i===rt.length-1?'disabled':''}>↓</button></li>`).join('')}</ol><button class="btn" data-act="rcheck">Kiểm tra trình tự</button>${rfb}`}
+function checkRoutine(){const ix=id=>rt.indexOf(id),is=[];
+if(ix('hw')>ix('dev'))is.push('Nên hoàn thành bài tập trước khi cất thiết bị, để phần thư giãn sau đó không bị việc học chen vào.');
+if(ix('dev')>ix('read'))is.push('Nên cất thiết bị trước khi thư giãn: ánh sáng màn hình có thể làm giảm melatonin (Chang et al., 2015).');
+if(ix('light')!==rt.length-1)is.push('Tắt đèn và lên giường nên là bước cuối cùng.');
+rfb=`<div class="exq" style="margin-top:4px">${is.length?'<b>Gần đúng rồi!</b><br>'+is.join('<br>'):'<b>Trình tự hợp lý!</b> Học xong → cất thiết bị → vệ sinh → thư giãn nhẹ → tắt đèn. Có nhiều cách sắp xếp hợp lý; điều quan trọng là tách màn hình khỏi giờ ngủ và giữ trình tự đều đặn mỗi tối (CDC).'}</div>`;if(!is.length)explore('habit');renderRoutine()}
+function openDlg(h){$('dlg').innerHTML=h;$('ov').classList.add('open');const b=$('dlg').querySelector('button');b&&b.focus()}
+function closeDlg(){$('ov').classList.remove('open')}
+function finalScreen(){openDlg(`<div class="burst"></div>${badgeSVG('#E8C27A',true,86)}<h2 id="ovT" style="font-size:clamp(24px,4vw,34px);margin-top:12px">YOU HAVE COMPLETED YOUR COSMIC JOURNEY!</h2><p style="color:#E8C27A">Small habits create brighter days. Take care of your sleep, and let your universe shine.</p><p class="meta">Huy hiệu Galaxy Guardian · <span class="num">${st.pts}</span> Star Points</p><div class="row" style="justify-content:center;margin-top:16px"><button class="btn solid" data-act="viewach">Xem lại thành tích</button><button class="btn" data-act="reset">Bắt đầu hành trình mới</button></div>`)}
+function askReset(){openDlg(`<h2 id="ovT" style="font-size:26px">Xóa toàn bộ tiến trình?</h2><p>Star Points, huy hiệu, câu trả lời và lịch ngủ đã lưu trên trình duyệt này sẽ bị xóa. Không thể hoàn tác.</p><div class="row" style="justify-content:center"><button class="btn" data-act="close">Hủy</button><button class="btn" data-act="doreset" style="border-color:#E8C27A">Xóa và bắt đầu lại</button></div>`)}
+
+/* ---------- 09 calm ---------- */
+let rounds=5,brT=null;
+function breathe(){if(brT)return;let r=0,ph=0;const el=$('moonb'),b=$('brb');b.disabled=true;
+const go=()=>{if(r>=rounds){brT=null;el.textContent='Hoàn thành';el.classList.remove('big');b.disabled=false;b.textContent='Thở lại';st.breathed=true;save();toast('Bạn đã hoàn thành '+rounds+' nhịp thở.');if(avail(4)&&!sd(4,'breathe'))step(4,'breathe');else renderMission();return}
+if(!ph){el.textContent='Hít vào… '+(r+1)+'/'+rounds;el.classList.remove('out');el.classList.add('big');ph=1;brT=setTimeout(go,4000)}else{el.textContent='Thở ra…';el.classList.add('out');el.classList.remove('big');ph=0;r++;brT=setTimeout(go,6000)}};go()}
+let gi=0;const gs=()=>[...$('gsteps').children];function renderGuide(){gs().forEach((li,i)=>li.classList.toggle('on',i===gi));$('gnum').textContent=(gi+1)+' / '+gs().length}
+let tTot=300,tLeft=300,tInt=null;
+function renderTimer(){$('ttxt').textContent=fmtS(tLeft);$('tarc').setAttribute('stroke-dashoffset',(326.7*(1-tLeft/tTot)).toFixed(1));$('tgo').textContent=tInt?'Tạm dừng':tLeft<tTot&&tLeft>0?'Tiếp tục':'Bắt đầu'}
+const fmtS=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function tToggle(){if(tInt){clearInterval(tInt);tInt=null}else{if(tLeft<=0)tLeft=tTot;tInt=setInterval(()=>{tLeft--;if(tLeft<=0){clearInterval(tInt);tInt=null;tLeft=0;toast('Hết giờ. Chúc bạn một đêm ngon giấc.')}renderTimer()},1000)}renderTimer()}
+const PR=['Hôm nay điều gì khiến bạn thấy biết ơn?','Một việc nhỏ bạn đã làm tốt hôm nay là gì?','Điều gì bạn muốn để lại cho ngày mai, để tối nay nhẹ lòng hơn?','Cơ thể bạn đang cảm thấy thế nào lúc này?'];let pri=0;
+const RK='medverse-reflection';try{$('refl').value=localStorage.getItem(RK)||''}catch(e){}
+$('rprompt').textContent=PR[0];
+
+/* ---------- 10 archive ---------- */
+$('offGrid').innerHTML=REFS.filter(r=>r.type===OFFICIAL).map(r=>`<article class="card ocard rev"><div class="org"><div class="lgo">Logo chính thức</div><div><b>${esc(r.org)}</b><span>${esc(r.orgFull)}</span></div></div><span class="tag t-off" style="align-self:flex-start">OFFICIAL SOURCE</span><p class="doc">${esc(r.title)}</p>${r.authors?`<p class="meta">${esc(r.authors)} · ${r.year}</p>`:''}<p style="margin:0">${esc(r.desc)}</p><div class="chips">${r.topics.map(t=>`<span class="chip">${TOP[t].vi}</span>`).join('')}</div><a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">READ MORE ↗</a></article>`).join('');
+function rcard(r){const vn=r.type===VNR;return `<article class="card rcard"><span class="tag ${vn?'t-vn':'t-peer'}" style="align-self:flex-start">${vn?'VIETNAM RESEARCH · PEER-REVIEWED':'PEER-REVIEWED RESEARCH'}</span><h4 style="font-size:17px;line-height:1.3;margin:4px 0 0">${esc(r.title)}</h4><p class="meta">${esc(r.authors)} · <b class="num">${r.year}</b><br><i>${esc(r.journal)}</i></p><dl><div><dt>TÓM TẮT</dt><dd>${esc(r.sum)}</dd></div><div><dt>KẾT QUẢ CHÍNH</dt><dd class="find">${esc(r.find)}</dd></div><div><dt>ĐỐI TƯỢNG</dt><dd>${esc(r.subj)}</dd></div></dl><p class="doi">${r.doi?'DOI: ':'URL: '}<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.doi||r.url)}</a></p><a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">READ MORE ↗</a></article>`}
+let rTopic='all';
+function renderResearch(){$('rGrid').innerHTML=REFS.filter(r=>r.type===PEER&&(rTopic==='all'||r.topics.includes(rTopic))).map(rcard).join('')||'<p class="meta">Chưa có tài liệu phù hợp cho nhóm này.</p>';
+$('rTabs').innerHTML=[['all','Tất cả'],['memory','Sleep and Memory'],['brain','Sleep and Brain Function'],['depriv','Sleep Deprivation'],['learn','Sleep and Academic Performance'],['teen','Sleep in Adolescents'],['habit','Healthy Sleep Habits']].map(([k,v])=>`<button type="button" data-act="rtab" data-k="${k}" aria-pressed="${k===rTopic}">${v}</button>`).join('')}
+renderResearch();
+$('vnGrid').innerHTML=REFS.filter(r=>r.type===VNR).map(rcard).join('');
+$('dykGrid').innerHTML=DYK.map(d=>`<article class="card"><p class="k">${d.k.toUpperCase()}</p><p class="stat">${d.stat}</p><h4 style="font-size:18px">${d.t}</h4><p style="font-size:15px">${d.p}</p><p class="meta">Nguồn: ${d.src}</p><button class="btn" type="button" data-act="dyk" data-t="${d.topic}">Explore More →</button></article>`).join('');
+$('orbs').innerHTML=Object.entries(TOP).map(([k,t])=>`<button class="orbb" type="button" data-act="orb" data-t="${k}" aria-pressed="false" style="--c:${t.c}"><i style="background:${t.bg}"></i>${t.n}</button>`).join('');
+function showTopic(k){document.querySelectorAll('.orbb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===k));const list=REFS.filter(r=>r.topics.includes(k));
+$('tpanel').innerHTML=`<h4 style="font-size:20px">${TOP[k].n} <span style="color:var(--mute);font-weight:500;font-size:15px">· ${TOP[k].vi} · ${list.length} tài liệu</span></h4><ul class="tlist">${list.map(r=>`<li><span><b>${esc(r.title)}</b><br><span class="meta">${esc(r.type)} · ${esc(r.org)}${r.year?' · '+r.year:''}</span></span><a href="${esc(r.url)}" target="_blank" rel="noopener">Mở tài liệu ↗</a></li>`).join('')}</ul>`;explore(k)}
+const opt=(v,l)=>`<option value="${esc(v)}">${esc(l)}</option>`;
+$('ft').innerHTML=opt('','Tất cả chủ đề')+Object.entries(TOP).map(([k,t])=>opt(k,t.n)).join('');
+$('fy').innerHTML=opt('','Mọi năm')+[...new Set(REFS.map(r=>r.year).filter(Boolean))].sort((a,b)=>b-a).map(y=>opt(y,y)).join('')+opt('none','Không ghi năm');
+$('fo').innerHTML=opt('','Mọi tổ chức')+[...new Set(REFS.map(r=>r.org))].sort().map(o=>opt(o,o)).join('');
+$('fs').innerHTML=opt('','Mọi loại nguồn')+[OFFICIAL,PEER,VNR].map(s=>opt(s,s)).join('');
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
+function hl(text,q){const t=esc(text);if(!q)return t;const i=norm(text).indexOf(q);if(i<0)return t;return esc(text.slice(0,i))+'<mark>'+esc(text.slice(i,i+q.length))+'</mark>'+esc(text.slice(i+q.length))}
+function runSearch(){const q=norm($('fq').value.trim()),t=$('ft').value,y=$('fy').value,o=$('fo').value,s=$('fs').value;
+const list=REFS.filter(r=>(!q||norm([r.title,r.kw,r.authors,r.org,r.desc,r.sum,r.find].join(' ')).includes(q))&&(!t||r.topics.includes(t))&&(!y||(y==='none'?!r.year:String(r.year)===y))&&(!o||r.org===o)&&(!s||r.type===s));
+$('fcount').textContent=list.length+' / '+REFS.length+' tài liệu';
+$('fres').innerHTML=list.map(r=>`<li><h4>${hl(r.title,q)}</h4><p class="meta">${esc(r.type)} · ${esc(r.org)}${r.year?' · <span class="num">'+r.year+'</span>':''} · ${r.topics.map(k=>TOP[k].n).join(', ')}</p><a class="btn" href="${esc(r.url)}" target="_blank" rel="noopener">Read More ↗</a></li>`).join('')||'<li><p class="meta" style="margin:0">Không tìm thấy tài liệu phù hợp. Thử từ khóa khác hoặc bấm Clear Filters.</p></li>'}
+['fq','ft','fy','fo','fs'].forEach(id=>$(id).addEventListener(id==='fq'?'input':'change',runSearch));
+$('fclear').addEventListener('click',()=>{$('sform').reset();runSearch()});
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,d=t.dataset;
+if(a==='stage'){sel=+d.i;renderCycle();explore('brain')}
+else if(a==='psave'){const{w,h}=planCalc();st.plan={w,h};save();toast('Đã lưu lịch ngủ của bạn.');if(avail(3)&&!sd(3,'plan'))step(3,'plan');else renderMission()}
+else if(a==='cpick'){ca[CQ[ci].k]=+d.i;ci++;renderCheck()}
+else if(a==='cback'){ci=Math.max(0,ci-1);renderCheck()}
+else if(a==='cagain'){ci=0;ca={};renderCheck()}
+else if(a==='rtab'){rTopic=d.k;renderResearch();if(d.k!=='all')explore(d.k)}
+else if(a==='orb')showTopic(d.t);
+else if(a==='dyk'){explore(d.t);$('sform').reset();$('ft').value=d.t;runSearch();$('search').scrollIntoView()}
+else if(a==='pick'){cur=+d.n;renderQuest();if(innerWidth<900)$('mission').scrollIntoView({block:'start'})}
+else if(a==='step')step(+d.n,d.s);
+else if(a==='ans'){const id=d.q;if(st.ans[id]!=null)return;const i=+d.i;st.ans[id]=i;if(i===Q[id].a)award('q:'+id,5);save();
+for(const n of [1,5,7]){if(QSET[n].includes(id)&&QSET[n].every(x=>st.ans[x]!=null)){if(avail(n)){step(n,'quiz');return}}}
+if(id.startsWith('s')&&['s1','s2','s3','s4','s5','s6'].every(x=>st.ans[x]!=null))explore('learn');checkBadges();renderQuest()}
+else if(a==='d1'){st.d1={b:$('d1b').value,w:$('d1w').value};save();if(sd(1,'survey'))renderMission();else step(1,'survey')}
+else if(a==='d2'){st.d2[d.k]=d.v;save();step(2,d.k==='dur'?'commit':'reflect');renderMission()}
+else if(a==='d6done'){const sl=HABITS.map((h,i)=>st.d6[i]?h:null).filter(Boolean),good=sl.filter(h=>h.g).length,bad=sl.filter(h=>!h.g);
+if(bad.length||good<4){$('d6fb').innerHTML=`<div class="exq" style="margin-top:10px">${bad.length?'Bỏ chọn những thói quen chưa tốt: '+bad.map(h=>`<br><b>“${h.t}”</b>: ${h.why}`).join(''):'Hãy chọn ít nhất 4 thói quen tích cực (bạn đang chọn '+good+').'}</div>`;return}award('chk6',10);step(6,'checklist')}
+else if(a==='mfn'){mfi=Math.max(0,Math.min(MF.length-1,mfi+ +d.d));renderQuizBoxes()}
+else if(a==='memgo')memStart();else if(a==='mem')memPress(+d.i);
+else if(a==='rup'||a==='rdn'){const i=+d.i,j=a==='rup'?i-1:i+1;[rt[i],rt[j]]=[rt[j],rt[i]];rfb='';renderRoutine()}
+else if(a==='rcheck')checkRoutine();
+else if(a==='reset')askReset();else if(a==='close')closeDlg();
+else if(a==='viewach'){closeDlg();$('tracker').scrollIntoView({block:'start'})}
+else if(a==='doreset'){st=fresh();save();cur=1;mfi=0;mem=memInit();closeDlg();renderQuest();renderMem();toast('Đã xóa tiến trình. Hành trình mới bắt đầu!')}
+else if(a==='rounds'){if(brT)return;rounds=+d.v;document.querySelectorAll('[data-act=rounds]').forEach(b=>b.setAttribute('aria-pressed',b===t))}
+else if(a==='breathe')breathe();
+else if(a==='gnext'){gi=Math.min(gs().length-1,gi+1);renderGuide()}else if(a==='gprev'){gi=Math.max(0,gi-1);renderGuide()}
+else if(a==='tset'){if(tInt){clearInterval(tInt);tInt=null}tTot=tLeft=+d.v*60;document.querySelectorAll('[data-act=tset]').forEach(b=>b.setAttribute('aria-pressed',b===t));renderTimer()}
+else if(a==='tgo')tToggle();else if(a==='treset'){if(tInt){clearInterval(tInt);tInt=null}tLeft=tTot;renderTimer()}
+else if(a==='rsave'){try{localStorage.setItem(RK,$('refl').value);toast('Đã lưu ghi chú trên trình duyệt này.')}catch(e){toast('Trình duyệt không cho phép lưu.')}}
+else if(a==='rclear'){$('refl').value='';try{localStorage.removeItem(RK)}catch(e){}}
+else if(a==='rnew'){pri=(pri+1)%PR.length;$('rprompt').textContent=PR[pri]}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.act==='d6'){st.d6[t.dataset.i]=t.checked;save()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeDlg();$('mnav').classList.remove('open')}const g=e.target.closest&&e.target.closest('.zone,.seg');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();g.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
+$('ov').addEventListener('click',e=>{if(e.target===$('ov'))closeDlg()});
+$('mbtn').addEventListener('click',()=>{const o=$('mnav').classList.toggle('open');$('mbtn').setAttribute('aria-expanded',o)});
+$('mnav').addEventListener('click',e=>{if(e.target.closest('a')){$('mnav').classList.remove('open');$('mbtn').setAttribute('aria-expanded','false')}});
+
+/* ---------- ambient light ---------- */
+(()=>{const g=$('artdots');let s='';for(let i=0;i<46;i++){const x=Math.random()*600,y=Math.random()*600,r=Math.random()*2.2+.4;s+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="${i%5?'#DCEFFF':'#9C9BEB'}" opacity="${(.25+Math.random()*.6).toFixed(2)}"/>`}g.innerHTML=s})();
+const cvs=[...document.querySelectorAll('#pcv,.pc2')].map(c=>({c,x:c.getContext('2d'),P:[]}));
+function sizeP(){cvs.forEach(o=>{const r=o.c.getBoundingClientRect();o.c.width=r.width;o.c.height=r.height;o.P=Array.from({length:Math.min(70,Math.floor(r.width/16))},()=>({x:Math.random()*r.width,y:Math.random()*r.height,r:Math.random()*2+.4,v:Math.random()*.18+.04,p:Math.random()*6.28,b:Math.random()<.15}))})}
+let vis=new Set();const pio=new IntersectionObserver(es=>es.forEach(en=>en.isIntersecting?vis.add(en.target):vis.delete(en.target)));cvs.forEach(o=>pio.observe(o.c));
+function drawP(){cvs.forEach(o=>{if(!vis.has(o.c)&&!RM)return;const x=o.x;x.clearRect(0,0,o.c.width,o.c.height);for(const s of o.P){if(!RM){s.y-=s.v;s.p+=.012;if(s.y<-5)s.y=o.c.height+5}x.globalAlpha=.25+.3*Math.sin(s.p);x.fillStyle=s.b?'#9C9BEB':'#DCEFFF';x.beginPath();x.arc(s.x,s.y,s.b?s.r*2.2:s.r,0,7);x.fill()}});if(!RM)requestAnimationFrame(drawP)}
+sizeP();drawP();
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{sizeP();if(RM)drawP();renderHypno()},150)});
+addEventListener('scroll',()=>{const h=document.documentElement;$('prog').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';if(!RM&&h.scrollTop<900)$('art').style.transform='translateY('+(h.scrollTop*.12)+'px)'},{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.rev').forEach(el=>io.observe(el));
+
+/* ---------- init ---------- */
+cur=MS.find(m=>!st.done[m.n])?.n||7;
+renderCycle();renderHypno();renderClock();renderCheck();renderQuest();renderMem();renderRoutine();renderGuide();renderTimer();runSearch();
+}
+</script>
+</body>
+</html>
