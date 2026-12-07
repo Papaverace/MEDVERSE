@@ -41,32 +41,47 @@ p{margin:0 0 1em}.num{font-family:"Space Grotesk",sans-serif}
 .divd{height:1px;background:linear-gradient(90deg,transparent,var(--cyan),var(--lav),transparent);opacity:.5}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.rev{opacity:1;transform:none}}
 </style>
+<style>
+/* MAGAZINE LAYER – IDEA: an interactive medical magazine; covers open chapters, one chapter on screen at a time */
+:root{--coral:#FF7A6B}
+button,a,input,select,textarea,label,summary,[data-act],.zone,.seg,.sbtn,.choice,.opt,.pick,.bk{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.mg,.stars,.mission,.mapbox,.qhud,.mstrip,.check,#chk,.cgrid,.tring,.fbform{touch-action:manipulation}
+[data-view][hidden]{display:none!important}
+[data-view]:not([hidden]){animation:vin .55s ease-out}
+@keyframes vin{from{opacity:0;transform:translateY(14px)}}
+body{padding-bottom:0}
+@media(max-width:760px){body{padding-bottom:74px}}
+</style>
 </head>
 <body>
-<div id="prog" aria-hidden="true" style="position:fixed;top:0;left:0;height:3px;width:0;z-index:70;background:linear-gradient(90deg,#9C9BEB,#43C8E9,#F4F8FF)"></div>
 
+<div id="prog" aria-hidden="true" style="position:fixed;top:0;left:0;height:3px;width:0;z-index:70;background:linear-gradient(90deg,#9C9BEB,#43C8E9,#F4F8FF)"></div>
 <style>
-.hdr{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:14px;padding:12px max(4vw,16px);background:rgba(7,21,45,.78);backdrop-filter:blur(14px);border-bottom:1px solid rgba(67,200,233,.18)}
+.hdr{position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:14px;padding:12px max(4vw,16px);background:rgba(7,21,45,.82);backdrop-filter:blur(14px);border-bottom:1px solid rgba(67,200,233,.18)}
 .logo{display:flex;align-items:center;gap:10px;font:800 19px/1 Sora;color:#fff;text-decoration:none;letter-spacing:.04em}
 .logo i{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#43C8E9 45%,#205D9D 75%);box-shadow:0 0 18px #43C8E9;position:relative}
 .logo i::after{content:"";position:absolute;inset:3px 3px 3px 10px;border-radius:50%;background:rgba(7,21,45,.75)}
 .mnav{display:flex;gap:2px;list-style:none;margin:0 0 0 auto;padding:0}
-.mnav a{display:block;padding:10px 11px;border-radius:10px;color:#DCEFFF;text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap}
-.mnav a:hover{background:rgba(67,200,233,.12);color:#fff}
-.pts{font:700 14px "Space Grotesk";color:var(--gold);white-space:nowrap;padding:8px 12px;border-radius:999px;border:1px solid rgba(232,194,122,.4)}
-.mbtn{display:none;margin-left:auto;width:46px;height:46px;border-radius:12px;border:1px solid rgba(67,200,233,.35);background:transparent;color:#fff;cursor:pointer}
-.mbtn svg{width:22px;height:22px}
-@media(max-width:1100px){.mbtn{display:grid;place-items:center}.mnav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:10px 16px 18px;background:rgba(7,21,45,.97);border-bottom:1px solid rgba(67,200,233,.2)}.mnav.open{display:flex}.mnav a{padding:13px 12px;font-size:16px}}
+.mnav a{display:block;padding:10px 13px;border-radius:10px;color:#DCEFFF;text-decoration:none;font-size:14.5px;font-weight:500;white-space:nowrap;transition:background .25s,color .25s}
+.mnav a:hover{background:rgba(67,200,233,.12);color:#fff}.mnav a.on{color:#fff;background:rgba(67,200,233,.16)}
+.fbbtn{display:inline-flex;align-items:center;gap:6px;min-height:42px;padding:8px 14px;border-radius:999px;border:1px solid rgba(255,122,107,.55);color:#ffd3cd;text-decoration:none;font:600 13.5px "Be Vietnam Pro";white-space:nowrap}
+.fbbtn:hover{background:rgba(255,122,107,.14)}
+.pts{font:700 14px "Space Grotesk";color:#E8C27A;white-space:nowrap;padding:8px 12px;border-radius:999px;border:1px solid rgba(232,194,122,.4)}
+.mbtn{display:none!important}
+@media(max-width:900px){.mnav{display:none}.fbbtn{margin-left:auto}}
+@media(max-width:420px){.fbbtn span{display:none}}
 </style>
 <header class="hdr">
   <a class="logo" href="#home"><i aria-hidden="true"></i>MEDVERSE</a>
-  <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mnav" aria-label="Mở menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mnav" tabindex="-1" aria-hidden="true"></button>
   <ul class="mnav" id="mnav">
-    <li><a href="#world">Giấc ngủ</a></li><li><a href="#brain">Não bộ</a></li><li><a href="#memory">Trí nhớ</a></li><li><a href="#deprivation">Thiếu ngủ</a></li><li><a href="#guide">Hướng dẫn</a></li><li><a href="#habits">Thói quen</a></li><li><a href="#check">Sleep Check</a></li><li><a href="#quest">Sleep Quest</a></li><li><a href="#calm">Calm Space</a></li><li><a href="#archive">Tài liệu</a></li>
+    <li><a href="#home" data-nav="home">Home</a></li><li><a href="#explore" data-nav="explore">Explore</a></li><li><a href="#quest" data-nav="quest">Sleep Quest</a></li><li><a href="#calm" data-nav="calm">Calm Space</a></li><li><a href="#archive" data-nav="archive">Science Archive</a></li>
   </ul>
+  <a class="fbbtn" href="#feedback" data-nav="feedback"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Feedback</span></a>
   <span class="pts" id="hud" title="Star Points trong Sleep Quest">★ 0</span>
 </header>
-
+<main id="main">
+<div data-view="home">
 <style>
 .hero{min-height:min(94vh,860px);display:grid;align-items:center;background:radial-gradient(ellipse 60% 70% at 75% 45%,rgba(32,93,157,.55),transparent 70%),radial-gradient(ellipse 40% 40% at 10% 90%,rgba(156,155,235,.18),transparent),var(--navy)}
 .hgrid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:clamp(20px,4vw,60px);align-items:center}
@@ -95,7 +110,7 @@ p{margin:0 0 1em}.num{font-family:"Space Grotesk",sans-serif}
       <h1>SLEEP BETTER,<span>LIVE BETTER</span></h1>
       <p class="by">Dự án của <b>Triệu Huỳnh Minh Trân</b> · Lớp 11A2</p>
       <p class="intro">Một hành trình khám phá khoa học giấc ngủ dành cho học sinh: hiểu điều gì xảy ra trong não khi ta ngủ, vì sao giấc ngủ giúp học tốt hơn, và cách xây dựng thói quen ngủ lành mạnh.</p>
-      <a class="btn solid" href="#world">EXPLORE NOW →</a>
+      <a class="btn solid" href="#explore">EXPLORE NOW →</a>
       <p class="sci">Mỗi đêm, não đi qua nhiều chu kỳ NREM và REM. Giấc REM đầu tiên thường xuất hiện khoảng 90 phút sau khi bạn chìm vào giấc ngủ.</p>
     </div>
     <div class="art" id="art" aria-hidden="true">
@@ -120,7 +135,99 @@ p{margin:0 0 1em}.num{font-family:"Space Grotesk",sans-serif}
     </div>
   </div>
 </section>
+<style>
+.stats{background:linear-gradient(180deg,#07152D,#0b1d3d);padding-top:20px}
+.sgrid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px}
+.st{position:relative;overflow:hidden;border-radius:24px;padding:24px;border:1px solid rgba(67,200,233,.22);background:rgba(16,45,88,.45);display:flex;flex-direction:column;gap:10px;min-height:210px}
+.st .big{font:700 clamp(46px,6vw,74px)/.9 "Space Grotesk";color:#fff;margin:0}
+.st .u{font:600 13px "Space Grotesk";letter-spacing:.16em;color:#43C8E9}
+.st .cap{font-size:14px;color:#a8bedb;margin:auto 0 0}
+.rng{position:relative;height:12px;border-radius:99px;background:rgba(255,255,255,.08)}
+.rng i{position:absolute;left:66.6%;width:16.7%;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#43C8E9,#9C9BEB);box-shadow:0 0 16px #43C8E9}
+.rng span{position:absolute;top:16px;font:500 11px "Space Grotesk";color:#a8bedb;transform:translateX(-50%)}
+.st svg.mini{position:absolute;right:-20px;top:-20px;width:150px;height:150px;opacity:.9}
+@media(max-width:860px){.sgrid{grid-template-columns:1fr}}
+.showsec{background:radial-gradient(ellipse 60% 60% at 50% 40%,rgba(32,93,157,.4),transparent 70%),#0b1d3d}
+.shead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px}
+.show{position:relative;height:clamp(360px,46vw,500px);margin-top:26px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.bk{position:absolute;left:50%;top:50%;width:clamp(190px,24vw,270px);aspect-ratio:3/4;border:0;padding:0;border-radius:18px;overflow:hidden;cursor:pointer;background:#0d1b38;color:#fff;text-align:left;
+transform:translate(-50%,-50%) translateX(calc(var(--o) * var(--gap))) scale(var(--s));opacity:var(--op);z-index:var(--z);filter:brightness(var(--br));transition:transform .7s cubic-bezier(.22,.7,.2,1),opacity .7s,filter .7s;box-shadow:0 30px 60px rgba(0,0,0,.45);--gap:clamp(120px,17vw,230px)}
+.bk svg{position:absolute;inset:0;width:100%;height:100%}
+.bk .bt{position:absolute;left:0;right:0;bottom:0;padding:16px;background:linear-gradient(transparent,rgba(7,21,45,.92) 45%)}
+.bk .bt small{font:700 12px "Space Grotesk";letter-spacing:.12em;color:#9fe6f7}.bk .bt b{display:block;font:700 19px/1.15 Sora;margin-top:4px}
+.bk::after{content:"";position:absolute;inset:0;border-radius:18px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 8px 0 14px -8px rgba(0,0,0,.6)}
+.scap{text-align:center;max-width:560px;margin:8px auto 0;min-height:110px}
+.scap h3{font-size:clamp(22px,3vw,30px);margin:0 0 6px}.scap p{color:#a8bedb;margin:0 0 14px}
+.sctl{display:flex;justify-content:center;align-items:center;gap:12px}
+.arrow{width:52px;height:52px;border-radius:50%;border:1px solid rgba(67,200,233,.4);background:rgba(7,21,45,.6);color:#fff;font-size:20px;cursor:pointer}
+.arrow:hover{background:rgba(67,200,233,.18)}
+.dots{display:flex;gap:6px;justify-content:center;margin-top:14px}.dots i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.25);transition:width .4s,background .4s}.dots i.on{width:22px;border-radius:9px;background:#43C8E9}
+@media(max-width:600px){.bk{--gap:44vw}}
+.teaser{background:#07152D}
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.tg{display:flex;flex-direction:column;gap:8px;padding:22px;border-radius:22px;text-decoration:none;color:#F4F8FF;border:1px solid rgba(67,200,233,.2);background:linear-gradient(160deg,rgba(16,45,88,.7),rgba(7,21,45,.6));transition:transform .35s,border-color .35s}
+.tg:hover{transform:translateY(-4px);border-color:#43C8E9}
+.tg small{font:700 12px "Space Grotesk";letter-spacing:.12em;color:#43C8E9}.tg b{font:700 20px/1.15 Sora}.tg span{font-size:14px;color:#a8bedb}
+@media(max-width:900px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.tgrid{grid-template-columns:1fr}}
+</style>
+<section class="sec stats deep" aria-label="Thông tin nổi bật">
+  <div class="wrap sgrid">
+    <div class="st"><span class="u">RECOMMENDED · TUỔI 13–18</span><p class="big">8–10<span style="font-size:.4em"> HOURS</span></p>
+      <div class="rng" aria-label="Khoảng 8 đến 10 giờ trên thang 0 đến 12 giờ"><i></i><span style="left:0">0h</span><span style="left:66.6%">8h</span><span style="left:83.3%">10h</span><span style="left:100%">12h</span></div>
+      <p class="cap" style="margin-top:26px">Thời lượng ngủ khuyến nghị mỗi 24 giờ · AASM, 2016</p></div>
+    <div class="st"><svg class="mini" viewBox="0 0 150 150" aria-hidden="true"><g fill="none" stroke-width="10" stroke-linecap="round"><path d="M75 25 A50 50 0 0 1 118 50" stroke="#9fd9ff"/><path d="M122 58 A50 50 0 0 1 98 119" stroke="#43C8E9"/><path d="M90 123 A50 50 0 0 1 29 95" stroke="#205D9D"/><path d="M26 86 A50 50 0 0 1 67 26" stroke="#9C9BEB"/></g></svg><span class="u">SLEEP CYCLE</span><p class="big">~90<span style="font-size:.4em"> MINUTES</span></p><p class="cap">Giấc REM đầu tiên thường xuất hiện khoảng 90 phút sau khi ngủ; não lặp lại nhiều chu kỳ NREM → REM mỗi đêm · NINDS (NIH)</p></div>
+    <div class="st"><svg class="mini" viewBox="0 0 150 150" aria-hidden="true"><g fill="none" stroke="#9C9BEB" stroke-width="2"><circle cx="75" cy="75" r="20"/><circle cx="75" cy="75" r="40" opacity=".6"/><circle cx="75" cy="75" r="60" opacity=".3"/></g><g fill="#DCEFFF"><circle cx="115" cy="75" r="4"/><circle cx="75" cy="35" r="3"/><circle cx="35" cy="95" r="3"/></g></svg><span class="u">PROJECT</span><p class="big" style="font-size:clamp(34px,4vw,48px)">SLEEP SCIENCE</p><p class="cap"><b class="num" style="color:#fff">15</b> chương · <b class="num" style="color:#fff">20</b> tài liệu kiểm chứng · <b class="num" style="color:#fff">7</b> ngày Sleep Quest</p></div>
+  </div>
+</section>
+<section class="sec showsec deep" aria-label="Trưng bày chương">
+  <div class="wrap">
+    <div class="shead"><div><div class="mark"><b>✦</b>FEATURED CHAPTERS</div><h2 class="h2" style="margin:0">Chọn một bìa để bắt đầu đọc</h2></div><a class="btn" href="#explore">VIEW ALL →</a></div>
+    <div class="show" id="show" role="region" aria-roledescription="carousel" aria-label="Bìa các chương"></div>
+    <div class="scap" id="scap" aria-live="polite"></div>
+    <div class="sctl"><button class="arrow" type="button" data-act="scprev" aria-label="Bìa trước">←</button><button class="btn solid" type="button" data-act="scopen">READ MORE</button><button class="arrow" type="button" data-act="scnext" aria-label="Bìa sau">→</button></div>
+    <div class="dots" id="sdots" aria-hidden="true"></div>
+  </div>
+</section>
+<section class="sec teaser deep" aria-label="Thư viện">
+  <div class="wrap">
+    <div class="shead"><div><div class="mark"><b>◎</b>THE LIBRARY</div><h2 class="h2" style="margin:0">Bốn nhóm chủ đề</h2></div><a class="btn" href="#explore">EXPLORE →</a></div>
+    <div class="tgrid" id="tgrid"></div>
+  </div>
+</section>
+</div>
 
+<style>
+.xp{background:linear-gradient(rgba(67,200,233,.05) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(67,200,233,.05) 1px,transparent 1px) 0 0/48px 48px,#07152D}
+.xtabs{display:flex;gap:8px;overflow-x:auto;padding:4px 0 8px;margin:22px 0 26px}
+.xtabs button{flex:none;min-height:46px;padding:10px 18px;border-radius:999px;border:1px solid rgba(67,200,233,.3);background:transparent;color:#DCEFFF;font:600 14px "Be Vietnam Pro";cursor:pointer;transition:background .25s}
+.xtabs button[aria-pressed=true]{background:linear-gradient(120deg,#43C8E9,#9C9BEB);color:#07152D;border-color:transparent}
+.lib{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:16px}
+.cv{position:relative;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#0d1b38;color:#F4F8FF;text-decoration:none;border:1px solid rgba(255,255,255,.08);box-shadow:0 14px 34px rgba(0,0,0,.3);transition:transform .4s,box-shadow .4s,border-color .4s;min-height:250px}
+.cv:hover{transform:translateY(-6px);box-shadow:0 26px 50px rgba(0,0,0,.45);border-color:rgba(67,200,233,.5)}
+.cv .ca{position:relative;flex:1;min-height:130px;overflow:hidden}.cv .ca svg{position:absolute;inset:0;width:100%;height:100%;transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+.cv:hover .ca svg{transform:scale(1.07) rotate(-.6deg)}
+.cv .ct{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;background:linear-gradient(180deg,rgba(13,27,56,.6),#0d1b38)}
+.cv .no{position:absolute;top:12px;left:14px;font:700 34px/1 "Space Grotesk";color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.4)}
+.cv .lb{position:absolute;top:14px;right:14px;font:600 10.5px "Space Grotesk";letter-spacing:.1em;padding:5px 9px;border-radius:999px;background:rgba(7,21,45,.6);border:1px solid rgba(255,255,255,.2);backdrop-filter:blur(6px)}
+.cv h3{font-size:19px;margin:0;color:#fff}.cv p{margin:0;font-size:14px;color:#b9cbe6}
+.cv .go{margin-top:6px;font:700 12.5px "Space Grotesk";letter-spacing:.1em;color:#43C8E9}
+.cv.s-big{grid-column:span 2;grid-row:span 2;min-height:520px}.cv.s-tall{min-height:520px}.cv.s-big h3{font-size:28px}.cv.s-big .no{font-size:56px}
+.cv.s-wide{grid-column:span 2}.cv.s-tall{grid-row:span 2}
+.cv.s-wide{flex-direction:row}.cv.s-wide .ca{min-height:0}.cv.s-wide .ct{width:52%;justify-content:center}
+.ghead{grid-column:1/-1;display:flex;align-items:baseline;gap:14px;margin-top:22px;padding-top:16px;border-top:1px solid rgba(67,200,233,.18)}
+.ghead small{font:700 13px "Space Grotesk";letter-spacing:.12em;color:#43C8E9}.ghead b{font:700 22px Sora;color:#fff}.ghead span{color:#a8bedb;font-size:14px}
+@media(max-width:1000px){.lib{grid-template-columns:repeat(2,minmax(0,1fr))}.cv.s-tall{grid-row:auto;min-height:250px}}
+@media(max-width:600px){.lib{grid-template-columns:1fr}.cv.s-big,.cv.s-wide{grid-column:auto;grid-row:auto;min-height:300px}.cv.s-wide{flex-direction:column}.cv.s-wide .ct{width:auto}.cv.s-big h3{font-size:22px}.cv.s-big .no{font-size:38px}.ghead{flex-wrap:wrap}}
+</style>
+<section class="sec xp deep" id="explore" data-view="explore" hidden>
+  <div class="wrap">
+    <div class="mark"><b>EX</b>EXPLORE · THE LIBRARY</div>
+    <h2 class="h2">Thư viện khoa học giấc ngủ</h2>
+    <p class="lead">Mỗi bìa là một chương. Chọn nhóm bạn quan tâm, rồi mở bìa để đọc nội dung chi tiết.</p>
+    <div class="xtabs" id="xtabs" role="group" aria-label="Nhóm chủ đề"></div>
+    <div class="lib" id="lib"></div>
+  </div>
+</section>
 <style>
 .wgrid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-rows:auto auto auto;gap:18px;margin-top:34px}
 .wbig{grid-row:1/4;display:flex;flex-direction:column;gap:14px;padding:30px;background:linear-gradient(150deg,#07152D,#102D58 60%,#205D9D);color:#F4F8FF;--hd:#fff;--mute:#b9cbe6;--acc:#43C8E9;border-color:transparent}
@@ -133,7 +240,7 @@ p{margin:0 0 1em}.num{font-family:"Space Grotesk",sans-serif}
 @keyframes pulse{50%{opacity:.35}}
 @media(max-width:820px){.wgrid{grid-template-columns:1fr}.wbig{grid-row:auto}}
 </style>
-<section class="sec glow" id="world">
+<section class="sec glow" id="world" data-view="world" hidden>
   <div class="wrap">
     <div class="mark rev"><b>01</b>THE WORLD OF SLEEP</div>
     <h2 class="h2 rev">Giấc ngủ chạm đến mọi phần của bạn</h2>
@@ -162,9 +269,7 @@ p{margin:0 0 1em}.num{font-family:"Space Grotesk",sans-serif}
       <article class="card wsmall rev"><span class="ico" data-ic="smile"></span><div><h3>Sức khỏe tinh thần</h3><p>Ở thanh thiếu niên, thiếu ngủ liên quan đến tâm trạng kém và ảnh hưởng đến cảm xúc hằng ngày.</p><p class="src">Owens et al., Pediatrics, 2014</p></div></article>
     </div>
   </div>
-</section>
-
-<style>
+</section><style>
 .bgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,50px);align-items:center;margin-top:30px}
 .cyc{position:relative;aspect-ratio:1;max-width:540px;width:100%;margin:auto}
 .cyc svg{width:100%;height:100%;display:block}
@@ -182,7 +287,7 @@ p{margin:0 0 1em}.num{font-family:"Space Grotesk",sans-serif}
 .hyp{margin-top:40px}.hyp svg{width:100%;height:190px;display:block}
 @media(max-width:900px){.bgrid{grid-template-columns:1fr}}
 </style>
-<section class="sec midn" id="brain">
+<section class="sec midn" id="brain" data-view="brain" hidden>
   <div class="wrap">
     <div class="mark rev"><b>02</b>INSIDE YOUR BRAIN</div>
     <h2 class="h2 rev">Phòng triển lãm của một đêm ngủ</h2>
@@ -198,9 +303,7 @@ p{margin:0 0 1em}.num{font-family:"Space Grotesk",sans-serif}
       <p class="src">Dựa trên mô tả của NINDS (NIH) – Brain Basics: Understanding Sleep; NICHD – Sleep Facts</p>
     </div>
   </div>
-</section>
-
-<style>
+</section><style>
 .tl{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:50px}
 .tl svg.path{position:absolute;left:0;right:0;top:56px;width:100%;height:60px;pointer-events:none}
 .stage{position:relative;text-align:left}
@@ -213,7 +316,7 @@ p{margin:0 0 1em}.num{font-family:"Space Grotesk",sans-serif}
 .stage.rev:nth-child(3){transition-delay:.15s}.stage.rev:nth-child(4){transition-delay:.3s}
 @media(max-width:820px){.tl{grid-template-columns:1fr;gap:34px;padding-left:28px}.tl::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:2px;background:linear-gradient(var(--cyan),var(--lav))}.tl svg.path{display:none}.node{width:84px;height:84px}.node svg{width:40px;height:40px}}
 </style>
-<section class="sec deep" id="memory">
+<section class="sec deep" id="memory" data-view="memory" hidden>
   <canvas class="pc2" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"></canvas>
   <div class="wrap">
     <div class="mark rev"><b>03</b>MEMORY &amp; LEARNING</div>
@@ -226,9 +329,7 @@ p{margin:0 0 1em}.num{font-family:"Space Grotesk",sans-serif}
       <div class="stage rev"><div class="node" data-ic="ret"></div><span class="n">STAGE 3</span><h3>Retrieval</h3><p class="vi">Truy xuất – gọi lại khi cần</p><p>Nhớ lại kiến thức cần sự tập trung. Ngủ thiếu kéo dài làm suy giảm sự chú ý và hiệu suất nhận thức, dù người thiếu ngủ thường không tự nhận ra.</p><div class="ex"><b>Ví dụ:</b> Thức trắng ôn thi có thể khiến bạn khó tập trung khi làm bài ngày hôm sau.</div><p class="src">Van Dongen et al., Sleep, 2003</p></div>
     </div>
   </div>
-</section>
-
-<style>
+</section><style>
 .split{position:relative;margin-top:36px;border-radius:28px;overflow:hidden;border:1px solid var(--line);min-height:500px}
 .side{position:absolute;inset:0;padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px}
 .side.well{background:radial-gradient(ellipse at 20% 20%,#ffffff,#DCEFFF 50%,#b9dcf5);color:#07152D;--hd:#07152D}
@@ -247,7 +348,7 @@ p{margin:0 0 1em}.num{font-family:"Space Grotesk",sans-serif}
 .good{margin-top:18px;padding:16px 18px;border-radius:16px;background:rgba(32,93,157,.1);border:1px solid var(--line)}
 @media(max-width:760px){.split{min-height:0;display:grid;gap:14px;border:0;overflow:visible}.side{position:static;display:block;border-radius:22px;clip-path:none!important}.dep .col{grid-column:auto}.handle,.slider{display:none}}
 </style>
-<section class="sec glow" id="deprivation">
+<section class="sec glow" id="deprivation" data-view="deprivation" hidden>
   <div class="wrap">
     <div class="mark rev"><b>04</b>SLEEP DEPRIVATION</div>
     <h2 class="h2 rev">Cùng một bạn, hai buổi sáng khác nhau</h2>
@@ -270,9 +371,7 @@ p{margin:0 0 1em}.num{font-family:"Space Grotesk",sans-serif}
     <label class="slider"><span class="meta">Ngủ đủ</span><input type="range" id="cut" min="5" max="95" value="50" aria-label="Kéo để so sánh ngủ đủ và thiếu ngủ"><span class="meta">Thiếu ngủ</span></label>
     <p class="good rev"><b>Tin tốt:</b> thói quen ngủ có thể cải thiện từng bước. Phần Hướng dẫn và Thói quen ngay bên dưới sẽ giúp bạn bắt đầu.</p>
   </div>
-</section>
-
-<style>
+</section><style>
 .ggrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(22px,4vw,54px);margin-top:34px;align-items:start}
 .hero8{font:700 clamp(72px,12vw,150px)/.85 "Space Grotesk";background:linear-gradient(180deg,#F4F8FF,#43C8E9 70%,#9C9BEB);-webkit-background-clip:text;background-clip:text;color:transparent;margin:0}
 .hero8 + p{font:600 16px "Space Grotesk";letter-spacing:.16em;color:var(--acc);margin:.3em 0 1.2em}
@@ -291,7 +390,7 @@ input[type=time],select,input[type=search],textarea{min-height:48px;padding:10px
 @media(max-width:900px){.ggrid{grid-template-columns:1fr}}
 @media(max-width:520px){.plan{grid-template-columns:1fr 1fr}.plan .btn{grid-column:1/-1}}
 </style>
-<section class="sec midn" id="guide">
+<section class="sec midn" id="guide" data-view="guide" hidden>
   <div class="wrap">
     <div class="mark rev"><b>05</b>YOUR SLEEP GUIDE</div>
     <div class="ggrid">
@@ -328,9 +427,7 @@ input[type=time],select,input[type=search],textarea{min-height:48px;padding:10px
       <li>Tránh cà phê, trà đặc vào buổi chiều tối; vận động vào ban ngày.<p class="src">Nghiên cứu sinh viên Việt Nam, Healthcare, 2021</p></li>
     </ol>
   </div>
-</section>
-
-<style>
+</section><style>
 .bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(190px,auto);gap:16px;margin-top:36px}
 .bx{display:flex;flex-direction:column;gap:10px;position:relative;overflow:hidden}
 .bx h3{font-size:20px;margin:0}.bx p{margin:0;font-size:15px}
@@ -343,7 +440,7 @@ input[type=time],select,input[type=search],textarea{min-height:48px;padding:10px
 @media(max-width:980px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.bx.h2x{grid-row:auto}}
 @media(max-width:600px){.bento{grid-template-columns:1fr}.bx.w2{grid-column:auto}}
 </style>
-<section class="sec glow" id="habits">
+<section class="sec glow" id="habits" data-view="habits" hidden>
   <div class="wrap">
     <div class="mark rev"><b>06</b>HEALTHY SLEEP HABITS</div>
     <h2 class="h2 rev">Sáu thói quen nhỏ, một giấc ngủ khác hẳn</h2>
@@ -356,9 +453,7 @@ input[type=time],select,input[type=search],textarea{min-height:48px;padding:10px
       <article class="card bx lav rev"><span class="ico" data-ic="wave"></span><h3>Relaxation Routine</h3><p>Một khoảng thư giãn nhẹ, không màn hình, trước giờ ngủ.</p><p class="src">CDC; NIH</p><p class="act"><a href="#calm" style="color:inherit">Thử bài thở trong Calm Space.</a></p></article>
     </div>
   </div>
-</section>
-
-<style>
+</section><style>
 .check{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(22px,4vw,54px);margin-top:34px;align-items:start}
 .pbar{height:8px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:12px 0 22px}.pbar i{display:block;height:100%;background:linear-gradient(90deg,#43C8E9,#9C9BEB);transition:width .5s}
 .qstep h3{font-size:clamp(20px,2.6vw,26px)}
@@ -373,7 +468,7 @@ input[type=time],select,input[type=search],textarea{min-height:48px;padding:10px
 .disc{font-size:13px;color:var(--mute);border:1px solid rgba(232,194,122,.35);border-radius:14px;padding:12px 14px;margin-top:16px}
 @media(max-width:860px){.check{grid-template-columns:1fr}}
 </style>
-<section class="sec deep" id="check">
+<section class="sec deep" id="check" data-view="check" hidden>
   <div class="wrap check">
     <div>
       <div class="mark rev"><b>07</b>SLEEP CHECK</div>
@@ -382,9 +477,7 @@ input[type=time],select,input[type=search],textarea{min-height:48px;padding:10px
     </div>
     <div class="card" id="chk" aria-live="polite"></div>
   </div>
-</section>
-
-<style>
+</section><style>
 .quest{background:radial-gradient(ellipse at 30% 0%,rgba(67,200,233,.18),transparent 55%),linear-gradient(160deg,#102D58,#1e1f55 70%,#14183f)}
 .qtop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:end}
 .qmsg{font-style:italic;color:#c7c6ff;margin:.2em 0 0}
@@ -432,7 +525,7 @@ input[type=time],select,input[type=search],textarea{min-height:48px;padding:10px
 .rlist li span{flex:1}.rlist button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;color:#43C8E9;font-size:18px;cursor:pointer}.rlist button:disabled{opacity:.3}
 .mfq{font:600 18px/1.4 Sora;color:#fff;min-height:3em}
 </style>
-<section class="sec midn quest" id="quest">
+<section class="sec midn quest" id="quest" data-view="quest" hidden>
   <div class="wrap">
     <div class="qtop">
       <div>
@@ -443,15 +536,13 @@ input[type=time],select,input[type=search],textarea{min-height:48px;padding:10px
       </div>
       <button class="btn" type="button" data-act="reset">Reset Progress</button>
     </div>
-    <div class="mapbox" id="map"></div>
+    <div class="qhud" id="qhud"></div><div class="mapbox" id="map"></div><div class="mstrip" id="mstrip" role="group" aria-label="Chọn nhiệm vụ"></div>
     <div class="qcols"><div class="mission" id="mission" aria-live="polite"></div><aside id="tracker"></aside></div>
     <h3 style="margin-top:56px;font-size:26px">Mini Games</h3>
     <p class="meta">Mỗi câu trả lời đúng lần đầu được +5 Star Points; mỗi câu chỉ tính điểm một lần.</p>
-    <div class="mgrid"><div class="card mg" id="mgMyth"></div><div class="card mg" id="mgMem"></div><div class="card mg" id="mgQuiz"></div><div class="card mg" id="mgRoutine"></div></div>
+    <div class="mglaunch" id="mglaunch"></div><div class="mgstage" id="mgstage" hidden><button class="btn" type="button" data-act="mgclose">← Tất cả Mini Games</button><div class="card mg" id="mgMyth" hidden></div><div class="card mg" id="mgMem" hidden></div><div class="card mg" id="mgQuiz" hidden></div><div class="card mg" id="mgRoutine" hidden></div></div>
   </div>
-</section>
-
-<style>
+</section><style>
 .calm{background:radial-gradient(ellipse 70% 60% at 50% 20%,rgba(67,200,233,.22),transparent 65%),radial-gradient(ellipse 50% 40% at 85% 90%,rgba(156,155,235,.2),transparent),linear-gradient(180deg,#0a1c3d,#07152D)}
 .cloud{position:absolute;border-radius:999px;background:rgba(220,239,255,.06);filter:blur(18px);animation:float 16s ease-in-out infinite}
 .cgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;margin-top:34px}
@@ -465,8 +556,8 @@ input[type=time],select,input[type=search],textarea{min-height:48px;padding:10px
 .calm textarea{min-height:110px;resize:vertical;background:rgba(7,21,45,.6);color:#F4F8FF}
 @media(max-width:860px){.cgrid{grid-template-columns:1fr}.breathe{grid-row:auto}}
 </style>
-<section class="sec deep calm" id="calm">
-  <span class="cloud" style="width:340px;height:90px;left:5%;top:16%" aria-hidden="true"></span><span class="cloud" style="width:420px;height:110px;right:2%;top:56%;animation-delay:-6s" aria-hidden="true"></span>
+<section class="sec deep calm" id="calm" data-view="calm" hidden>
+  <span class="cc" style="width:300px;height:300px;left:-80px;top:20%" aria-hidden="true"></span><span class="cc" style="width:460px;height:460px;right:-160px;top:40%;animation-delay:-9s" aria-hidden="true"></span><span class="cloud" style="width:340px;height:90px;left:5%;top:16%" aria-hidden="true"></span><span class="cloud" style="width:420px;height:110px;right:2%;top:56%;animation-delay:-6s" aria-hidden="true"></span>
   <div class="wrap">
     <div class="mark rev"><b>09</b>CALM SPACE</div>
     <h2 class="h2 rev">Một góc yên tĩnh trước giờ ngủ</h2>
@@ -492,9 +583,7 @@ input[type=time],select,input[type=search],textarea{min-height:48px;padding:10px
       <div class="card" style="grid-column:1/-1"><h3>Night Reflection</h3><p class="meta" id="rprompt"></p><textarea id="refl" aria-label="Ghi chú cuối ngày" placeholder="Viết vài dòng cho riêng bạn…"></textarea><div class="row" style="margin-top:10px"><button class="btn" data-act="rsave">Lưu</button><button class="btn" data-act="rnew">Câu gợi ý khác</button><button class="btn" data-act="rclear">Xóa</button><span class="meta">Chỉ lưu trên trình duyệt của bạn.</span></div></div>
     </div>
   </div>
-</section>
-
-<style>
+</section><style>
 .arch .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin:18px 0 22px}
 .tabs button{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:14px;cursor:pointer}
 .tabs button[aria-pressed=true]{background:#205D9D;border-color:#205D9D;color:#fff}
@@ -535,35 +624,64 @@ mark{background:rgba(232,194,122,.45);color:inherit;border-radius:3px}
 @media(max-width:900px){.sbar{grid-template-columns:repeat(2,minmax(0,1fr))}.sbar .full{grid-column:1/-1}.orbs{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.res li{grid-template-columns:1fr}.res a.btn{grid-row:auto;grid-column:1;justify-self:start}.vnstats{grid-template-columns:1fr}}
 </style>
-<section class="sec glow arch" id="archive">
+<section class="sec glow arch" id="archive" data-view="archive" hidden>
   <div class="wrap">
-    <div class="mark rev"><b>10</b>SCIENCE ARCHIVE · REFERENCES</div>
-    <h2 class="h2 rev">Beyond the Stars: A Universe of Sleep Science</h2>
-    <p class="lead rev">Khám phá những nghiên cứu, bằng chứng và tri thức khoa học giúp chúng ta hiểu rõ hơn về giấc ngủ và sức khỏe. Mọi tài liệu đều dẫn tới bản gốc để bạn tự kiểm chứng.</p>
-    <div class="row rev" style="margin-top:14px"><a class="btn" href="#official">Official Sources</a><a class="btn" href="#research">Research</a><a class="btn" href="#vietnam">Vietnam</a><a class="btn" href="#search">Search</a></div>
-
-    <div class="sub" id="official"><span>A</span><h3>Official Health Sources</h3></div>
+    <div class="mark"><b>04</b>SCIENCE ARCHIVE · REFERENCES</div>
+    <h2 class="h2">Beyond the Stars: A Universe of Sleep Science</h2>
+    <p class="lead">Khám phá những nghiên cứu, bằng chứng và tri thức khoa học giúp chúng ta hiểu rõ hơn về giấc ngủ và sức khỏe. Mọi tài liệu đều dẫn tới bản gốc để bạn tự kiểm chứng.</p>
+    <div class="lib" id="alib" style="margin-top:28px"></div>
+  </div>
+</section>
+<section class="sec glow arch" id="official" data-view="official" hidden>
+  <div class="wrap">
+    <div class="mark"><b>10</b>OFFICIAL HEALTH SOURCES</div>
+    <h2 class="h2">Official Health Sources</h2>
+    <p class="lead">Năm nguồn chính thức làm nền tảng cho nội dung MEDVERSE. Mỗi thẻ dẫn thẳng tới tài liệu gốc.</p>
     <p class="note">Ô logo để trống có chủ ý: hãy chèn file logo chính thức của từng tổ chức (nếu được phép sử dụng) thay vì dùng logo tự vẽ.</p>
     <div class="agrid" id="offGrid"></div>
-
-    <div class="sub" id="research"><span>B</span><h3>International Scientific Research</h3></div>
+  </div>
+</section>
+<section class="sec glow arch" id="research" data-view="research" hidden>
+  <div class="wrap">
+    <div class="mark"><b>11</b>INTERNATIONAL SCIENTIFIC RESEARCH</div>
+    <h2 class="h2">International Scientific Research</h2>
+    <p class="lead">Các bài báo khoa học đã qua bình duyệt (peer-review), xếp theo sáu nhóm chủ đề. Mọi DOI dẫn tới bản gốc để bạn tự kiểm chứng.</p>
     <div class="tabs" id="rTabs" role="group" aria-label="Lọc theo nhóm chủ đề"></div>
     <div class="agrid" id="rGrid"></div>
-
-    <div class="sub" id="vietnam"><span>C</span><h3>Vietnam Research</h3></div>
+  </div>
+</section>
+<section class="sec glow arch" id="vietnam" data-view="vietnam" hidden>
+  <div class="wrap">
+    <div class="mark"><b>12</b>VIETNAM RESEARCH</div>
+    <h2 class="h2">Vietnam Research</h2>
     <p class="meta">Tỷ lệ học sinh THPT có chất lượng giấc ngủ kém (thang PSQI) trong các nghiên cứu cắt ngang tại Việt Nam:</p>
     <div class="vnstats"><div class="vs"><b>61,4%</b><span>Tây Ninh · 285 HS</span></div><div class="vs"><b>47,5%</b><span>Đà Nẵng · 737 HS</span></div><div class="vs"><b>33,5%</b><span>Phú Yên · 820 HS</span></div></div>
     <p class="note">Mỗi nghiên cứu dùng mẫu và thời điểm khác nhau nên không so sánh trực tiếp được. Chưa tìm thấy nghiên cứu đã công bố, kiểm chứng được riêng cho học sinh THCS; mục này sẽ bổ sung khi có tài liệu phù hợp.</p>
     <div class="agrid" id="vnGrid"></div>
-
-    <div class="sub" id="didyouknow"><span>D</span><h3>Did you know?</h3></div>
+  </div>
+</section>
+<section class="sec glow arch" id="didyouknow" data-view="didyouknow" hidden>
+  <style>#didyouknow .dyk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));overflow:visible}</style>
+  <div class="wrap">
+    <div class="mark"><b>13</b>DID YOU KNOW?</div>
+    <h2 class="h2">Did you know?</h2>
+    <p class="lead">Những phát hiện đặc sắc, trích từ nguồn chính thống và nghiên cứu đã kiểm chứng.</p>
     <div class="dyk" id="dykGrid"></div>
-
-    <div class="sub" id="topics"><span>E</span><h3>Explore by Topic</h3></div>
+  </div>
+</section>
+<section class="sec glow arch" id="topics" data-view="topics" hidden>
+  <div class="wrap">
+    <div class="mark"><b>14</b>EXPLORE BY TOPIC</div>
+    <h2 class="h2">Explore by Topic</h2>
+    <p class="lead">Chọn một chủ đề để xem các tài liệu liên quan.</p>
     <div class="orbs" id="orbs" role="group" aria-label="Chủ đề"></div>
     <div class="card" id="tpanel" aria-live="polite"><p class="meta">Chọn một chủ đề ở trên để xem các tài liệu liên quan.</p></div>
-
-    <div class="sub" id="search"><span>F</span><h3>Search &amp; Filter</h3></div>
+  </div>
+</section>
+<section class="sec glow arch" id="search" data-view="search" hidden>
+  <div class="wrap">
+    <div class="mark"><b>15</b>SEARCH &amp; FILTER</div>
+    <h2 class="h2">Search &amp; Filter</h2>
     <form class="sbar" id="sform" role="search" onsubmit="return false">
       <label class="full">Tìm theo tiêu đề, từ khóa, tác giả<input id="fq" type="search" placeholder="VD: memory, REM, học sinh, screen…" autocomplete="off"></label>
       <label>Chủ đề<select id="ft"></select></label><label>Năm<select id="fy"></select></label><label>Tổ chức / Tạp chí<select id="fo"></select></label><label>Loại nguồn<select id="fs"></select></label>
@@ -574,6 +692,44 @@ mark{background:rgba(232,194,122,.45);color:inherit;border-radius:3px}
   </div>
 </section>
 
+<style>
+.fb{background:radial-gradient(ellipse 50% 50% at 15% 20%,rgba(255,122,107,.16),transparent 70%),radial-gradient(ellipse 50% 60% at 90% 80%,rgba(67,200,233,.16),transparent),#07152D}
+.fbg{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(22px,4vw,56px);align-items:start}
+.fbform{display:grid;gap:14px}
+.fbform label{display:grid;gap:6px;font-size:14px;color:#c9d9f2}.fbform label i{font-style:normal;color:#a8bedb;font-size:12.5px}
+.fbform input,.fbform select,.fbform textarea{min-height:48px;padding:11px 14px;border-radius:14px;border:1px solid rgba(67,200,233,.28);background:rgba(7,21,45,.6);color:#fff;font-size:16px;width:100%}
+.fbform textarea{min-height:150px;resize:vertical}
+.fbform input:focus,.fbform select:focus,.fbform textarea:focus{outline:none;border-color:#43C8E9;box-shadow:0 0 0 3px rgba(67,200,233,.22)}
+.fbform .bad{border-color:#ff9a9a!important}.err{color:#ffb3ad;font-size:13px;min-height:0}
+.cats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.cats button{min-height:46px;border-radius:12px;border:1px solid rgba(67,200,233,.28);background:transparent;color:#DCEFFF;font:600 13.5px "Be Vietnam Pro";cursor:pointer}
+.cats button[aria-pressed=true]{background:#FF7A6B;border-color:#FF7A6B;color:#07152D}
+.fdone{display:none;text-align:center;padding:16px;border-radius:18px;border:1px solid rgba(86,214,165,.45);background:rgba(86,214,165,.1)}
+.fdone.on{display:block;animation:vin .5s ease-out}
+.fdone .ck{width:64px;height:64px;margin:0 auto 8px;border-radius:50%;display:grid;place-items:center;background:#56d6a5;color:#07152D;font-size:30px;animation:pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.3)}}
+@media(max-width:860px){.fbg{grid-template-columns:1fr}.cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="sec fb deep" id="feedback" data-view="feedback" hidden>
+  <div class="wrap fbg">
+    <div>
+      <div class="mark"><b>✉</b>FEEDBACK BOX</div>
+      <h2 class="h2">WE VALUE YOUR FEEDBACK</h2>
+      <p class="lead">Your thoughts help us make MEDVERSE better. Share your ideas, suggestions or report a problem.</p>
+      <div class="card" style="margin-top:20px"><p class="meta" style="margin-bottom:6px">Phản hồi được gửi tới</p><p style="margin:0;font:600 17px 'Space Grotesk';word-break:break-all">letrananhkhoa09122009@gmail.com</p><p class="meta" style="margin-top:10px">Khi bấm SUBMIT FEEDBACK, ứng dụng email của bạn sẽ mở với tiêu đề và nội dung đã điền sẵn. Bạn chỉ cần bấm Gửi.</p></div>
+    </div>
+    <form class="card fbform" id="fbform" novalidate onsubmit="return false">
+      <label>Your Name <i>(không bắt buộc)</i><input id="fbName" autocomplete="name" maxlength="80"></label>
+      <label>Email <i>(không bắt buộc, để chúng mình phản hồi lại)</i><input id="fbEmail" type="email" autocomplete="email" maxlength="120"><span class="err" id="eEmail"></span></label>
+      <div><span style="font-size:14px;color:#c9d9f2">Feedback Category</span><div class="cats" id="fbCats" role="group" aria-label="Feedback Category" style="margin-top:6px"><button type="button" data-act="fbcat" data-v="Suggestion" aria-pressed="false">Suggestion</button><button type="button" data-act="fbcat" data-v="Bug Report" aria-pressed="false">Bug Report</button><button type="button" data-act="fbcat" data-v="Content" aria-pressed="false">Content</button><button type="button" data-act="fbcat" data-v="Other" aria-pressed="false">Other</button></div><span class="err" id="eCat"></span></div>
+      <label>Subject<input id="fbSubj" maxlength="120"><span class="err" id="eSubj"></span></label>
+      <label>Your Message<textarea id="fbMsg" maxlength="3000"></textarea><span class="err" id="eMsg"></span></label>
+      <button class="btn solid" type="button" data-act="fbsend" style="min-height:52px">SUBMIT FEEDBACK</button>
+      <div class="fdone" id="fdone" aria-live="polite"><div class="ck">✓</div><p style="margin:0 0 8px"><b>Đã chuẩn bị xong email phản hồi!</b></p><p class="meta" style="margin:0 0 12px">Ứng dụng email của bạn đang mở với nội dung đã điền sẵn. Hãy bấm Gửi trong ứng dụng để hoàn tất. Nếu không có gì mở ra, bấm “Sao chép nội dung” rồi gửi tới letrananhkhoa09122009@gmail.com.</p><div class="row" style="justify-content:center"><button class="btn" type="button" data-act="fbcopy">Sao chép nội dung</button><button class="btn" type="button" data-act="fbclear">Xóa form</button></div></div>
+    </form>
+  </div>
+</section>
+</main>
 <style>
 .foot{background:#040d1d;border-top:1px solid rgba(67,200,233,.18)}
 .fdisc{max-width:780px;font-size:15px;padding:16px 18px;border-radius:16px;border:1px solid rgba(232,194,122,.35);background:rgba(232,194,122,.06);color:#DCEFFF}
@@ -588,6 +744,31 @@ mark{background:rgba(232,194,122,.45);color:inherit;border-radius:3px}
 .burst{width:170px;height:170px;margin:0 auto 10px;border-radius:50%;background:radial-gradient(circle,#fff 0 8%,#43C8E9 22%,rgba(156,155,235,.6) 45%,transparent 70%);animation:bst 2.4s ease-out}
 @keyframes bst{from{transform:scale(.2);opacity:0}60%{opacity:1}}
 </style>
+<style>
+.cbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:30px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.crumb{font:600 12px "Space Grotesk";letter-spacing:.1em;color:var(--mute)}
+.cnav{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:64px}
+.cn{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:18px;border:1px solid var(--line);background:var(--card);text-decoration:none;color:var(--ink);transition:border-color .3s,transform .3s;min-height:84px}
+.cn:hover{border-color:var(--acc);transform:translateY(-2px)}.cn.nx{text-align:right;grid-column:2}
+.cn small{font:600 12px "Space Grotesk";letter-spacing:.1em;color:var(--acc)}.cn b{font:700 18px Sora;color:var(--hd)}
+.cfoot{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+@media(max-width:560px){.cnav{grid-template-columns:1fr}.cn.nx{grid-column:auto}}
+.rail{position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:55;display:none;flex-direction:column;gap:8px;padding:12px 8px;border-radius:999px;background:rgba(7,21,45,.72);backdrop-filter:blur(8px);border:1px solid rgba(67,200,233,.2)}
+body.inchap .rail{display:flex}
+@media(max-width:1199px){body.inchap .rail{display:none}}
+.rail a{position:relative;display:block;width:10px;height:10px;border-radius:50%;background:rgba(220,239,255,.3);transition:transform .3s,background .3s}
+.rail a.gap{margin-top:8px}.rail a:hover,.rail a.on{background:#43C8E9;transform:scale(1.35);box-shadow:0 0 10px #43C8E9}
+.rail a span{position:absolute;right:20px;top:50%;transform:translateY(-50%);white-space:nowrap;padding:5px 9px;border-radius:8px;background:#07152D;color:#fff;font:500 12px "Be Vietnam Pro";opacity:0;pointer-events:none;transition:opacity .2s}
+.rail a:hover span,.rail a:focus-visible span{opacity:1}
+.bnav{display:none;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(7,21,45,.95);backdrop-filter:blur(12px);border-top:1px solid rgba(67,200,233,.2)}
+.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-height:56px;justify-content:center;border-radius:12px;color:#a8bedb;text-decoration:none;font:500 11px "Be Vietnam Pro"}
+.bnav a svg{width:22px;height:22px}.bnav a.on{color:#fff;background:rgba(67,200,233,.14)}
+@media(max-width:900px){.bnav{display:flex}}
+@media(max-width:900px){body{padding-bottom:74px}.toasts{bottom:86px!important}}
+.totop{position:fixed;right:16px;bottom:16px;z-index:58;width:48px;height:48px;border-radius:50%;border:1px solid rgba(67,200,233,.4);background:rgba(7,21,45,.85);color:#fff;font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s}
+.totop.on{opacity:1;pointer-events:auto}
+@media(max-width:900px){.totop{bottom:86px}}
+</style>
 <footer class="sec foot deep" style="padding-block:70px">
   <div class="wrap">
     <a class="logo" href="#home"><i aria-hidden="true"></i>MEDVERSE</a>
@@ -595,16 +776,55 @@ mark{background:rgba(232,194,122,.45);color:inherit;border-radius:3px}
     <p class="fdisc">MEDVERSE is an educational project. Scientific information is presented for learning and awareness purposes and does not replace professional medical advice.</p>
     <div class="fcols">
       <div><h4>Scientific Sources</h4><ul><li><a href="#official">Official Health Sources</a></li><li><a href="#research">Research Archive</a></li><li><a href="#vietnam">Vietnam Research</a></li><li><a href="#search">Search &amp; Filter</a></li></ul></div>
-      <div><h4>About MEDVERSE</h4><p>Dự án giáo dục giúp học sinh hiểu khoa học về giấc ngủ và chủ động chăm sóc giấc ngủ của mình.</p></div>
-      <div><h4>Contact</h4><p>Email: <a href="mailto:letrananhkhoa09122009@gmail.com" style="word-break:break-all">letrananhkhoa09122009@gmail.com</a></p></div>
+      <div><h4>About MEDVERSE</h4><p>Dự án giáo dục giúp học sinh hiểu khoa học về giấc ngủ và chủ động chăm sóc giấc ngủ của mình.</p><ul><li><a href="#explore">Explore</a></li><li><a href="#home">Return Home</a></li></ul></div>
+      <div><h4>Contact</h4><p>Email: <a href="mailto:letrananhkhoa09122009@gmail.com" style="word-break:break-all">letrananhkhoa09122009@gmail.com</a></p><ul><li><a href="#feedback">Feedback</a></li></ul></div>
       <div><h4>Credits</h4><p>Thực hiện: <b style="color:#E8C27A">Triệu Huỳnh Minh Trân</b> – lớp 11A2.</p><p>Nội dung tổng hợp từ CDC, AASM, NICHD, NIH, Bộ Y tế Việt Nam và các bài báo khoa học được trích dẫn trên trang.</p></div>
     </div>
   </div>
 </footer>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="ovT"><div class="dlg" id="dlg"></div></div>
-
+<nav class="rail" id="rail" aria-label="Các chương"></nav>
+<nav class="bnav" id="bnav" aria-label="Điều hướng nhanh"></nav>
+<button class="totop" id="totop" type="button" data-act="totop" aria-label="Back to top">↑</button>
+<style>
+/* quest: soft-futuristic game UI */
+#quest{background:radial-gradient(ellipse 50% 40% at 85% 5%,rgba(255,122,107,.18),transparent 70%),radial-gradient(ellipse 50% 50% at 10% 30%,rgba(67,200,233,.14),transparent 70%),linear-gradient(rgba(67,200,233,.05) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(67,200,233,.05) 1px,transparent 1px) 0 0/44px 44px,#0a1226}
+#quest .mark{color:#FF8A7A}#quest .mark b{background:linear-gradient(180deg,#FF8A7A,transparent 92%);-webkit-background-clip:text;background-clip:text}
+.qhud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:26px}
+.hp{position:relative;padding:14px 16px;background:rgba(10,18,38,.8);border:1px solid rgba(67,200,233,.3);clip-path:polygon(12px 0,100% 0,100% calc(100% - 12px),calc(100% - 12px) 100%,0 100%,0 12px)}
+.hp small{display:block;font:600 11px "Space Grotesk";letter-spacing:.14em;color:#8fb4d9}.hp b{font:700 28px "Space Grotesk";color:#fff}.hp.co{border-color:rgba(255,122,107,.5)}.hp.co b{color:#FF8A7A}
+.hbar{height:8px;margin-top:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden}.hbar i{display:block;height:100%;background:linear-gradient(90deg,#43C8E9,#FF7A6B);transition:width .8s}
+@media(max-width:700px){.qhud{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mstrip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;margin:-14px 0 26px}
+.ms{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:74px;padding:10px 4px;border-radius:14px;border:1px solid rgba(67,200,233,.22);background:rgba(10,18,38,.7);color:#DCEFFF;cursor:pointer;font:600 12px "Space Grotesk"}
+.ms svg{width:22px;height:22px}.ms.done{border-color:#E8C27A;color:#E8C27A}.ms.lock{opacity:.45}.ms.cur{border-color:#FF7A6B;box-shadow:0 0 18px rgba(255,122,107,.35)}
+@media(max-width:700px){.mstrip{display:flex;overflow-x:auto}.ms{flex:0 0 76px}}
+.mission{border-color:rgba(255,122,107,.4)!important;background:linear-gradient(160deg,rgba(255,122,107,.08),rgba(10,18,38,.85) 40%,rgba(67,200,233,.08))!important}
+.mic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(255,122,107,.16);color:#FF8A7A}.mic svg{width:22px;height:22px}
+.mglaunch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
+.mgt{display:flex;flex-direction:column;gap:8px;text-align:left;padding:20px;min-height:200px;border:1px solid rgba(67,200,233,.3);background:linear-gradient(160deg,rgba(16,45,88,.6),rgba(10,18,38,.9));color:#F4F8FF;cursor:pointer;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);transition:transform .3s,border-color .3s}
+.mgt:hover{transform:translateY(-4px);border-color:#FF7A6B}
+.mgt .gi{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(67,200,233,.14);color:#43C8E9}.mgt .gi svg{width:26px;height:26px}
+.mgt b{font:700 18px Sora}.mgt span{font-size:14px;color:#b9c3e8}.mgt em{margin-top:auto;font:700 12.5px "Space Grotesk";letter-spacing:.12em;color:#FF8A7A;font-style:normal}
+@media(max-width:1000px){.mglaunch{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.mglaunch{grid-template-columns:1fr}.mgt{min-height:0}}
+.mgstage{margin-top:20px;max-width:760px}.mgstage .mg{margin-top:14px;padding:clamp(20px,3vw,32px)}
+.opt.right{animation:ok .5s}.opt.wrong{animation:no .4s}
+@keyframes ok{40%{transform:scale(1.03)}}@keyframes no{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+/* check */
+.choice{display:flex;align-items:center;gap:14px;min-height:64px;font-size:16.5px}
+.lt{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;border:1px solid rgba(67,200,233,.4);font:700 14px "Space Grotesk";color:#43C8E9}
+.choice.picked{animation:ok .45s}.choice.picked .lt{background:#43C8E9;color:#07152D}
+/* calm */
+#calm .cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}#calm .breathe{grid-column:1/-1;grid-row:auto;padding:clamp(26px,5vw,56px)}
+#calm .moonb{width:min(280px,64vw)}
+.cc{position:absolute;border-radius:50%;border:1px solid rgba(156,155,235,.18);background:radial-gradient(circle,rgba(67,200,233,.07),transparent 70%);animation:float 22s ease-in-out infinite;pointer-events:none}
+#calm textarea{background:transparent;border:0;border-bottom:1px solid rgba(156,155,235,.4);border-radius:0;padding:12px 2px;font-size:17px;line-height:1.7}
+#calm textarea:focus{outline:none;border-bottom-color:#43C8E9}
+@media(max-width:760px){#calm .cgrid{grid-template-columns:1fr}}
+</style>
 <script>
+
 {
 const I={
 heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/><path d="M5 12h3l2-3 3 5 2-2h4"/></svg>',
@@ -832,7 +1052,7 @@ const CQ=[
 const CL={dur:'Thời lượng ngủ',sch:'Lịch đều đặn',scr:'Màn hình',caf:'Caffeine',env:'Môi trường',day:'Tỉnh táo ban ngày'};
 const ADV={dur:'Thử lùi giờ đi ngủ sớm hơn 15–30 phút mỗi tuần để tiến gần 8–10 giờ (AASM). Dùng Sleep Planner ở phần 05.',sch:'Giữ giờ thức dậy gần như giống nhau cả cuối tuần để đồng hồ sinh học ổn định (CDC).',scr:'Cất điện thoại 30–60 phút trước khi ngủ; ánh sáng màn hình có thể làm giảm melatonin (Chang et al., 2015).',caf:'Chuyển sang nước lọc hoặc sữa vào buổi chiều tối; caffeine muộn liên quan đến ngủ kém.',env:'Kéo rèm, tắt đèn, giảm tiếng ồn; phòng tối, yên tĩnh, mát giúp dễ ngủ hơn (CDC).',day:'Buồn ngủ trong lớp thường là dấu hiệu ngủ chưa đủ. Nếu kéo dài dù đã ngủ đủ, hãy trao đổi với phụ huynh hoặc nhân viên y tế.'};
 let ci=0,ca={};
-function renderCheck(){const el=$('chk');if(ci<CQ.length){const q=CQ[ci];el.innerHTML=`<div class="row" style="justify-content:space-between"><span class="meta num">Câu ${ci+1} / ${CQ.length}</span>${ci?'<button class="pick" data-act="cback">← Quay lại</button>':''}</div><div class="pbar"><i style="width:${ci/CQ.length*100}%"></i></div><div class="qstep"><h3>${q.q}</h3><div class="choices">${q.o.map((o,i)=>`<button class="choice" data-act="cpick" data-i="${i}" aria-pressed="${ca[q.k]===i}">${o[0]}</button>`).join('')}</div></div>`;return}
+function renderCheck(){const el=$('chk');if(ci<CQ.length){const q=CQ[ci],cu=ca[q.k];el.innerHTML=`<div class="row" style="justify-content:space-between"><span class="meta num">Câu ${ci+1} / ${CQ.length}</span><span class="meta num">${Math.round(ci/CQ.length*100)}%</span></div><div class="pbar"><i style="width:${ci/CQ.length*100}%"></i></div><div class="qstep"><h3>${q.q}</h3><div class="choices">${q.o.map((o,i)=>`<button type="button" class="choice ${cu===i?'picked':''}" data-act="cpick" data-i="${i}" aria-pressed="${cu===i}"><span class="lt">${'ABCDE'[i]}</span>${o[0]}</button>`).join('')}</div></div><div class="row" style="justify-content:space-between;margin-top:18px"><button type="button" class="btn" data-act="cback" ${ci?'':'disabled'}>← Previous</button><button type="button" class="btn solid" data-act="cnext" ${cu==null?'disabled':''}>${ci===CQ.length-1?'Xem kết quả →':'Next →'}</button></div>`;return}
 const sc=CQ.map(q=>({k:q.k,v:q.o[ca[q.k]][1]/3})),tot=Math.round(sc.reduce((a,b)=>a+b.v,0)/CQ.length*100),weak=sc.filter(s=>s.v<.75).sort((a,b)=>a.v-b.v);
 const C2=2*Math.PI*70;el.innerHTML=`<div class="pbar"><i style="width:100%"></i></div><svg class="ring" viewBox="0 0 180 180" role="img" aria-label="Điểm thói quen ngủ ${tot} trên 100"><circle cx="90" cy="90" r="70" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="12"/><circle cx="90" cy="90" r="70" fill="none" stroke="url(#rgr)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C2}" stroke-dashoffset="${C2*(1-tot/100)}" transform="rotate(-90 90 90)"/><defs><linearGradient id="rgr"><stop offset="0" stop-color="#43C8E9"/><stop offset="1" stop-color="#9C9BEB"/></linearGradient></defs><text x="90" y="98" text-anchor="middle" style="font:700 40px 'Space Grotesk'" fill="#fff">${tot}</text><text x="90" y="120" text-anchor="middle" style="font:500 12px 'Be Vietnam Pro'" fill="#b9c3e8">điểm thói quen</text></svg>
 <h3 style="text-align:center">${tot>=80?'Thói quen ngủ của bạn khá tốt!':tot>=55?'Bạn đang đi đúng hướng':'Có vài điều bạn có thể thử'}</h3>
@@ -876,7 +1096,7 @@ p.push(`<div class="stepbox"><h4>${tick(7,'quiz')} Bài kiểm tra tổng hợp<
 p.push(`<div class="stepbox"><h4>${tick(7,'review')} Hành trình của bạn</h4><p>Bạn đã hoàn thành <b class="num" style="color:#E8C27A">${done}/7</b> nhiệm vụ và có <b class="num" style="color:#E8C27A">${st.pts}</b> Star Points.${st.plan?` Lịch ngủ bạn đã lập: thức dậy lúc <b class="num">${st.plan.w}</b>, mục tiêu ${st.plan.h} giờ.`:''}</p>${sd(7,'review')?'<p class="meta">Đã xem lại.</p>':`<button class="btn" data-act="step" data-n="7" data-s="review">Xác nhận đã xem lại hành trình</button>`}</div>`)}
 return p.join('')}
 function renderMission(){const m=MS[cur-1],z=ZN[cur-1],cl=st.done[m.n]?'done':avail(m.n)?'av':'lock';
-$('mission').innerHTML=`<div class="mtop"><span class="tag" style="color:#b7b6ff">DAY ${m.n} · ${z.n.toUpperCase()}</span><span class="status s-${cl}">${cl==='done'?'Completed':cl==='av'?'Available':'Locked'}</span></div><h3 style="font-size:clamp(24px,3vw,32px)">${m.name}</h3><p style="color:var(--mute);margin:-4px 0 8px">${m.vi} · ${z.vi}</p><p>${m.desc}</p><p class="meta">Có thể nhận: <b class="num" style="color:#E8C27A">${m.pts}</b> Star Points</p>${cl==='lock'?`<div class="out">Hoàn thành Day ${m.n-1} để vùng này tan sương. Không giới hạn thời gian, bạn có thể chơi bất cứ khi nào.</div>`:body(m.n)}`}
+$('mission').innerHTML=`<div class="mtop"><span class="mic">${I[m.ic]||""}</span><span class="tag" style="color:#FF8A7A">DAY ${m.n} · ${z.n.toUpperCase()}</span><span class="status s-${cl}">${cl==='done'?'Completed':cl==='av'?'Available':'Locked'}</span></div><h3 style="font-size:clamp(24px,3vw,32px)">${m.name}</h3><p style="color:var(--mute);margin:-4px 0 8px">${m.vi} · ${z.vi}</p><p>${m.desc}</p><p class="meta">Có thể nhận: <b class="num" style="color:#E8C27A">${m.pts}</b> Star Points</p>${cl==='lock'?`<div class="out">Hoàn thành Day ${m.n-1} để vùng này tan sương. Không giới hạn thời gian, bạn có thể chơi bất cứ khi nào.</div>`:body(m.n)}<div class="row" style="margin-top:20px"><button class="btn" type="button" data-act="tomap">↑ Quay về bản đồ</button></div>`}
 function badgeSVG(c,on,sz=52){return `<svg viewBox="0 0 60 60" width="${sz}" height="${sz}" aria-hidden="true"><circle cx="30" cy="30" r="27" fill="${on?'rgba(7,21,45,.9)':'#14213f'}" stroke="${on?c:'#2e3d66'}" stroke-width="2"/><circle cx="30" cy="30" r="20" fill="none" stroke="${on?c:'#2e3d66'}" stroke-opacity=".5" stroke-dasharray="3 4"/><path d="M30 15l4 9 10 1-7.5 6.5 2.3 9.8L30 36l-8.8 5.3 2.3-9.8L16 25l10-1z" fill="${on?c:'#2e3d66'}"/></svg>`}
 function renderTracker(){const done=Object.keys(st.done).length,bc=Object.keys(st.badges).length;
 $('tracker').innerHTML=`<div class="card" style="display:grid;gap:18px"><h3 style="margin:0">Progress Tracker</h3>
@@ -885,7 +1105,7 @@ $('tracker').innerHTML=`<div class="card" style="display:grid;gap:18px"><h3 styl
 <div><p class="meta" style="margin:0 0 6px">Chủ đề đã khám phá (${Object.keys(st.topics).length}/6)</p><div class="chips">${Object.keys(TOP).map(k=>`<span class="chip" style="${st.topics[k]?'':'opacity:.4;background:transparent;border:1px dashed var(--line)'}">${TOP[k].n}</span>`).join('')}</div></div>
 <div><p class="meta" style="margin:0 0 6px">Huy hiệu</p><div style="display:grid;gap:8px">${BADGES.map(b=>`<div style="display:flex;gap:10px;align-items:center;${st.badges[b.id]?'':'opacity:.55'}">${badgeSVG(b.c,st.badges[b.id])}<span><b style="color:#fff">${b.n}</b><br><span class="meta">${b.d}</span></span></div>`).join('')}</div></div>
 <p class="meta" style="margin:0">Memory Stars: cấp cao nhất <b class="num">${st.best}</b></p></div>`;
-$('hud').textContent='★ '+st.pts}
+$('hud').textContent='★ '+st.pts;renderQhud()}
 function renderQuest(){renderMap();renderMission();renderTracker();renderQuizBoxes()}
 let mfi=0;
 function renderQuizBoxes(){const id='mf'+mfi,q=Q[id],a=st.ans[id];
@@ -956,12 +1176,12 @@ $('fclear').addEventListener('click',()=>{$('sform').reset();runSearch()});
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,d=t.dataset;
 if(a==='stage'){sel=+d.i;renderCycle();explore('brain')}
 else if(a==='psave'){const{w,h}=planCalc();st.plan={w,h};save();toast('Đã lưu lịch ngủ của bạn.');if(avail(3)&&!sd(3,'plan'))step(3,'plan');else renderMission()}
-else if(a==='cpick'){ca[CQ[ci].k]=+d.i;ci++;renderCheck()}
+else if(a==='cpick'){ca[CQ[ci].k]=+d.i;renderCheck()}
 else if(a==='cback'){ci=Math.max(0,ci-1);renderCheck()}
 else if(a==='cagain'){ci=0;ca={};renderCheck()}
 else if(a==='rtab'){rTopic=d.k;renderResearch();if(d.k!=='all')explore(d.k)}
 else if(a==='orb')showTopic(d.t);
-else if(a==='dyk'){explore(d.t);$('sform').reset();$('ft').value=d.t;runSearch();$('search').scrollIntoView()}
+else if(a==='dyk'){explore(d.t);$('sform').reset();$('ft').value=d.t;runSearch();go('search')}
 else if(a==='pick'){cur=+d.n;renderQuest();if(innerWidth<900)$('mission').scrollIntoView({block:'start'})}
 else if(a==='step')step(+d.n,d.s);
 else if(a==='ans'){const id=d.q;if(st.ans[id]!=null)return;const i=+d.i;st.ans[id]=i;if(i===Q[id].a)award('q:'+id,5);save();
@@ -1005,9 +1225,125 @@ addEventListener('scroll',()=>{const h=document.documentElement;$('prog').style.
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
 document.querySelectorAll('.rev').forEach(el=>io.observe(el));
 
+
+/* ---------- magazine layer ---------- */
+const GR={1:['GROUP 01','Understanding Sleep','Giấc ngủ là gì và nó làm gì cho bạn'],2:['GROUP 02','Sleep Guide','Ngủ bao nhiêu và ngủ thế nào'],3:['GROUP 03','Interactive Experience','Kiểm tra, chơi và thư giãn'],4:['GROUP 04','Science Archive','Nguồn chính thức và nghiên cứu khoa học']};
+const CH=[
+{id:'world',g:1,n:'01',t:'The World of Sleep',i:'Vai trò của giấc ngủ với cơ thể, sự tập trung, trí nhớ và tinh thần.',s:'s-big',c:['#102D58','#205D9D']},
+{id:'brain',g:1,n:'02',t:'Inside Your Brain',i:'Vòng chu kỳ NREM – REM tương tác và biểu đồ một đêm ngủ.',s:'s-tall',c:['#1e1f55','#5a58c7']},
+{id:'memory',g:1,n:'03',t:'Memory & Learning',i:'Ba chặng của trí nhớ: Encoding, Consolidation, Retrieval.',s:'s-wide',c:['#07152D','#1b5793']},
+{id:'deprivation',g:1,n:'04',t:'Sleep Deprivation',i:'So sánh ngủ đủ và thiếu ngủ bằng thanh trượt.',s:'',c:['#2a2f6b','#9C9BEB']},
+{id:'guide',g:2,n:'05',t:'Your Sleep Guide',i:'8–10 giờ, đồng hồ 24 giờ và Sleep Planner.',s:'s-wide',c:['#0b2a4a','#43C8E9']},
+{id:'habits',g:2,n:'06',t:'Healthy Sleep Habits',i:'Sáu thói quen nhỏ cho một giấc ngủ tốt hơn.',s:'s-wide',c:['#133b5c','#6fb7d8']},
+{id:'check',g:3,n:'07',t:'Sleep Check',i:'Sáu câu hỏi nhanh và gợi ý dành riêng cho bạn.',s:'',c:['#0a1830','#2f6fae']},
+{id:'quest',g:3,n:'08',t:'Sleep Quest',i:'7 ngày, 7 vùng mơ, Star Points, huy hiệu và mini game.',s:'s-big',c:['#1a0f2e','#FF7A6B']},
+{id:'calm',g:3,n:'09',t:'Calm Space',i:'Bài thở, thư giãn, hẹn giờ im lặng và ghi chú cuối ngày.',s:'',c:['#0a1c3d','#3d6fb3']},
+{id:'official',g:4,n:'10',t:'Official Health Sources',i:'CDC, AASM, NICHD, NIH và Bộ Y tế Việt Nam.',s:'',c:['#0d2343','#4f86c6']},
+{id:'research',g:4,n:'11',t:'International Scientific Research',i:'11 bài báo peer-reviewed theo sáu nhóm chủ đề.',s:'s-wide',c:['#21194a','#7c7ad9']},
+{id:'vietnam',g:4,n:'12',t:'Vietnam Research',i:'Nghiên cứu giấc ngủ ở học sinh, sinh viên Việt Nam.',s:'',c:['#0a2c33','#2fa39a']},
+{id:'didyouknow',g:4,n:'13',t:'Did You Know?',i:'Sáu phát hiện đặc sắc, kèm nguồn.',s:'',c:['#2b1d4f','#E8C27A'],arch:1},
+{id:'topics',g:4,n:'14',t:'Explore by Topic',i:'Sáu chủ đề, mỗi chủ đề một danh sách tài liệu.',s:'',c:['#102D58','#9C9BEB'],arch:1},
+{id:'search',g:4,n:'15',t:'Search & Filter',i:'Tìm và lọc trong 20 tài liệu.',s:'s-wide',c:['#081a33','#43C8E9']}];
+const ARCHC={id:'archive',g:4,n:'',t:'Science Archive',i:'Nguồn chính thức, nghiên cứu quốc tế và Việt Nam.',c:['#0d1b38','#E8C27A']};
+const chOf=id=>CH.find(x=>x.id===id)||(id==='archive'?ARCHC:null);
+let akn=0;
+const BRP='M150 200 C 115 140 160 70 240 66 C 280 30 370 32 410 74 C 480 78 520 140 500 196 C 528 246 486 300 432 292 C 410 328 344 336 314 304 C 282 330 216 326 200 290 C 140 298 120 250 150 200 Z';
+function art(id){const c=chOf(id),k='ca'+(akn++),[c1,c2]=c.c,W='fill="none" stroke="#fff" stroke-linecap="round"';let m='';
+if(id==='world')m=`<g transform="translate(36 40) scale(.6)" ${W} stroke-width="4"><path d="${BRP}"/><path d="M240 66 C 230 110 270 120 262 160 M410 74 C 380 110 420 140 392 176 M330 46 C 320 90 350 104 340 140 M200 290 C 230 260 210 230 250 210 M314 304 C 320 268 290 250 318 220" opacity=".6"/></g><g fill="#fff">${[[193,136],[271,145],[240,124],[186,166],[227,172],[288,163]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5"/>`).join('')}</g>`;
+else if(id==='brain')m=[[0,60,'#9fd9ff'],[60,180,'#43C8E9'],[180,260,'#205D9D'],[260,360,'#E3E2FF']].map(([a,b,col])=>`<path d="${arcPath(200,150,92,a+3,b-3)}" fill="none" stroke="${col}" stroke-width="18" stroke-linecap="round"/>`).join('')+`<text x="200" y="160" text-anchor="middle" fill="#fff" style="font:700 30px 'Space Grotesk'">~90'</text>`;
+else if(id==='memory')m=`<path d="M40 190 C 120 100 160 240 200 150 S 300 90 360 170" ${W} stroke-width="3" stroke-dasharray="6 8"/>`+[[60,178],[200,150],[340,158]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="34" fill="#fff" opacity=".15"/><circle cx="${x}" cy="${y}" r="22" fill="#fff"/><text x="${x}" y="${y+6}" text-anchor="middle" fill="#07152D" style="font:700 17px 'Space Grotesk'">${i+1}</text>`).join('');
+else if(id==='deprivation')m=`<rect width="200" height="300" fill="#EAF7FF" opacity=".88"/><circle cx="105" cy="140" r="48" fill="#fff"/><circle cx="105" cy="140" r="70" fill="none" stroke="#43C8E9" stroke-width="2" opacity=".6"/><circle cx="300" cy="140" r="48" fill="none" stroke="#fff" stroke-width="3" opacity=".55"/><line x1="200" y1="0" x2="200" y2="300" stroke="#fff" stroke-width="3"/><circle cx="200" cy="150" r="16" fill="#07152D" stroke="#43C8E9" stroke-width="3"/>`;
+else if(id==='guide')m=`<circle cx="200" cy="150" r="92" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="16"/><path d="${arcPath(200,150,92,-80,190)}" fill="none" stroke="#fff" stroke-width="16" stroke-linecap="round"/><text x="200" y="158" text-anchor="middle" fill="#fff" style="font:700 40px 'Space Grotesk'">8–10</text><text x="200" y="184" text-anchor="middle" fill="#DCEFFF" style="font:600 12px 'Space Grotesk';letter-spacing:.2em">HOURS</text>`;
+else if(id==='habits')m=[[40,40,150,130,.35],[210,40,150,60,.2],[210,115,70,55,.28],[290,115,70,55,.16],[40,185,100,75,.22],[150,185,210,75,.3]].map(([x,y,w,h,o])=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="#fff" opacity="${o}" stroke="rgba(255,255,255,.5)"/>`).join('')+`<circle cx="115" cy="105" r="26" fill="none" stroke="#fff" stroke-width="3"/><path d="M115 92v13l9 6" ${W} stroke-width="3"/>`;
+else if(id==='check')m=`<circle cx="130" cy="150" r="70" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="14"/><path d="${arcPath(130,150,70,0,250)}" fill="none" stroke="#fff" stroke-width="14" stroke-linecap="round"/><text x="130" y="162" text-anchor="middle" fill="#fff" style="font:700 34px 'Space Grotesk'">✓</text>`+[.9,.6,.78].map((v,i)=>`<rect x="235" y="${110+i*30}" width="130" height="14" rx="7" fill="rgba(255,255,255,.15)"/><rect x="235" y="${110+i*30}" width="${130*v}" height="14" rx="7" fill="#fff" opacity=".85"/>`).join('');
+else if(id==='quest')m=`<path d="M60 220 Q 130 120 170 170 T 270 120 T 350 90" ${W} stroke-width="3" stroke-dasharray="5 8"/>`+[[60,220,28,'#fff'],[170,170,32,'#9fe6f7'],[270,120,30,'#FFB3A8'],[350,90,24,'rgba(255,255,255,.35)']].map(([x,y,r,f],i)=>`<path d="${blob(x,y,r,i)}" fill="${f}" opacity=".9"/>`).join('')+`<path d="M350 70l5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#E8C27A"/>`;
+else if(id==='calm')m=`<circle cx="200" cy="150" r="118" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle cx="200" cy="150" r="92" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="2"/><circle cx="200" cy="150" r="64" fill="#fff" opacity=".93"/><circle cx="226" cy="134" r="54" fill="${c1}" opacity=".88"/>`;
+else if(id==='official')m=[0,1,2].map(i=>`<g transform="translate(${120+i*28} ${50+i*16}) rotate(${-6+i*6})"><rect width="140" height="180" rx="10" fill="#fff" opacity="${.35+i*.3}"/>${i===2?[30,52,74,96,118].map(y=>`<rect x="20" y="${y}" width="${y===30?70:100}" height="8" rx="4" fill="#0d2343" opacity=".5"/>`).join(''):''}</g>`).join('');
+else if(id==='research'){const N=[[80,90],[150,60],[220,110],[300,70],[120,190],[200,200],[290,180],[340,130]];m=`<g stroke="rgba(255,255,255,.45)" stroke-width="1.5">${[[0,1],[1,2],[2,3],[0,4],[4,5],[5,2],[5,6],[6,7],[3,7],[2,6]].map(([a,b])=>`<line x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}"/>`).join('')}</g>`+N.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?7:11}" fill="#fff"/>`).join('')}
+else if(id==='vietnam')m=[[61.4,'61,4%'],[47.5,'47,5%'],[33.5,'33,5%']].map(([v,l],i)=>`<rect x="${80+i*90}" y="${250-v*2.8}" width="60" height="${v*2.8}" rx="8" fill="#fff" opacity="${.9-i*.2}"/><text x="${110+i*90}" y="${238-v*2.8}" text-anchor="middle" fill="#fff" style="font:700 15px 'Space Grotesk'">${l}</text>`).join('');
+else if(id==='didyouknow')m=`<text x="200" y="215" text-anchor="middle" fill="#fff" opacity=".92" style="font:800 190px Sora">?</text>`+[[90,80],[310,90],[330,210],[80,220]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#E8C27A"/>`).join('');
+else if(id==='topics')m=Object.values(TOP).map((t,i)=>{const a=i/6*Math.PI*2-Math.PI/2;return `<circle cx="${200+95*Math.cos(a)}" cy="${150+85*Math.sin(a)}" r="26" fill="${t.c}"/>`}).join('')+`<circle cx="200" cy="150" r="14" fill="#fff"/>`;
+else if(id==='search')m=`<circle cx="175" cy="135" r="62" fill="none" stroke="#fff" stroke-width="12"/><path d="M220 182l55 55" stroke="#fff" stroke-width="16" stroke-linecap="round"/>`+[0,1,2].map(i=>`<rect x="140" y="${118+i*16}" width="${70-i*14}" height="7" rx="3.5" fill="#fff" opacity=".6"/>`).join('');
+else m=[[70,'#fff'],[100,'#E8C27A'],[85,'#9fe6f7'],[120,'#fff'],[95,'#9C9BEB'],[110,'#E8C27A'],[80,'#fff']].map(([h,f],i)=>`<rect x="${90+i*32}" y="${240-h*1.4}" width="26" height="${h*1.4}" rx="4" fill="${f}" opacity=".85"/>`).join('')+`<rect x="80" y="240" width="240" height="8" rx="4" fill="#fff"/>`;
+return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><radialGradient id="${k}r"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="400" height="300" fill="url(#${k})"/><g stroke="rgba(255,255,255,.07)">${[50,100,150,200,250,300,350].map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="300"/>`).join('')}${[50,100,150,200,250].map(y=>`<line x1="0" y1="${y}" x2="400" y2="${y}"/>`).join('')}</g><circle cx="320" cy="60" r="130" fill="url(#${k}r)"/>${m}<path d="M0 275 q 25 -16 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/></svg>`}
+function coverCard(c,size){return `<a class="cv ${size??c.s}" href="#${c.id}"><div class="ca">${art(c.id)}${c.n?`<span class="no">${c.n}</span>`:''}<span class="lb">${GR[c.g][1].toUpperCase()}</span></div><div class="ct"><h3>${esc(c.t)}</h3><p>${esc(c.i)}</p><span class="go">${c.g===4?'READ MORE →':'EXPLORE →'}</span></div></a>`}
+let xg='all';
+function renderLib(){$('xtabs').innerHTML=[['all','Tất cả'],...Object.entries(GR).map(([k,v])=>[k,v[0].replace('GROUP ','')+' · '+v[1]])].map(([k,l])=>`<button type="button" data-act="xtab" data-g="${k}" aria-pressed="${xg===k}">${l}</button>`).join('');
+let h='';Object.entries(GR).forEach(([g,v])=>{if(xg!=='all'&&xg!==g)return;h+=`<div class="ghead"><small>${v[0]}</small><b>${v[1]}</b><span>${v[2]}</span></div>`+CH.filter(c=>c.g==g&&!c.arch).map(c=>coverCard(c)).join('')});$('lib').innerHTML=h}
+/* book showcase */
+const SC=['world','brain','memory','deprivation','guide','habits','check','quest','calm','archive'];let si=0;
+function renderShow(){const el=$('show');if(!el.children.length)el.innerHTML=SC.map((id,i)=>{const c=chOf(id);return `<button type="button" class="bk" data-act="bk" data-i="${i}" aria-label="${esc(c.t)}">${art(id)}<span class="bt"><small>${c.n?'CHAPTER '+c.n:'ARCHIVE'}</small><b>${esc(c.t)}</b></span></button>`}).join('');
+[...el.children].forEach((b,i)=>{let o=i-si;const L=SC.length;if(o>L/2)o-=L;if(o<-L/2)o+=L;const a=Math.abs(o);b.style.setProperty('--o',o);b.style.setProperty('--s',a===0?1.06:a===1?.82:.66);b.style.setProperty('--op',a>2?0:a===2?.45:1);b.style.setProperty('--z',10-a);b.style.setProperty('--br',a===0?1:.6);b.tabIndex=a===0?0:-1;b.setAttribute('aria-current',a===0)});
+const c=chOf(SC[si]);$('scap').innerHTML=`<h3>${esc(c.t)}</h3><p>${esc(c.i)}</p>`;$('sdots').innerHTML=SC.map((x,i)=>`<i class="${i===si?'on':''}"></i>`).join('')}
+const scMove=d=>{si=(si+d+SC.length)%SC.length;renderShow()};
+(()=>{const el=$('show');let x0=null;el.addEventListener('pointerdown',e=>{x0=e.clientX});el.addEventListener('pointerup',e=>{if(x0==null)return;const dx=e.clientX-x0;x0=null;if(Math.abs(dx)>40){scMove(dx<0?1:-1);el.dataset.sw='1';setTimeout(()=>delete el.dataset.sw,50)}})})();
+/* router */
+const VIEWS=['home','explore','archive','feedback',...CH.map(c=>c.id)];
+const NAVOF=id=>{if(id==='quest'||id==='calm'||id==='home'||id==='feedback'||id==='explore'||id==='archive')return id;const c=chOf(id);return c&&c.g===4?'archive':'explore'};
+let curV='';
+function go(id){if(location.hash==='#'+id)route();else location.hash=id}
+function route(){let id=decodeURIComponent(location.hash.slice(1))||'home';if(!VIEWS.includes(id))id='home';const changed=id!==curV;curV=id;
+document.querySelectorAll('[data-view]').forEach(v=>v.hidden=v.dataset.view!==id);
+document.body.classList.toggle('inchap',!!CH.find(c=>c.id===id));
+document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===NAVOF(id)));
+document.querySelectorAll('#rail a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+const c=chOf(id);document.title='MEDVERSE'+(id==='home'?' – Sleep Better':' – '+(c?c.t:id==='explore'?'Explore':'Feedback'));
+if(changed)requestAnimationFrame(()=>{scrollTo(0,0);sizeP();if(id==='brain')renderHypno();if(id==='guide')renderClock()})}
+function chrome(){CH.forEach((c,i)=>{const sec=document.querySelector(`[data-view="${c.id}"]`);if(!sec)return;const w=sec.querySelector('.wrap');const pv=CH[i-1],nx=CH[i+1];
+const top=document.createElement('div');top.className='cbar';top.innerHTML=`<a class="btn" href="#${c.g===4?'archive':'explore'}">← ${c.g===4?'BACK TO ARCHIVE':'BACK TO EXPLORE'}</a><span class="crumb">${GR[c.g][0]} · ${GR[c.g][1].toUpperCase()} · CHƯƠNG ${c.n} / ${CH.length}</span>`;w.prepend(top);
+const bot=document.createElement('div');bot.innerHTML=`<div class="cnav">${pv?`<a class="cn" href="#${pv.id}"><small>← PREVIOUS · ${pv.n}</small><b>${esc(pv.t)}</b></a>`:''}${nx?`<a class="cn nx" href="#${nx.id}"><small>NEXT CHAPTER · ${nx.n} →</small><b>${esc(nx.t)}</b></a>`:`<a class="cn nx" href="#explore"><small>VIEW ALL →</small><b>Explore</b></a>`}</div><div class="cfoot"><button class="btn" type="button" data-act="totop">↑ BACK TO TOP</button><a class="btn" href="#explore">BACK TO EXPLORE</a><a class="btn" href="#home">RETURN HOME</a></div>`;w.append(bot)});
+$('rail').innerHTML=CH.map((c,i)=>`<a href="#${c.id}" class="${i&&CH[i-1].g!==c.g?'gap':''}" aria-label="${c.n} ${esc(c.t)}"><span>${c.n} · ${esc(c.t)}</span></a>`).join('');
+const ic={home:'<path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/>',explore:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',quest:'<path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6L12 16.3 6.6 19.2l1.3-6-4.5-4 6-.6z"/>',calm:'<path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/>',archive:'<path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 4.5l3.8 1 -3.6 15-3.8-1z"/>'};
+$('bnav').innerHTML=[['home','Home'],['explore','Explore'],['quest','Quest'],['calm','Calm'],['archive','Archive']].map(([k,l])=>`<a href="#${k}" data-nav="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">${ic[k]}</svg>${l}</a>`).join('');
+$('tgrid').innerHTML=Object.entries(GR).map(([g,v])=>`<a class="tg" href="${g==='4'?'#archive':'#explore'}" data-g="${g}"><small>${v[0]} · ${CH.filter(c=>c.g==g).length} chương</small><b>${v[1]}</b><span>${v[2]}</span></a>`).join('');
+$('alib').innerHTML=CH.filter(c=>c.g===4).map((c,i)=>coverCard(c,i===0?'s-wide':i===1?'s-wide':'')).join('')}
+/* quest HUD, strip, mini games */
+function renderQhud(){const el=$('qhud');if(!el)return;const done=Object.keys(st.done).length,steps=MS.reduce((a,m)=>a+Object.keys(m.steps).length,0),sdn=MS.reduce((a,m)=>a+Object.keys(m.steps).filter(k=>sd(m.n,k)).length,0);
+el.innerHTML=`<div class="hp co"><small>STAR POINTS</small><b class="num">${st.pts}</b></div><div class="hp"><small>MISSIONS</small><b class="num">${done}/7</b></div><div class="hp"><small>BADGES</small><b class="num">${Object.keys(st.badges).length}/5</b></div><div class="hp"><small>COMPLETION · ${Math.round(sdn/steps*100)}%</small><div class="hbar"><i style="width:${sdn/steps*100}%"></i></div></div>`;
+$('mstrip').innerHTML=MS.map(m=>{const cl=st.done[m.n]?'done':avail(m.n)?'av':'lock';return `<button type="button" class="ms ${cl} ${cur===m.n?'cur':''}" data-act="pick" data-n="${m.n}" aria-label="Day ${m.n}: ${m.name}">${I[m.ic]||''}<span>D${m.n}</span></button>`}).join('')}
+const MG=[['mgMyth','Myth or Fact','Đúng hay sai? Kiểm tra những niềm tin phổ biến về giấc ngủ.','micro'],['mgMem','Memory Stars','Ghi nhớ chuỗi đốm sáng; mỗi cấp dài hơn một chút.','star'],['mgQuiz','Sleep Science Quiz','Sáu câu trắc nghiệm, có giải thích sau mỗi câu.','brain'],['mgRoutine','Build Your Night Routine','Sắp xếp các việc buổi tối thành trình tự hợp lý.','moon']];
+function renderLaunch(){$('mglaunch').innerHTML=MG.map(([id,t,d,ic])=>`<button type="button" class="mgt" data-act="mgopen" data-g="${id}"><span class="gi">${I[ic]}</span><b>${t}</b><span>${d}</span><em>START ▶</em></button>`).join('')}
+function mgOpen(id){$('mglaunch').hidden=true;$('mgstage').hidden=false;MG.forEach(([g])=>$(g).hidden=g!==id);$('mgstage').scrollIntoView({block:'start'})}
+function mgClose(){$('mgstage').hidden=true;$('mglaunch').hidden=false;$('mglaunch').scrollIntoView({block:'center'})}
+/* feedback */
+const FBK='medverse-feedback-draft',FBF=['fbName','fbEmail','fbSubj','fbMsg'];let fbCat='';
+function fbSave(){const d={c:fbCat};FBF.forEach(f=>d[f]=$(f).value);try{localStorage.setItem(FBK,JSON.stringify(d))}catch(e){}}
+function fbLoad(){try{const d=JSON.parse(localStorage.getItem(FBK)||'null');if(d){FBF.forEach(f=>$(f).value=d[f]||'');fbCat=d.c||''}}catch(e){}fbCats()}
+function fbCats(){document.querySelectorAll('[data-act=fbcat]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===fbCat))}
+function fbText(){return `Name: ${$('fbName').value.trim()||'(không ghi)'}\nEmail: ${$('fbEmail').value.trim()||'(không ghi)'}\nCategory: ${fbCat}\nSubject: ${$('fbSubj').value.trim()}\n\n${$('fbMsg').value.trim()}\n\n— Gửi từ MEDVERSE Feedback Box`}
+function fbValidate(){let ok=true;const set=(id,el,msg)=>{$(id).textContent=msg;el&&el.classList.toggle('bad',!!msg);if(msg)ok=false};
+const em=$('fbEmail').value.trim();set('eEmail',$('fbEmail'),em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)?'Email chưa đúng định dạng (có thể để trống).':'');
+set('eCat',null,fbCat?'':'Hãy chọn một loại phản hồi.');
+set('eSubj',$('fbSubj'),$('fbSubj').value.trim().length<3?'Tiêu đề cần ít nhất 3 ký tự.':'');
+set('eMsg',$('fbMsg'),$('fbMsg').value.trim().length<10?'Nội dung cần ít nhất 10 ký tự.':'');return ok}
+function fbSend(){if(!fbValidate()){const f=document.querySelector('.fbform .bad, .err:not(:empty)');f&&f.scrollIntoView({block:'center'});return}
+fbSave();const url='mailto:letrananhkhoa09122009@gmail.com?subject='+encodeURIComponent('[MEDVERSE Feedback] '+fbCat+' – '+$('fbSubj').value.trim())+'&body='+encodeURIComponent(fbText());
+try{const a=document.createElement('a');a.href=url;a.rel='noopener';document.body.appendChild(a);a.click();a.remove()}catch(e){}
+$('fdone').classList.add('on')}
+FBF.forEach(f=>$(f).addEventListener('input',()=>{fbSave();$(f).classList.remove('bad')}));
+/* magazine events */
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,d=t.dataset;
+if(a==='xtab'){xg=d.g;renderLib()}
+else if(a==='scprev')scMove(-1);else if(a==='scnext')scMove(1);
+else if(a==='scopen')go(SC[si]);
+else if(a==='bk'){if($('show').dataset.sw)return;const i=+d.i;if(i===si)go(SC[si]);else{si=i;renderShow()}}
+else if(a==='totop')scrollTo({top:0,behavior:RM?'auto':'smooth'});
+else if(a==='tomap')$('map').scrollIntoView({block:'center'});
+else if(a==='mgopen')mgOpen(d.g);else if(a==='mgclose')mgClose();
+else if(a==='cnext'){if(ca[CQ[ci].k]!=null){ci++;renderCheck()}}
+else if(a==='fbcat'){fbCat=d.v;fbCats();$('eCat').textContent='';fbSave()}
+else if(a==='fbsend')fbSend();
+else if(a==='fbcopy'){const txt='To: letrananhkhoa09122009@gmail.com\n'+fbText();try{navigator.clipboard.writeText(txt).then(()=>toast('Đã sao chép nội dung phản hồi.'),()=>toast('Không sao chép được. Hãy chọn và sao chép thủ công.'))}catch(err){toast('Không sao chép được. Hãy chọn và sao chép thủ công.')}}
+else if(a==='fbclear'){FBF.forEach(f=>$(f).value='');fbCat='';fbCats();$('fdone').classList.remove('on');try{localStorage.removeItem(FBK)}catch(err){}}
+});
+document.addEventListener('keydown',e=>{if(curV==='home'&&!e.target.closest('input,textarea,select')){if(e.key==='ArrowLeft')scMove(-1);if(e.key==='ArrowRight')scMove(1)}});
+addEventListener('scroll',()=>{$('totop').classList.toggle('on',scrollY>900)},{passive:true});
+addEventListener('hashchange',route);
+function initMag(){chrome();renderLib();renderShow();renderLaunch();renderQhud();fbLoad();route()}
+
 /* ---------- init ---------- */
 cur=MS.find(m=>!st.done[m.n])?.n||7;
-renderCycle();renderHypno();renderClock();renderCheck();renderQuest();renderMem();renderRoutine();renderGuide();renderTimer();runSearch();
+renderCycle();renderHypno();renderClock();renderCheck();renderQuest();renderMem();renderRoutine();renderGuide();renderTimer();runSearch();initMag();
 }
 </script>
 </body>
