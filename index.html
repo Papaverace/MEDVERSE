@@ -136,18 +136,21 @@ body{padding-bottom:0}
   </div>
 </section>
 <style>
-.stats{background:linear-gradient(180deg,#07152D,#0b1d3d);padding-top:20px}
+.stats{background:linear-gradient(180deg,#07152D,#0b1d3d);padding-top:10px;padding-bottom:30px}
 .sgrid{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:16px}
 .st{position:relative;overflow:hidden;border-radius:24px;padding:24px;border:1px solid rgba(67,200,233,.22);background:rgba(16,45,88,.45);display:flex;flex-direction:column;gap:10px;min-height:210px}
-.st .big{font:700 clamp(46px,6vw,74px)/.9 "Space Grotesk";color:#fff;margin:0}
+.st .big{font:700 clamp(44px,5vw,72px)/.95 "Space Grotesk";color:#fff;margin:0}.st .big small{font-size:.36em;letter-spacing:.04em;color:#DCEFFF}
+.sth{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.sic{flex:none;width:56px;height:56px}.spin{animation:spin 24s linear infinite}.orbitk .og{transform-origin:32px 32px;animation:spin 14s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:auto}.kpis div{padding:10px;border-radius:14px;background:rgba(7,21,45,.5);border:1px solid rgba(67,200,233,.18)}.kpis b{display:block;font-size:26px;color:#fff}.kpis span{font-size:12px;color:#a8bedb;line-height:1.3;display:block}
+.st{transition:transform .4s,border-color .4s}.st:hover{transform:translateY(-4px);border-color:rgba(67,200,233,.5)}
 .st .u{font:600 13px "Space Grotesk";letter-spacing:.16em;color:#43C8E9}
 .st .cap{font-size:14px;color:#a8bedb;margin:auto 0 0}
 .rng{position:relative;height:12px;border-radius:99px;background:rgba(255,255,255,.08)}
-.rng i{position:absolute;left:66.6%;width:16.7%;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#43C8E9,#9C9BEB);box-shadow:0 0 16px #43C8E9}
+.rng i{position:absolute;left:66.6%;width:16.7%;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#43C8E9,#9C9BEB);box-shadow:0 0 16px #43C8E9;transform:scaleX(0);transform-origin:left;transition:transform 1.3s cubic-bezier(.2,.8,.2,1) .3s}.st.in .rng i{transform:none}
 .rng span{position:absolute;top:16px;font:500 11px "Space Grotesk";color:#a8bedb;transform:translateX(-50%)}
-.st svg.mini{position:absolute;right:-20px;top:-20px;width:150px;height:150px;opacity:.9}
+
 @media(max-width:860px){.sgrid{grid-template-columns:1fr}}
-.showsec{background:radial-gradient(ellipse 60% 60% at 50% 40%,rgba(32,93,157,.4),transparent 70%),#0b1d3d}
+.showsec{padding-top:clamp(40px,5vw,70px);background:radial-gradient(ellipse 60% 60% at 50% 40%,rgba(32,93,157,.4),transparent 70%),#0b1d3d}
 .shead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px}
 .show{position:relative;height:clamp(360px,46vw,500px);margin-top:26px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .bk{position:absolute;left:50%;top:50%;width:clamp(190px,24vw,270px);aspect-ratio:3/4;border:0;padding:0;border-radius:18px;overflow:hidden;cursor:pointer;background:#0d1b38;color:#fff;text-align:left;
@@ -172,16 +175,21 @@ transform:translate(-50%,-50%) translateX(calc(var(--o) * var(--gap))) scale(var
 </style>
 <section class="sec stats deep" aria-label="Thông tin nổi bật">
   <div class="wrap sgrid">
-    <div class="st"><span class="u">RECOMMENDED · TUỔI 13–18</span><p class="big">8–10<span style="font-size:.4em"> HOURS</span></p>
+    <div class="st rev"><div class="sth"><span class="u">RECOMMENDED · TUỔI 13–18</span><svg class="sic spin" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="24" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="6"/><path d="M32 8 A24 24 0 1 1 11 44" fill="none" stroke="#43C8E9" stroke-width="6" stroke-linecap="round"/></svg></div>
+      <p class="big"><span data-count="8">8</span>–<span data-count="10">10</span><small> HOURS</small></p>
       <div class="rng" aria-label="Khoảng 8 đến 10 giờ trên thang 0 đến 12 giờ"><i></i><span style="left:0">0h</span><span style="left:66.6%">8h</span><span style="left:83.3%">10h</span><span style="left:100%">12h</span></div>
-      <p class="cap" style="margin-top:26px">Thời lượng ngủ khuyến nghị mỗi 24 giờ · AASM, 2016</p></div>
-    <div class="st"><svg class="mini" viewBox="0 0 150 150" aria-hidden="true"><g fill="none" stroke-width="10" stroke-linecap="round"><path d="M75 25 A50 50 0 0 1 118 50" stroke="#9fd9ff"/><path d="M122 58 A50 50 0 0 1 98 119" stroke="#43C8E9"/><path d="M90 123 A50 50 0 0 1 29 95" stroke="#205D9D"/><path d="M26 86 A50 50 0 0 1 67 26" stroke="#9C9BEB"/></g></svg><span class="u">SLEEP CYCLE</span><p class="big">~90<span style="font-size:.4em"> MINUTES</span></p><p class="cap">Giấc REM đầu tiên thường xuất hiện khoảng 90 phút sau khi ngủ; não lặp lại nhiều chu kỳ NREM → REM mỗi đêm · NINDS (NIH)</p></div>
-    <div class="st"><svg class="mini" viewBox="0 0 150 150" aria-hidden="true"><g fill="none" stroke="#9C9BEB" stroke-width="2"><circle cx="75" cy="75" r="20"/><circle cx="75" cy="75" r="40" opacity=".6"/><circle cx="75" cy="75" r="60" opacity=".3"/></g><g fill="#DCEFFF"><circle cx="115" cy="75" r="4"/><circle cx="75" cy="35" r="3"/><circle cx="35" cy="95" r="3"/></g></svg><span class="u">PROJECT</span><p class="big" style="font-size:clamp(34px,4vw,48px)">SLEEP SCIENCE</p><p class="cap"><b class="num" style="color:#fff">15</b> chương · <b class="num" style="color:#fff">20</b> tài liệu kiểm chứng · <b class="num" style="color:#fff">7</b> ngày Sleep Quest</p></div>
+      <p class="cap" style="margin-top:28px">Thời lượng ngủ khuyến nghị mỗi 24 giờ · AASM, 2016</p></div>
+    <div class="st rev"><div class="sth"><span class="u">SLEEP CYCLE</span><svg class="sic spin" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke-width="6" stroke-linecap="round"><path d="M32 8 A24 24 0 0 1 53 20" stroke="#9fd9ff"/><path d="M55 27 A24 24 0 0 1 42 54" stroke="#43C8E9"/><path d="M35 56 A24 24 0 0 1 10 42" stroke="#205D9D"/><path d="M8 34 A24 24 0 0 1 25 9" stroke="#9C9BEB"/></g></svg></div>
+      <p class="big">~<span data-count="90">90</span><small> MINUTES</small></p>
+      <p class="cap">Giấc REM đầu tiên thường xuất hiện khoảng 90 phút sau khi ngủ; não lặp lại nhiều chu kỳ NREM → REM mỗi đêm · NINDS (NIH)</p></div>
+    <div class="st rev"><div class="sth"><span class="u">PROJECT</span><svg class="sic orbitk" viewBox="0 0 64 64" aria-hidden="true"><g fill="none" stroke="#9C9BEB" stroke-width="2"><circle cx="32" cy="32" r="8"/><circle cx="32" cy="32" r="17" opacity=".6"/><circle cx="32" cy="32" r="27" opacity=".35"/></g><g class="og"><circle cx="49" cy="32" r="3.5" fill="#DCEFFF"/><circle cx="32" cy="5" r="2.5" fill="#43C8E9"/></g></svg></div>
+      <p class="big" style="font-size:clamp(32px,3.6vw,46px)">SLEEP SCIENCE</p>
+      <div class="kpis"><div><b class="num" data-count="15">15</b><span>chương</span></div><div><b class="num" data-count="20">20</b><span>tài liệu kiểm chứng</span></div><div><b class="num" data-count="7">7</b><span>ngày Sleep Quest</span></div></div></div>
   </div>
 </section>
 <section class="sec showsec deep" aria-label="Trưng bày chương">
   <div class="wrap">
-    <div class="shead"><div><div class="mark"><b>✦</b>FEATURED CHAPTERS</div><h2 class="h2" style="margin:0">Chọn một bìa để bắt đầu đọc</h2></div><a class="btn" href="#explore">VIEW ALL →</a></div>
+    <div class="shead"><div><div class="mark"><b>FC</b>FEATURED CHAPTERS</div><h2 class="h2" style="margin:0">Chọn một bìa để bắt đầu đọc</h2></div><a class="btn" href="#explore">VIEW ALL →</a></div>
     <div class="show" id="show" role="region" aria-roledescription="carousel" aria-label="Bìa các chương"></div>
     <div class="scap" id="scap" aria-live="polite"></div>
     <div class="sctl"><button class="arrow" type="button" data-act="scprev" aria-label="Bìa trước">←</button><button class="btn solid" type="button" data-act="scopen">READ MORE</button><button class="arrow" type="button" data-act="scnext" aria-label="Bìa sau">→</button></div>
@@ -190,7 +198,7 @@ transform:translate(-50%,-50%) translateX(calc(var(--o) * var(--gap))) scale(var
 </section>
 <section class="sec teaser deep" aria-label="Thư viện">
   <div class="wrap">
-    <div class="shead"><div><div class="mark"><b>◎</b>THE LIBRARY</div><h2 class="h2" style="margin:0">Bốn nhóm chủ đề</h2></div><a class="btn" href="#explore">EXPLORE →</a></div>
+    <div class="shead"><div><div class="mark"><b>LB</b>THE LIBRARY</div><h2 class="h2" style="margin:0">Bốn nhóm chủ đề</h2></div><a class="btn" href="#explore">EXPLORE →</a></div>
     <div class="tgrid" id="tgrid"></div>
   </div>
 </section>
@@ -213,11 +221,12 @@ transform:translate(-50%,-50%) translateX(calc(var(--o) * var(--gap))) scale(var
 .cv .go{margin-top:6px;font:700 12.5px "Space Grotesk";letter-spacing:.1em;color:#43C8E9}
 .cv.s-big{grid-column:span 2;grid-row:span 2;min-height:520px}.cv.s-tall{min-height:520px}.cv.s-big h3{font-size:28px}.cv.s-big .no{font-size:56px}
 .cv.s-wide{grid-column:span 2}.cv.s-tall{grid-row:span 2}
+.cv.s-full{grid-column:1/-1;flex-direction:row}.cv.s-full .ca{min-height:0}.cv.s-full .ct{width:42%;justify-content:center}
 .cv.s-wide{flex-direction:row}.cv.s-wide .ca{min-height:0}.cv.s-wide .ct{width:52%;justify-content:center}
-.ghead{grid-column:1/-1;display:flex;align-items:baseline;gap:14px;margin-top:22px;padding-top:16px;border-top:1px solid rgba(67,200,233,.18)}
+.ghead{display:flex;align-items:baseline;gap:14px;margin:34px 0 16px;padding-top:16px;border-top:1px solid rgba(67,200,233,.18)}
 .ghead small{font:700 13px "Space Grotesk";letter-spacing:.12em;color:#43C8E9}.ghead b{font:700 22px Sora;color:#fff}.ghead span{color:#a8bedb;font-size:14px}
 @media(max-width:1000px){.lib{grid-template-columns:repeat(2,minmax(0,1fr))}.cv.s-tall{grid-row:auto;min-height:250px}}
-@media(max-width:600px){.lib{grid-template-columns:1fr}.cv.s-big,.cv.s-wide{grid-column:auto;grid-row:auto;min-height:300px}.cv.s-wide{flex-direction:column}.cv.s-wide .ct{width:auto}.cv.s-big h3{font-size:22px}.cv.s-big .no{font-size:38px}.ghead{flex-wrap:wrap}}
+@media(max-width:600px){.lib{grid-template-columns:1fr}.cv.s-big,.cv.s-wide,.cv.s-full{grid-column:auto;grid-row:auto;min-height:300px}.cv.s-wide,.cv.s-full{flex-direction:column}.cv.s-wide .ct,.cv.s-full .ct{width:auto}.cv.s-big h3{font-size:22px}.cv.s-big .no{font-size:38px}.ghead{flex-wrap:wrap}}
 </style>
 <section class="sec xp deep" id="explore" data-view="explore" hidden>
   <div class="wrap">
@@ -225,7 +234,7 @@ transform:translate(-50%,-50%) translateX(calc(var(--o) * var(--gap))) scale(var
     <h2 class="h2">Thư viện khoa học giấc ngủ</h2>
     <p class="lead">Mỗi bìa là một chương. Chọn nhóm bạn quan tâm, rồi mở bìa để đọc nội dung chi tiết.</p>
     <div class="xtabs" id="xtabs" role="group" aria-label="Nhóm chủ đề"></div>
-    <div class="lib" id="lib"></div>
+    <div id="lib"></div>
   </div>
 </section>
 <style>
@@ -258,7 +267,7 @@ transform:translate(-50%,-50%) translateX(calc(var(--o) * var(--gap))) scale(var
           <g class="nodes" fill="#F4F8FF">
             <circle cx="262" cy="160" r="4"/><circle cx="392" cy="176" r="4"/><circle cx="340" cy="140" r="4"/><circle cx="250" cy="210" r="4"/><circle cx="318" cy="220" r="5"/><circle cx="420" cy="206" r="4"/><circle cx="250" cy="186" r="3"/><circle cx="200" cy="240" r="3"/><circle cx="460" cy="240" r="3"/>
           </g>
-          <g stroke="#DCEFFF" stroke-opacity=".35" stroke-width="1"><path d="M262 160 L340 140 L392 176 L318 220 L250 210 L262 160 M318 220 L420 206 L392 176 M250 210 L200 240 M420 206 L460 240"/></g>
+          <g fill="none" stroke="#DCEFFF" stroke-opacity=".35" stroke-width="1"><path d="M262 160 L340 140 L392 176 L318 220 L250 210 L262 160 M318 220 L420 206 L392 176 M250 210 L200 240 M420 206 L460 240"/></g>
         </svg>
         <h3 style="font-size:24px">Vai trò của giấc ngủ</h3>
         <p style="color:#c9d9f2;margin:0">Bốn lĩnh vực nơi giấc ngủ tạo nên khác biệt rõ rệt nhất với học sinh: <b style="color:#fff">sức khỏe thể chất, khả năng tập trung, trí nhớ và học tập, sức khỏe tinh thần.</b></p>
@@ -369,7 +378,7 @@ transform:translate(-50%,-50%) translateX(calc(var(--o) * var(--gap))) scale(var
       <div class="handle" aria-hidden="true"></div>
     </div>
     <label class="slider"><span class="meta">Ngủ đủ</span><input type="range" id="cut" min="5" max="95" value="50" aria-label="Kéo để so sánh ngủ đủ và thiếu ngủ"><span class="meta">Thiếu ngủ</span></label>
-    <p class="good rev"><b>Tin tốt:</b> thói quen ngủ có thể cải thiện từng bước. Phần Hướng dẫn và Thói quen ngay bên dưới sẽ giúp bạn bắt đầu.</p>
+    <p class="good rev"><b>Tin tốt:</b> thói quen ngủ có thể cải thiện từng bước. Chương <a href="#guide">05 · Your Sleep Guide</a> và <a href="#habits">06 · Healthy Sleep Habits</a> sẽ giúp bạn bắt đầu.</p>
   </div>
 </section><style>
 .ggrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(22px,4vw,54px);margin-top:34px;align-items:start}
@@ -536,7 +545,7 @@ input[type=time],select,input[type=search],textarea{min-height:48px;padding:10px
       </div>
       <button class="btn" type="button" data-act="reset">Reset Progress</button>
     </div>
-    <div class="qhud" id="qhud"></div><div class="mapbox" id="map"></div><div class="mstrip" id="mstrip" role="group" aria-label="Chọn nhiệm vụ"></div>
+    <div class="qhud" id="qhud"></div><div class="mapbox" id="map"></div><p class="maphint">← Vuốt ngang để xem toàn bộ bản đồ →</p><div class="mstrip" id="mstrip" role="group" aria-label="Chọn nhiệm vụ"></div>
     <div class="qcols"><div class="mission" id="mission" aria-live="polite"></div><aside id="tracker"></aside></div>
     <h3 style="margin-top:56px;font-size:26px">Mini Games</h3>
     <p class="meta">Mỗi câu trả lời đúng lần đầu được +5 Star Points; mỗi câu chỉ tính điểm một lần.</p>
@@ -655,7 +664,7 @@ mark{background:rgba(232,194,122,.45);color:inherit;border-radius:3px}
     <div class="mark"><b>12</b>VIETNAM RESEARCH</div>
     <h2 class="h2">Vietnam Research</h2>
     <p class="meta">Tỷ lệ học sinh THPT có chất lượng giấc ngủ kém (thang PSQI) trong các nghiên cứu cắt ngang tại Việt Nam:</p>
-    <div class="vnstats"><div class="vs"><b>61,4%</b><span>Tây Ninh · 285 HS</span></div><div class="vs"><b>47,5%</b><span>Đà Nẵng · 737 HS</span></div><div class="vs"><b>33,5%</b><span>Phú Yên · 820 HS</span></div></div>
+    <div class="vnstats"><div class="vs"><b><span data-count="61.4">61,4</span>%</b><span>Tây Ninh · 285 HS</span></div><div class="vs"><b><span data-count="47.5">47,5</span>%</b><span>Đà Nẵng · 737 HS</span></div><div class="vs"><b><span data-count="33.5">33,5</span>%</b><span>Phú Yên · 820 HS</span></div></div>
     <p class="note">Mỗi nghiên cứu dùng mẫu và thời điểm khác nhau nên không so sánh trực tiếp được. Chưa tìm thấy nghiên cứu đã công bố, kiểm chứng được riêng cho học sinh THCS; mục này sẽ bổ sung khi có tài liệu phù hợp.</p>
     <div class="agrid" id="vnGrid"></div>
   </div>
@@ -713,14 +722,14 @@ mark{background:rgba(232,194,122,.45);color:inherit;border-radius:3px}
 <section class="sec fb deep" id="feedback" data-view="feedback" hidden>
   <div class="wrap fbg">
     <div>
-      <div class="mark"><b>✉</b>FEEDBACK BOX</div>
+      <div class="mark"><b>FB</b>FEEDBACK BOX</div>
       <h2 class="h2">WE VALUE YOUR FEEDBACK</h2>
       <p class="lead">Your thoughts help us make MEDVERSE better. Share your ideas, suggestions or report a problem.</p>
       <div class="card" style="margin-top:20px"><p class="meta" style="margin-bottom:6px">Phản hồi được gửi tới</p><p style="margin:0;font:600 17px 'Space Grotesk';word-break:break-all">letrananhkhoa09122009@gmail.com</p><p class="meta" style="margin-top:10px">Khi bấm SUBMIT FEEDBACK, ứng dụng email của bạn sẽ mở với tiêu đề và nội dung đã điền sẵn. Bạn chỉ cần bấm Gửi.</p></div>
     </div>
     <form class="card fbform" id="fbform" novalidate onsubmit="return false">
-      <label>Your Name <i>(không bắt buộc)</i><input id="fbName" autocomplete="name" maxlength="80"></label>
-      <label>Email <i>(không bắt buộc, để chúng mình phản hồi lại)</i><input id="fbEmail" type="email" autocomplete="email" maxlength="120"><span class="err" id="eEmail"></span></label>
+      <label><span>Your Name <i>(không bắt buộc)</i></span><input id="fbName" autocomplete="name" maxlength="80"></label>
+      <label><span>Email <i>(không bắt buộc, để chúng mình phản hồi lại)</i></span><input id="fbEmail" type="email" autocomplete="email" maxlength="120"><span class="err" id="eEmail"></span></label>
       <div><span style="font-size:14px;color:#c9d9f2">Feedback Category</span><div class="cats" id="fbCats" role="group" aria-label="Feedback Category" style="margin-top:6px"><button type="button" data-act="fbcat" data-v="Suggestion" aria-pressed="false">Suggestion</button><button type="button" data-act="fbcat" data-v="Bug Report" aria-pressed="false">Bug Report</button><button type="button" data-act="fbcat" data-v="Content" aria-pressed="false">Content</button><button type="button" data-act="fbcat" data-v="Other" aria-pressed="false">Other</button></div><span class="err" id="eCat"></span></div>
       <label>Subject<input id="fbSubj" maxlength="120"><span class="err" id="eSubj"></span></label>
       <label>Your Message<textarea id="fbMsg" maxlength="3000"></textarea><span class="err" id="eMsg"></span></label>
@@ -803,8 +812,8 @@ body.inchap .rail{display:flex}
 .mission{border-color:rgba(255,122,107,.4)!important;background:linear-gradient(160deg,rgba(255,122,107,.08),rgba(10,18,38,.85) 40%,rgba(67,200,233,.08))!important}
 .mic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(255,122,107,.16);color:#FF8A7A}.mic svg{width:22px;height:22px}
 .mglaunch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px}
-.mgt{display:flex;flex-direction:column;gap:8px;text-align:left;padding:20px;min-height:200px;border:1px solid rgba(67,200,233,.3);background:linear-gradient(160deg,rgba(16,45,88,.6),rgba(10,18,38,.9));color:#F4F8FF;cursor:pointer;clip-path:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px);transition:transform .3s,border-color .3s}
-.mgt:hover{transform:translateY(-4px);border-color:#FF7A6B}
+.mgt{display:flex;flex-direction:column;gap:8px;text-align:left;padding:20px;min-height:200px;border:1px solid rgba(67,200,233,.3);background:linear-gradient(160deg,rgba(16,45,88,.6),rgba(10,18,38,.9));color:#F4F8FF;cursor:pointer;border-radius:20px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.mgt:hover{transform:translateY(-4px);border-color:#FF7A6B;box-shadow:0 16px 40px rgba(255,122,107,.18)}.mgt:hover .gi{animation:wig .6s}
 .mgt .gi{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(67,200,233,.14);color:#43C8E9}.mgt .gi svg{width:26px;height:26px}
 .mgt b{font:700 18px Sora}.mgt span{font-size:14px;color:#b9c3e8}.mgt em{margin-top:auto;font:700 12.5px "Space Grotesk";letter-spacing:.12em;color:#FF8A7A;font-style:normal}
 @media(max-width:1000px){.mglaunch{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.mglaunch{grid-template-columns:1fr}.mgt{min-height:0}}
@@ -822,6 +831,31 @@ body.inchap .rail{display:flex}
 #calm textarea{background:transparent;border:0;border-bottom:1px solid rgba(156,155,235,.4);border-radius:0;padding:12px 2px;font-size:17px;line-height:1.7}
 #calm textarea:focus{outline:none;border-bottom-color:#43C8E9}
 @media(max-width:760px){#calm .cgrid{grid-template-columns:1fr}}
+</style>
+<style>
+/* fixes + motion layer */
+@media(max-width:600px){.crumb .gname{display:none}}
+@media(min-width:761px){.split{display:grid;min-height:0}.split>.side{grid-area:1/1;position:relative;inset:auto}}
+@media(max-width:700px){.mapbox{overflow-x:auto;-webkit-overflow-scrolling:touch}.mapbox svg{width:820px!important;max-width:none}.mapbox .ztxt{font-size:16px!important}.mapbox .zsub{display:block!important;font-size:12px}.maphint{display:block!important}}
+.rng span:first-of-type{transform:none}.rng span:last-of-type{transform:translateX(-100%)}
+.maphint{display:none;text-align:center;font-size:12.5px;color:#a8bedb;margin:-18px 0 18px}
+.fbform label>span{display:block}
+.btn{position:relative;overflow:hidden;isolation:isolate}
+.btn::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%);transform:translateX(-130%);transition:transform .8s ease}
+.btn:hover::after{transform:translateX(130%)}
+.hero h1 span{background-size:220% 100%;animation:shim 9s ease-in-out infinite alternate}@keyframes shim{to{background-position:100% 0}}
+#art svg{translate:calc(var(--px,0) * -14px) calc(var(--py,0) * -10px);transition:translate .6s ease-out}
+.flab{translate:calc(var(--px,0) * 18px) calc(var(--py,0) * 14px);transition:translate .6s ease-out}
+.cv{transform-style:preserve-3d}.cv::before{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.16),transparent 45%);opacity:0;transition:opacity .4s}
+.cv:hover::before{opacity:1}.cv.tilt{transition:transform .15s ease-out,box-shadow .4s,border-color .4s}
+.bk[aria-current=true]{animation:bob 6s ease-in-out infinite}@keyframes bob{50%{translate:0 -8px}}
+.zone.av .zb{animation:zp 2.8s ease-in-out infinite}@keyframes zp{50%{filter:drop-shadow(0 0 16px #43C8E9)}}
+.pts.bump{animation:bump .7s cubic-bezier(.2,1.6,.4,1)}@keyframes bump{40%{transform:scale(1.25);box-shadow:0 0 22px rgba(232,194,122,.6)}}
+.bx:hover .ico svg,.wsmall:hover .ico svg{animation:wig .6s}@keyframes wig{25%{transform:rotate(-10deg)}75%{transform:rotate(10deg)}}
+.tl .node{transition:transform .5s,box-shadow .5s}.stage:hover .node{transform:scale(1.06);box-shadow:0 0 70px rgba(67,200,233,.55)}
+.metric{transition:transform .3s}.metric:hover{transform:translateX(4px)}
+.vs,.hp{transition:transform .3s}.vs:hover{transform:translateY(-3px)}
+@media (prefers-reduced-motion:reduce){#art svg,.flab{translate:none}}
 </style>
 <script>
 
@@ -1231,19 +1265,19 @@ const GR={1:['GROUP 01','Understanding Sleep','Giấc ngủ là gì và nó làm
 const CH=[
 {id:'world',g:1,n:'01',t:'The World of Sleep',i:'Vai trò của giấc ngủ với cơ thể, sự tập trung, trí nhớ và tinh thần.',s:'s-big',c:['#102D58','#205D9D']},
 {id:'brain',g:1,n:'02',t:'Inside Your Brain',i:'Vòng chu kỳ NREM – REM tương tác và biểu đồ một đêm ngủ.',s:'s-tall',c:['#1e1f55','#5a58c7']},
-{id:'memory',g:1,n:'03',t:'Memory & Learning',i:'Ba chặng của trí nhớ: Encoding, Consolidation, Retrieval.',s:'s-wide',c:['#07152D','#1b5793']},
+{id:'memory',g:1,n:'03',t:'Memory & Learning',i:'Ba chặng của trí nhớ: Encoding, Consolidation, Retrieval.',s:'',c:['#07152D','#1b5793']},
 {id:'deprivation',g:1,n:'04',t:'Sleep Deprivation',i:'So sánh ngủ đủ và thiếu ngủ bằng thanh trượt.',s:'',c:['#2a2f6b','#9C9BEB']},
 {id:'guide',g:2,n:'05',t:'Your Sleep Guide',i:'8–10 giờ, đồng hồ 24 giờ và Sleep Planner.',s:'s-wide',c:['#0b2a4a','#43C8E9']},
 {id:'habits',g:2,n:'06',t:'Healthy Sleep Habits',i:'Sáu thói quen nhỏ cho một giấc ngủ tốt hơn.',s:'s-wide',c:['#133b5c','#6fb7d8']},
-{id:'check',g:3,n:'07',t:'Sleep Check',i:'Sáu câu hỏi nhanh và gợi ý dành riêng cho bạn.',s:'',c:['#0a1830','#2f6fae']},
+{id:'check',g:3,n:'07',t:'Sleep Check',i:'Sáu câu hỏi nhanh và gợi ý dành riêng cho bạn.',s:'s-tall',c:['#0a1830','#2f6fae']},
 {id:'quest',g:3,n:'08',t:'Sleep Quest',i:'7 ngày, 7 vùng mơ, Star Points, huy hiệu và mini game.',s:'s-big',c:['#1a0f2e','#FF7A6B']},
-{id:'calm',g:3,n:'09',t:'Calm Space',i:'Bài thở, thư giãn, hẹn giờ im lặng và ghi chú cuối ngày.',s:'',c:['#0a1c3d','#3d6fb3']},
+{id:'calm',g:3,n:'09',t:'Calm Space',i:'Bài thở, thư giãn, hẹn giờ im lặng và ghi chú cuối ngày.',s:'s-tall',c:['#0a1c3d','#3d6fb3']},
 {id:'official',g:4,n:'10',t:'Official Health Sources',i:'CDC, AASM, NICHD, NIH và Bộ Y tế Việt Nam.',s:'',c:['#0d2343','#4f86c6']},
 {id:'research',g:4,n:'11',t:'International Scientific Research',i:'11 bài báo peer-reviewed theo sáu nhóm chủ đề.',s:'s-wide',c:['#21194a','#7c7ad9']},
 {id:'vietnam',g:4,n:'12',t:'Vietnam Research',i:'Nghiên cứu giấc ngủ ở học sinh, sinh viên Việt Nam.',s:'',c:['#0a2c33','#2fa39a']},
 {id:'didyouknow',g:4,n:'13',t:'Did You Know?',i:'Sáu phát hiện đặc sắc, kèm nguồn.',s:'',c:['#2b1d4f','#E8C27A'],arch:1},
 {id:'topics',g:4,n:'14',t:'Explore by Topic',i:'Sáu chủ đề, mỗi chủ đề một danh sách tài liệu.',s:'',c:['#102D58','#9C9BEB'],arch:1},
-{id:'search',g:4,n:'15',t:'Search & Filter',i:'Tìm và lọc trong 20 tài liệu.',s:'s-wide',c:['#081a33','#43C8E9']}];
+{id:'search',g:4,n:'15',t:'Search & Filter',i:'Tìm và lọc trong 20 tài liệu.',s:'s-full',c:['#081a33','#43C8E9']}];
 const ARCHC={id:'archive',g:4,n:'',t:'Science Archive',i:'Nguồn chính thức, nghiên cứu quốc tế và Việt Nam.',c:['#0d1b38','#E8C27A']};
 const chOf=id=>CH.find(x=>x.id===id)||(id==='archive'?ARCHC:null);
 let akn=0;
@@ -1260,16 +1294,16 @@ else if(id==='quest')m=`<path d="M60 220 Q 130 120 170 170 T 270 120 T 350 90" $
 else if(id==='calm')m=`<circle cx="200" cy="150" r="118" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="2"/><circle cx="200" cy="150" r="92" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="2"/><circle cx="200" cy="150" r="64" fill="#fff" opacity=".93"/><circle cx="226" cy="134" r="54" fill="${c1}" opacity=".88"/>`;
 else if(id==='official')m=[0,1,2].map(i=>`<g transform="translate(${120+i*28} ${50+i*16}) rotate(${-6+i*6})"><rect width="140" height="180" rx="10" fill="#fff" opacity="${.35+i*.3}"/>${i===2?[30,52,74,96,118].map(y=>`<rect x="20" y="${y}" width="${y===30?70:100}" height="8" rx="4" fill="#0d2343" opacity=".5"/>`).join(''):''}</g>`).join('');
 else if(id==='research'){const N=[[80,90],[150,60],[220,110],[300,70],[120,190],[200,200],[290,180],[340,130]];m=`<g stroke="rgba(255,255,255,.45)" stroke-width="1.5">${[[0,1],[1,2],[2,3],[0,4],[4,5],[5,2],[5,6],[6,7],[3,7],[2,6]].map(([a,b])=>`<line x1="${N[a][0]}" y1="${N[a][1]}" x2="${N[b][0]}" y2="${N[b][1]}"/>`).join('')}</g>`+N.map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="${i%3?7:11}" fill="#fff"/>`).join('')}
-else if(id==='vietnam')m=[[61.4,'61,4%'],[47.5,'47,5%'],[33.5,'33,5%']].map(([v,l],i)=>`<rect x="${80+i*90}" y="${250-v*2.8}" width="60" height="${v*2.8}" rx="8" fill="#fff" opacity="${.9-i*.2}"/><text x="${110+i*90}" y="${238-v*2.8}" text-anchor="middle" fill="#fff" style="font:700 15px 'Space Grotesk'">${l}</text>`).join('');
+else if(id==='vietnam')m=[[61.4,'61,4%'],[47.5,'47,5%'],[33.5,'33,5%']].map(([v,l],i)=>`<rect x="${80+i*90}" y="${250-v*2.3}" width="60" height="${v*2.3}" rx="8" fill="#fff" opacity="${.9-i*.2}"/><text x="${110+i*90}" y="${238-v*2.3}" text-anchor="middle" fill="#fff" style="font:700 15px 'Space Grotesk'">${l}</text>`).join('');
 else if(id==='didyouknow')m=`<text x="200" y="215" text-anchor="middle" fill="#fff" opacity=".92" style="font:800 190px Sora">?</text>`+[[90,80],[310,90],[330,210],[80,220]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#E8C27A"/>`).join('');
 else if(id==='topics')m=Object.values(TOP).map((t,i)=>{const a=i/6*Math.PI*2-Math.PI/2;return `<circle cx="${200+95*Math.cos(a)}" cy="${150+85*Math.sin(a)}" r="26" fill="${t.c}"/>`}).join('')+`<circle cx="200" cy="150" r="14" fill="#fff"/>`;
 else if(id==='search')m=`<circle cx="175" cy="135" r="62" fill="none" stroke="#fff" stroke-width="12"/><path d="M220 182l55 55" stroke="#fff" stroke-width="16" stroke-linecap="round"/>`+[0,1,2].map(i=>`<rect x="140" y="${118+i*16}" width="${70-i*14}" height="7" rx="3.5" fill="#fff" opacity=".6"/>`).join('');
 else m=[[70,'#fff'],[100,'#E8C27A'],[85,'#9fe6f7'],[120,'#fff'],[95,'#9C9BEB'],[110,'#E8C27A'],[80,'#fff']].map(([h,f],i)=>`<rect x="${90+i*32}" y="${240-h*1.4}" width="26" height="${h*1.4}" rx="4" fill="${f}" opacity=".85"/>`).join('')+`<rect x="80" y="240" width="240" height="8" rx="4" fill="#fff"/>`;
 return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="${k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient><radialGradient id="${k}r"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="400" height="300" fill="url(#${k})"/><g stroke="rgba(255,255,255,.07)">${[50,100,150,200,250,300,350].map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="300"/>`).join('')}${[50,100,150,200,250].map(y=>`<line x1="0" y1="${y}" x2="400" y2="${y}"/>`).join('')}</g><circle cx="320" cy="60" r="130" fill="url(#${k}r)"/>${m}<path d="M0 275 q 25 -16 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0 t 50 0" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.5"/></svg>`}
-function coverCard(c,size){return `<a class="cv ${size??c.s}" href="#${c.id}"><div class="ca">${art(c.id)}${c.n?`<span class="no">${c.n}</span>`:''}<span class="lb">${GR[c.g][1].toUpperCase()}</span></div><div class="ct"><h3>${esc(c.t)}</h3><p>${esc(c.i)}</p><span class="go">${c.g===4?'READ MORE →':'EXPLORE →'}</span></div></a>`}
+function coverCard(c,size,k=0){return `<a class="cv rev ${size??c.s}" style="transition-delay:${Math.min(k,8)*70}ms" href="#${c.id}"><div class="ca">${art(c.id)}${c.n?`<span class="no">${c.n}</span>`:''}<span class="lb">${GR[c.g][1].toUpperCase()}</span></div><div class="ct"><h3>${esc(c.t)}</h3><p>${esc(c.i)}</p><span class="go">${c.g===4?'READ MORE →':'EXPLORE →'}</span></div></a>`}
 let xg='all';
 function renderLib(){$('xtabs').innerHTML=[['all','Tất cả'],...Object.entries(GR).map(([k,v])=>[k,v[0].replace('GROUP ','')+' · '+v[1]])].map(([k,l])=>`<button type="button" data-act="xtab" data-g="${k}" aria-pressed="${xg===k}">${l}</button>`).join('');
-let h='';Object.entries(GR).forEach(([g,v])=>{if(xg!=='all'&&xg!==g)return;h+=`<div class="ghead"><small>${v[0]}</small><b>${v[1]}</b><span>${v[2]}</span></div>`+CH.filter(c=>c.g==g&&!c.arch).map(c=>coverCard(c)).join('')});$('lib').innerHTML=h}
+let h='';Object.entries(GR).forEach(([g,v])=>{if(xg!=='all'&&xg!==g)return;h+=`<div class="ghead"><small>${v[0]}</small><b>${v[1]}</b><span>${v[2]}</span></div><div class="lib">`+CH.filter(c=>c.g==g&&!c.arch).map((c,k)=>coverCard(c,undefined,k)).join('')+'</div>'});$('lib').innerHTML=h;obsRev($('lib'))}
 /* book showcase */
 const SC=['world','brain','memory','deprivation','guide','habits','check','quest','calm','archive'];let si=0;
 function renderShow(){const el=$('show');if(!el.children.length)el.innerHTML=SC.map((id,i)=>{const c=chOf(id);return `<button type="button" class="bk" data-act="bk" data-i="${i}" aria-label="${esc(c.t)}">${art(id)}<span class="bt"><small>${c.n?'CHAPTER '+c.n:'ARCHIVE'}</small><b>${esc(c.t)}</b></span></button>`}).join('');
@@ -1289,16 +1323,16 @@ document.querySelectorAll('[data-nav]').forEach(a=>a.classList.toggle('on',a.dat
 document.querySelectorAll('#rail a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
 const c=chOf(id);document.title='MEDVERSE'+(id==='home'?' – Sleep Better':' – '+(c?c.t:id==='explore'?'Explore':'Feedback'));
 if(changed)requestAnimationFrame(()=>{scrollTo(0,0);sizeP();if(id==='brain')renderHypno();if(id==='guide')renderClock()})}
-function chrome(){CH.forEach((c,i)=>{const sec=document.querySelector(`[data-view="${c.id}"]`);if(!sec)return;const w=sec.querySelector('.wrap');const pv=CH[i-1],nx=CH[i+1];
-const top=document.createElement('div');top.className='cbar';top.innerHTML=`<a class="btn" href="#${c.g===4?'archive':'explore'}">← ${c.g===4?'BACK TO ARCHIVE':'BACK TO EXPLORE'}</a><span class="crumb">${GR[c.g][0]} · ${GR[c.g][1].toUpperCase()} · CHƯƠNG ${c.n} / ${CH.length}</span>`;w.prepend(top);
-const bot=document.createElement('div');bot.innerHTML=`<div class="cnav">${pv?`<a class="cn" href="#${pv.id}"><small>← PREVIOUS · ${pv.n}</small><b>${esc(pv.t)}</b></a>`:''}${nx?`<a class="cn nx" href="#${nx.id}"><small>NEXT CHAPTER · ${nx.n} →</small><b>${esc(nx.t)}</b></a>`:`<a class="cn nx" href="#explore"><small>VIEW ALL →</small><b>Explore</b></a>`}</div><div class="cfoot"><button class="btn" type="button" data-act="totop">↑ BACK TO TOP</button><a class="btn" href="#explore">BACK TO EXPLORE</a><a class="btn" href="#home">RETURN HOME</a></div>`;w.append(bot)});
+function chrome(){CH.forEach((c,i)=>{const sec=document.querySelector(`[data-view="${c.id}"]`);if(!sec)return;const pv=CH[i-1],nx=CH[i+1];
+const wr=sec.querySelectorAll(':scope > .wrap'),first=wr[0],last=wr[wr.length-1];const top=document.createElement('div');top.className='cbar';top.innerHTML=`<a class="btn" href="#${c.g===4?'archive':'explore'}">← ${c.g===4?'BACK TO ARCHIVE':'BACK TO EXPLORE'}</a><span class="crumb">${GR[c.g][0]}<span class="gname"> · ${GR[c.g][1].toUpperCase()}</span> · CHƯƠNG ${c.n} / ${CH.length}</span>`;const tw=document.createElement('div');tw.className='wrap';tw.appendChild(top);sec.insertBefore(tw,first);
+const bot=document.createElement('div');bot.innerHTML=`<div class="cnav">${pv?`<a class="cn" href="#${pv.id}"><small>← PREVIOUS · ${pv.n}</small><b>${esc(pv.t)}</b></a>`:''}${nx?`<a class="cn nx" href="#${nx.id}"><small>NEXT CHAPTER · ${nx.n} →</small><b>${esc(nx.t)}</b></a>`:`<a class="cn nx" href="#explore"><small>VIEW ALL →</small><b>Explore</b></a>`}</div><div class="cfoot"><button class="btn" type="button" data-act="totop">↑ BACK TO TOP</button><a class="btn" href="#explore">BACK TO EXPLORE</a><a class="btn" href="#home">RETURN HOME</a></div>`;bot.className='wrap';last.after(bot)});
 $('rail').innerHTML=CH.map((c,i)=>`<a href="#${c.id}" class="${i&&CH[i-1].g!==c.g?'gap':''}" aria-label="${c.n} ${esc(c.t)}"><span>${c.n} · ${esc(c.t)}</span></a>`).join('');
 const ic={home:'<path d="M4 11l8-7 8 7v9h-5v-6h-6v6H4z"/>',explore:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',quest:'<path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6L12 16.3 6.6 19.2l1.3-6-4.5-4 6-.6z"/>',calm:'<path d="M20 14A8 8 0 1 1 10 4a6.5 6.5 0 0 0 10 10z"/>',archive:'<path d="M5 4h4v16H5zM10 4h4v16h-4zM15.5 4.5l3.8 1 -3.6 15-3.8-1z"/>'};
 $('bnav').innerHTML=[['home','Home'],['explore','Explore'],['quest','Quest'],['calm','Calm'],['archive','Archive']].map(([k,l])=>`<a href="#${k}" data-nav="${k}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round">${ic[k]}</svg>${l}</a>`).join('');
 $('tgrid').innerHTML=Object.entries(GR).map(([g,v])=>`<a class="tg" href="${g==='4'?'#archive':'#explore'}" data-g="${g}"><small>${v[0]} · ${CH.filter(c=>c.g==g).length} chương</small><b>${v[1]}</b><span>${v[2]}</span></a>`).join('');
-$('alib').innerHTML=CH.filter(c=>c.g===4).map((c,i)=>coverCard(c,i===0?'s-wide':i===1?'s-wide':'')).join('')}
+$('alib').innerHTML=CH.filter(c=>c.g===4).map((c,i)=>coverCard(c,['s-wide','s-wide','','','s-wide','s-full'][i],i)).join('');obsRev($('alib'))}
 /* quest HUD, strip, mini games */
-function renderQhud(){const el=$('qhud');if(!el)return;const done=Object.keys(st.done).length,steps=MS.reduce((a,m)=>a+Object.keys(m.steps).length,0),sdn=MS.reduce((a,m)=>a+Object.keys(m.steps).filter(k=>sd(m.n,k)).length,0);
+function renderQhud(){const hb=$('hud');if(lastPts!=null&&st.pts>lastPts&&!RM){hb.classList.remove('bump');void hb.offsetWidth;hb.classList.add('bump')}lastPts=st.pts;const el=$('qhud');if(!el)return;const done=Object.keys(st.done).length,steps=MS.reduce((a,m)=>a+Object.keys(m.steps).length,0),sdn=MS.reduce((a,m)=>a+Object.keys(m.steps).filter(k=>sd(m.n,k)).length,0);
 el.innerHTML=`<div class="hp co"><small>STAR POINTS</small><b class="num">${st.pts}</b></div><div class="hp"><small>MISSIONS</small><b class="num">${done}/7</b></div><div class="hp"><small>BADGES</small><b class="num">${Object.keys(st.badges).length}/5</b></div><div class="hp"><small>COMPLETION · ${Math.round(sdn/steps*100)}%</small><div class="hbar"><i style="width:${sdn/steps*100}%"></i></div></div>`;
 $('mstrip').innerHTML=MS.map(m=>{const cl=st.done[m.n]?'done':avail(m.n)?'av':'lock';return `<button type="button" class="ms ${cl} ${cur===m.n?'cur':''}" data-act="pick" data-n="${m.n}" aria-label="Day ${m.n}: ${m.name}">${I[m.ic]||''}<span>D${m.n}</span></button>`}).join('')}
 const MG=[['mgMyth','Myth or Fact','Đúng hay sai? Kiểm tra những niềm tin phổ biến về giấc ngủ.','micro'],['mgMem','Memory Stars','Ghi nhớ chuỗi đốm sáng; mỗi cấp dài hơn một chút.','star'],['mgQuiz','Sleep Science Quiz','Sáu câu trắc nghiệm, có giải thích sau mỗi câu.','brain'],['mgRoutine','Build Your Night Routine','Sắp xếp các việc buổi tối thành trình tự hợp lý.','moon']];
@@ -1339,6 +1373,15 @@ else if(a==='fbclear'){FBF.forEach(f=>$(f).value='');fbCat='';fbCats();$('fdone'
 document.addEventListener('keydown',e=>{if(curV==='home'&&!e.target.closest('input,textarea,select')){if(e.key==='ArrowLeft')scMove(-1);if(e.key==='ArrowRight')scMove(1)}});
 addEventListener('scroll',()=>{$('totop').classList.toggle('on',scrollY>900)},{passive:true});
 addEventListener('hashchange',route);
+function obsRev(root){root.querySelectorAll('.rev:not(.in)').forEach(e=>io.observe(e))}
+function countUp(el){if(el.dataset.done)return;el.dataset.done=1;const raw=el.dataset.count,end=parseFloat(raw),dec=(raw.split('.')[1]||'').length,f=v=>v.toFixed(dec).replace('.',',');if(RM){el.textContent=f(end);return}const t0=performance.now(),D=1300;const tk=t=>{const k=Math.min(1,(t-t0)/D),e=1-Math.pow(1-k,3);el.textContent=f(end*e);if(k<1)requestAnimationFrame(tk)};requestAnimationFrame(tk)}
+const cio=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){countUp(en.target);cio.unobserve(en.target)}}),{threshold:.6});
+document.querySelectorAll('[data-count]').forEach(e=>cio.observe(e));
+let tiltEl=null;const fine=matchMedia('(pointer:fine)').matches;
+document.addEventListener('pointermove',e=>{if(!fine||RM)return;const c=e.target.closest&&e.target.closest('.cv');if(tiltEl&&tiltEl!==c){tiltEl.style.transform='';tiltEl.classList.remove('tilt')}tiltEl=c;if(!c)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;c.classList.add('tilt');c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%');c.style.transform=`perspective(1000px) rotateX(${(.5-y)*6}deg) rotateY(${(x-.5)*8}deg) translateY(-6px)`},{passive:true});
+document.addEventListener('pointerleave',()=>{if(tiltEl){tiltEl.style.transform='';tiltEl=null}});
+(()=>{const a=$('art'),h=$('home');if(!a||!h||RM)return;h.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const r=h.getBoundingClientRect();a.style.setProperty('--px',((e.clientX-r.left)/r.width-.5).toFixed(3));a.style.setProperty('--py',((e.clientY-r.top)/r.height-.5).toFixed(3))})})();
+let lastPts=null;
 function initMag(){chrome();renderLib();renderShow();renderLaunch();renderQhud();fbLoad();route()}
 
 /* ---------- init ---------- */
